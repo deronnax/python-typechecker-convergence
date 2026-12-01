@@ -19,6 +19,7 @@ checker. Disagreements are categorised mechanically only when that can be verifi
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -50,6 +51,7 @@ def run_official(checkout: Path, checkers: list[str], timeout: float = 900) -> d
         shutil.copytree(checkout / "conformance", work)
         env = {**os.environ, "PATH": str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", "")}
         for name in checkers:
+            (work / "results" / name / "version.toml").unlink(missing_ok=True)
             proc = subprocess.run(
                 [sys.executable, "main.py", "--only-run", name], cwd=work / "src", env=env,
                 capture_output=True, text=True, timeout=timeout,
@@ -57,6 +59,10 @@ def run_official(checkout: Path, checkers: list[str], timeout: float = 900) -> d
             if proc.returncode != 0:
                 raise RuntimeError(f"official runner failed for {name}: {proc.stderr[-400:]}")
             rdir = work / "results" / name
+            if not (rdir / "version.toml").is_file():
+                # Removed below before the run; only rewritten when the checker actually ran. Without
+                # this, a skipped checker would leave upstream's committed results to be compared.
+                raise RuntimeError(f"official runner did not run {name} (not found?): {proc.stdout[-300:]}")
             version = tomllib.loads((rdir / "version.toml").read_text())["version"]
             tests = {
                 f.stem: tomllib.loads(f.read_text(encoding="utf-8"))
@@ -110,4 +116,15 @@ def crosscheck(corpus: Corpus, checkout: Path, revision: str, checkers: list[str
     target = f"{sys.version_info.major}.{sys.version_info.minor}"
     ids = [c.id for c in corpus.cases if c.origin == "conformance"]
     snap = run_all(corpus, names, ids, target=target)
+    for c in snap.checkers:
+        if version_number(c.version) != version_number(official[c.name]["version"]):
+            raise RuntimeError(
+                f"{c.name}: official runner used {official[c.name]['version']!r}, harness {c.version!r}; refusing to compare"
+            )
     return compare(corpus, snap, official, revision)
+
+
+def version_number(text: str) -> str:
+    """``mypy 2.4.1 (compiled: yes)`` -> ``2.4.1``; the formats of the two tools differ only around it."""
+    m = re.search(r"\d+(?:\.\d+)+", text)
+    return m.group(0) if m else text

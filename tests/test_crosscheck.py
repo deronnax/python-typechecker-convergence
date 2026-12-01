@@ -52,3 +52,31 @@ def test_crosscheck_section_renders_and_escapes(tmp_path: Path) -> None:
     page = (tmp_path / "conformance.html").read_text()
     assert "Cross-check against the unmodified official runner" in page
     assert "t&lt;script&gt;" in page and "<script>" not in page.split("Cross-check")[1] and "not any checker" in page
+
+
+def test_a_checker_skipped_by_the_official_runner_is_an_error_not_stale_results(tmp_path: Path, monkeypatch: object) -> None:
+    import subprocess
+
+    import pytest
+
+    from typing_dashboard import crosscheck as X
+
+    res = tmp_path / "conformance" / "results" / "mypy"
+    res.mkdir(parents=True)
+    (tmp_path / "conformance" / "src").mkdir()
+    (res / "version.toml").write_text('version = "mypy 0.0 (committed upstream)"\n')
+    (res / "t.toml").write_text('conformance_automated = "Pass"\n')
+
+    def skipped(*_a: object, **_k: object) -> subprocess.CompletedProcess[str]:
+        return subprocess.CompletedProcess([], 0, "Skipping tests for mypy\n", "")
+
+    monkeypatch.setattr(X.subprocess, "run", skipped)  # type: ignore[attr-defined]
+    with pytest.raises(RuntimeError, match="did not run mypy"):
+        X.run_official(tmp_path, ["mypy"])
+
+
+def test_version_number_ignores_formatting() -> None:
+    from typing_dashboard.crosscheck import version_number
+
+    assert version_number("mypy 2.4.1 (compiled: yes)") == version_number("mypy 2.4.1") == "2.4.1"
+    assert version_number("ty 0.0.115 (82a4d6828 2026-11-30)") == "0.0.115"
