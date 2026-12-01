@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import re
 
-from typing_dashboard.adapters.base import Adapter, Invocation, ParseError
+from typing_dashboard.adapters.base import TARGET_PLATFORM, Adapter, Invocation, ParseError
 from typing_dashboard.models import Diagnostic
 
 _REVEAL = re.compile(r"^revealed-type: Revealed type: `(.*)`$", re.DOTALL)
@@ -43,7 +43,7 @@ class Ty(Adapter):
     ok_exit_codes = frozenset({0, 1})
 
     def invocation(self, exe: str, python_version: str, filename: str, profile: str) -> Invocation:
-        cfg = f'[environment]\npython-version = "{python_version}"\n'
+        cfg = f'[environment]\npython-version = "{python_version}"\npython-platform = "{TARGET_PLATFORM}"\n'
         if profile == "conformance":
             cfg += _CONFORMANCE_RULES
         return Invocation(

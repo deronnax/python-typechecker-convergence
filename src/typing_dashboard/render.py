@@ -298,7 +298,7 @@ def _index(corpus: Corpus, snap: Snapshot, all_comparisons: list[CaseComparison]
         f'A {term("divergence", "divergence")} is an <b>observation</b>, not a verdict: the typing specification is the authority, and no checker (nor the majority) is treated as the reference. '
         'See <a href="about.html">method &amp; limits</a>. This page covers the exploratory corpus; the '
         f'{n_official} official conformance tests have their own <a href="conformance.html">page</a>.</p>',
-        f'<p class="muted">Snapshot {escape(snap.created_at)} · target Python {escape(snap.python_target)} (default) · {escape(snap.platform)} · '
+        f'<p class="muted">Snapshot {escape(snap.created_at)} · target Python {escape(snap.python_target)} (default), target platform {escape(snap.python_platform or 'unspecified')} · run on {escape(snap.platform)} · '
         f"corpus <code>{escape(snap.corpus_revision)}</code> · harness {escape(snap.harness_version)} · {term('normalization', 'normalization')} v{snap.normalization_version}</p>",
         _howto(),
         '<div class="tiles">' + "".join(f'<div class="tile"><b>{n}</b><span>{escape(label)}</span></div>' for n, label in tiles) + "</div>",
@@ -531,7 +531,7 @@ def _about(snap: Snapshot, repo_url: str) -> str:
 <p>A harness that runs identical, self-contained programs through several type checkers, records raw results, and reports where they disagree. It complements, and does not replace, the
 <a href="https://github.com/python/typing/tree/main/conformance">official conformance suite</a>, which measures conformance on spec-defined behavior.</p>
 <h2>Baseline profile</h2>
-<ul><li>Python target {escape(snap.python_target)}, fixed with each checker's own option; the checkers are run without site-packages from the host.</li>
+<ul><li>Python target {escape(snap.python_target)} and target platform {escape(snap.python_platform or 'unspecified')}, both fixed explicitly with each checker's own option so results do not depend on the machine running the harness; the checkers are run without site-packages from the host.</li>
 <li>Each checker runs in its <b>default</b> mode from a temporary directory with an explicit minimal config file, so no project or user configuration leaks in. Settings are not tuned per checker to manufacture agreement.</li>
 <li>Strict modes are not equivalent across checkers and are not part of this baseline.</li>
 <li>Corpus programs are never executed. Checkers that import (execute) the analyzed module, such as Pycroscope, are therefore not run.</li></ul>

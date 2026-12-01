@@ -14,6 +14,10 @@ from pathlib import Path
 from typing_dashboard.models import Diagnostic
 
 PROFILES = ("baseline", "conformance")
+#: Target platform given explicitly to every checker. Their defaults differ (pyright and mypy
+#: use the host OS, basedpyright uses "All"), which would make `sys.platform` checks, and so
+#: results, depend on the machine running the harness.
+TARGET_PLATFORM = "linux"
 
 
 class ParseError(Exception):

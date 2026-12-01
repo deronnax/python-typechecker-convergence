@@ -49,6 +49,7 @@
  "profile": "baseline",
  "original_lines": 18,
  "reduced_lines": 12,
+ "prepass_removed_original_lines": [],
  "candidates_tried": 20,
  "steps_accepted": 2,
  "budget_exhausted": false,
@@ -67,7 +68,7 @@
    "checker": "mypy",
    "status": "ok",
    "exit_code": 1,
-   "duration_s": 0.271,
+   "duration_s": 0.274,
    "command": [
     "mypy",
     "--config-file",
@@ -78,6 +79,8 @@
     "--cache-dir",
     "/dev/null",
     "--no-site-packages",
+    "--platform",
+    "linux",
     "case.py"
    ],
    "stdout": "{\"file\": \"case.py\", \"line\": 12, \"column\": 12, \"end_line\": 12, \"end_column\": 15, \"message\": \"Revealed type is \\\"Any\\\"\", \"hint\": null, \"code\": \"misc\", \"severity\": \"note\"}\n",
@@ -107,12 +110,12 @@
    "checker": "pyright",
    "status": "ok",
    "exit_code": 0,
-   "duration_s": 0.326,
+   "duration_s": 0.302,
    "command": [
     "pyright",
     "--outputjson"
    ],
-   "stdout": "{\n    \"version\": \"1.1.414\",\n    \"time\": \"1796141503103\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-vrtjml5y/case.py\",\n            \"severity\": \"information\",\n            \"message\": \"Type of \\\"add\\\" is \\\"(a: int, b: int) -> int\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 11,\n                    \"character\": 12\n                },\n                \"end\": {\n                    \"line\": 11,\n                    \"character\": 15\n                }\n            }\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 1,\n        \"timeInSec\": 0.132\n    }\n}\n\n",
+   "stdout": "{\n    \"version\": \"1.1.414\",\n    \"time\": \"1796142233880\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-s0jmekb4/case.py\",\n            \"severity\": \"information\",\n            \"message\": \"Type of \\\"add\\\" is \\\"(a: int, b: int) -> int\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 11,\n                    \"character\": 12\n                },\n                \"end\": {\n                    \"line\": 11,\n                    \"character\": 15\n                }\n            }\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 1,\n        \"timeInSec\": 0.11\n    }\n}\n\n",
    "stderr": "",
    "diagnostics": [
     {
@@ -131,7 +134,7 @@
    "profile": "baseline",
    "python_target": "3.15",
    "config_files": {
-    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"typeCheckingMode\": \"standard\", \"include\": [\"case.py\"]}"
+    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"pythonPlatform\": \"Linux\", \"typeCheckingMode\": \"standard\", \"include\": [\"case.py\"]}"
    }
   },
   "basedpyright": {
@@ -139,12 +142,12 @@
    "checker": "basedpyright",
    "status": "ok",
    "exit_code": 0,
-   "duration_s": 0.366,
+   "duration_s": 0.355,
    "command": [
     "basedpyright",
     "--outputjson"
    ],
-   "stdout": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1796141503467\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-xz7vl371/case.py\",\n            \"severity\": \"information\",\n            \"message\": \"Type of \\\"add\\\" is \\\"(a: int, b: int) -> int\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 11,\n                    \"character\": 12\n                },\n                \"end\": {\n                    \"line\": 11,\n                    \"character\": 15\n                }\n            }\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 1,\n        \"timeInSec\": 0.143\n    }\n}\n",
+   "stdout": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1796142234232\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-12809a0z/case.py\",\n            \"severity\": \"information\",\n            \"message\": \"Type of \\\"add\\\" is \\\"(a: int, b: int) -> int\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 11,\n                    \"character\": 12\n                },\n                \"end\": {\n                    \"line\": 11,\n                    \"character\": 15\n                }\n            }\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 1,\n        \"timeInSec\": 0.138\n    }\n}\n",
    "stderr": "",
    "diagnostics": [
     {
@@ -163,7 +166,7 @@
    "profile": "baseline",
    "python_target": "3.15",
    "config_files": {
-    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"typeCheckingMode\": \"standard\", \"include\": [\"case.py\"]}"
+    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"pythonPlatform\": \"Linux\", \"typeCheckingMode\": \"standard\", \"include\": [\"case.py\"]}"
    }
   },
   "pyrefly": {
@@ -171,7 +174,7 @@
    "checker": "pyrefly",
    "status": "ok",
    "exit_code": 0,
-   "duration_s": 0.057,
+   "duration_s": 0.052,
    "command": [
     "pyrefly",
     "check",
@@ -181,7 +184,7 @@
     "pyrefly.toml"
    ],
    "stdout": "{\n  \"errors\": [\n    {\n      \"line\": 12,\n      \"column\": 12,\n      \"stop_line\": 12,\n      \"stop_column\": 17,\n      \"path\": \"case.py\",\n      \"code\": -2,\n      \"name\": \"reveal-type\",\n      \"description\": \"revealed type: (*args: Unknown, **kwargs: Unknown) -> Unknown\",\n      \"concise_description\": \"revealed type: (*args: Unknown, **kwargs: Unknown) -> Unknown\",\n      \"severity\": \"info\"\n    }\n  ]\n}",
-   "stderr": " INFO Checking project configured at `/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-eg4nocja/pyrefly.toml`\n INFO 0 errors\n",
+   "stderr": " INFO Checking project configured at `/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-85jr12_k/pyrefly.toml`\n INFO 0 errors\n",
    "diagnostics": [
     {
      "severity": "information",
@@ -199,7 +202,7 @@
    "profile": "baseline",
    "python_target": "3.15",
    "config_files": {
-    "pyrefly.toml": "python-version = \"3.15\"\nproject-includes = [\"case.py\"]\n"
+    "pyrefly.toml": "python-version = \"3.15\"\npython-platform = \"linux\"\nproject-includes = [\"case.py\"]\n"
    }
   },
   "ty": {
@@ -239,7 +242,7 @@
    "profile": "baseline",
    "python_target": "3.15",
    "config_files": {
-    "ty.toml": "[environment]\npython-version = \"3.15\"\n"
+    "ty.toml": "[environment]\npython-version = \"3.15\"\npython-platform = \"linux\"\n"
    }
   },
   "zuban": {
@@ -247,7 +250,7 @@
    "checker": "zuban",
    "status": "ok",
    "exit_code": 1,
-   "duration_s": 0.026,
+   "duration_s": 0.027,
    "command": [
     "zuban",
     "check",
@@ -257,6 +260,8 @@
     "3.15",
     "--show-column-numbers",
     "--show-error-codes",
+    "--platform",
+    "linux",
     "case.py"
    ],
    "stdout": "case.py:9:1: error: Untyped decorator makes function \"add\" untyped  [untyped-decorator]\ncase.py:12:13: note: Revealed type is \"def (a: builtins.int, b: builtins.int) -> Any\"\nFound 1 errors in 1 file (checked 1 source file)\n",

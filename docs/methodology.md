@@ -1,6 +1,7 @@
 # Methodology
 
 ## Baseline profile
+- Target platform `linux`, passed explicitly to every checker: their defaults differ (pyright/mypy: host OS; basedpyright: "All"), which made `sys.platform` checks depend on the machine (found while investigating basedpyright vs pyright on `directives_version_platform`).
 - Target Python 3.15 (default), passed with each checker's own option and config file.
 - Every run happens in a fresh temporary directory containing only `case.py` and a minimal explicit config; `XDG_CONFIG_HOME` is redirected and the environment is scrubbed of credentials. Checkers are invoked from the project venv by absolute path.
 - Default mode of each checker (mypy: no `--strict`; pyright: `standard`; others: defaults). Strict modes differ in meaning across tools and are out of the baseline. No per-checker tuning to create agreement.

@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import re
 
-from typing_dashboard.adapters.base import Adapter, Invocation, ParseError
+from typing_dashboard.adapters.base import TARGET_PLATFORM, Adapter, Invocation, ParseError
 from typing_dashboard.models import Diagnostic
 
 _REVEAL = re.compile(r"^revealed type: (.*)$", re.DOTALL)
@@ -23,7 +23,10 @@ class Pyrefly(Adapter):
     conformance_error_severities = frozenset({"error", "warning"})
 
     def invocation(self, exe: str, python_version: str, filename: str, profile: str) -> Invocation:
-        cfg = f'python-version = "{python_version}"\nproject-includes = ["{filename}"]\n'
+        cfg = (
+            f'python-version = "{python_version}"\npython-platform = "{TARGET_PLATFORM}"\n'
+            f'project-includes = ["{filename}"]\n'
+        )
         return Invocation([exe, "check", "--output-format", "json", "--config", "pyrefly.toml"], {"pyrefly.toml": cfg})
 
     def parse(self, stdout: str, stderr: str, exit_code: int) -> list[Diagnostic]:

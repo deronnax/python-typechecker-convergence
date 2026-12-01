@@ -32,3 +32,15 @@ case = "generic_default_typevar"
 observation = "inference:15"
 classification = "harness"
 note = "Same rendering difference as inference:11."
+
+[[triage]]
+case = "protocols_class_objects"
+observation = "diagnostic:94"
+classification = "unreviewed"
+note = """Investigated, not yet classified. basedpyright 1.40.2 (built on pyright 1.1.414, standard mode) reports reportRedeclaration on a declaration that is repeated with the *same* type; pyright reports nothing. Minimal reproducer (verified by the harness reducer, reductions/protocols_class_objects__diagnostic94): `class C:` with `attr1: int` and `self.attr1: int = 1` in __init__. Even simpler: `x: int = 1` followed by `x: int = 2` is flagged by basedpyright only. Setting reportRedeclaration = "error" in pyright does not change its result, so this is not a severity setting. The documented description of the rule is identical in both tools. Whether it is intentional is not established: check basedpyright's docs/issues before calling it a policy or a bug. Not a typing-specification matter that this harness can decide; the conformance suite marks the line as not an error."""
+
+[[triage]]
+case = "dataclasses_transform_meta"
+observation = "diagnostic:26"
+classification = "unreviewed"
+note = "Same behavior as protocols_class_objects diagnostic:94 (reportRedeclaration on a same-type redeclaration of an attribute in __init__); see reductions/dataclasses_transform_meta__diagnostic26."

@@ -87,6 +87,8 @@ class Snapshot:
     corpus_revision: str
     checkers: list[CheckerInfo]
     runs: list[RunResult]
+    #: Target platform passed to every checker (``sys.platform`` checks); ``platform`` is the host.
+    python_platform: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -108,4 +110,5 @@ class Snapshot:
             corpus_revision=data["corpus_revision"],
             checkers=[CheckerInfo(**c) for c in data["checkers"]],
             runs=[RunResult.from_dict(r) for r in data["runs"]],
+            python_platform=data.get("python_platform", ""),
         )

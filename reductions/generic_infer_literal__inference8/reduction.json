@@ -60,7 +60,7 @@
    "checker": "mypy",
    "status": "ok",
    "exit_code": 1,
-   "duration_s": 0.279,
+   "duration_s": 0.306,
    "command": [
     "mypy",
     "--config-file",
@@ -71,6 +71,8 @@
     "--cache-dir",
     "/dev/null",
     "--no-site-packages",
+    "--platform",
+    "linux",
     "case.py"
    ],
    "stdout": "{\"file\": \"case.py\", \"line\": 5, \"column\": 12, \"end_line\": 5, \"end_column\": 24, \"message\": \"Revealed type is \\\"int\\\"\", \"hint\": null, \"code\": \"misc\", \"severity\": \"note\"}\n",
@@ -100,12 +102,12 @@
    "checker": "pyright",
    "status": "ok",
    "exit_code": 0,
-   "duration_s": 0.299,
+   "duration_s": 0.321,
    "command": [
     "pyright",
     "--outputjson"
    ],
-   "stdout": "{\n    \"version\": \"1.1.414\",\n    \"time\": \"1796141837751\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-1n5p1c8m/case.py\",\n            \"severity\": \"information\",\n            \"message\": \"Type of \\\"identity(42)\\\" is \\\"int\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 4,\n                    \"character\": 12\n                },\n                \"end\": {\n                    \"line\": 4,\n                    \"character\": 24\n                }\n            }\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 1,\n        \"timeInSec\": 0.105\n    }\n}\n\n",
+   "stdout": "{\n    \"version\": \"1.1.414\",\n    \"time\": \"1796142240568\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-wdo1kitk/case.py\",\n            \"severity\": \"information\",\n            \"message\": \"Type of \\\"identity(42)\\\" is \\\"int\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 4,\n                    \"character\": 12\n                },\n                \"end\": {\n                    \"line\": 4,\n                    \"character\": 24\n                }\n            }\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 1,\n        \"timeInSec\": 0.129\n    }\n}\n\n",
    "stderr": "",
    "diagnostics": [
     {
@@ -124,7 +126,7 @@
    "profile": "baseline",
    "python_target": "3.15",
    "config_files": {
-    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"typeCheckingMode\": \"standard\", \"include\": [\"case.py\"]}"
+    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"pythonPlatform\": \"Linux\", \"typeCheckingMode\": \"standard\", \"include\": [\"case.py\"]}"
    }
   },
   "basedpyright": {
@@ -132,12 +134,12 @@
    "checker": "basedpyright",
    "status": "ok",
    "exit_code": 0,
-   "duration_s": 0.356,
+   "duration_s": 0.351,
    "command": [
     "basedpyright",
     "--outputjson"
    ],
-   "stdout": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1796141838104\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-4nfsj9yk/case.py\",\n            \"severity\": \"information\",\n            \"message\": \"Type of \\\"identity(42)\\\" is \\\"int\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 4,\n                    \"character\": 12\n                },\n                \"end\": {\n                    \"line\": 4,\n                    \"character\": 24\n                }\n            }\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 1,\n        \"timeInSec\": 0.131\n    }\n}\n",
+   "stdout": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1796142240918\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-np9iigdo/case.py\",\n            \"severity\": \"information\",\n            \"message\": \"Type of \\\"identity(42)\\\" is \\\"int\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 4,\n                    \"character\": 12\n                },\n                \"end\": {\n                    \"line\": 4,\n                    \"character\": 24\n                }\n            }\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 1,\n        \"timeInSec\": 0.129\n    }\n}\n",
    "stderr": "",
    "diagnostics": [
     {
@@ -156,7 +158,7 @@
    "profile": "baseline",
    "python_target": "3.15",
    "config_files": {
-    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"typeCheckingMode\": \"standard\", \"include\": [\"case.py\"]}"
+    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"pythonPlatform\": \"Linux\", \"typeCheckingMode\": \"standard\", \"include\": [\"case.py\"]}"
    }
   },
   "pyrefly": {
@@ -164,7 +166,7 @@
    "checker": "pyrefly",
    "status": "ok",
    "exit_code": 0,
-   "duration_s": 0.051,
+   "duration_s": 0.052,
    "command": [
     "pyrefly",
     "check",
@@ -174,7 +176,7 @@
     "pyrefly.toml"
    ],
    "stdout": "{\n  \"errors\": [\n    {\n      \"line\": 5,\n      \"column\": 12,\n      \"stop_line\": 5,\n      \"stop_column\": 26,\n      \"path\": \"case.py\",\n      \"code\": -2,\n      \"name\": \"reveal-type\",\n      \"description\": \"revealed type: int\",\n      \"concise_description\": \"revealed type: int\",\n      \"severity\": \"info\"\n    }\n  ]\n}",
-   "stderr": " INFO Checking project configured at `/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-xus4vjgr/pyrefly.toml`\n INFO 0 errors\n",
+   "stderr": " INFO Checking project configured at `/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-1qgayr_3/pyrefly.toml`\n INFO 0 errors\n",
    "diagnostics": [
     {
      "severity": "information",
@@ -192,7 +194,7 @@
    "profile": "baseline",
    "python_target": "3.15",
    "config_files": {
-    "pyrefly.toml": "python-version = \"3.15\"\nproject-includes = [\"case.py\"]\n"
+    "pyrefly.toml": "python-version = \"3.15\"\npython-platform = \"linux\"\nproject-includes = [\"case.py\"]\n"
    }
   },
   "ty": {
@@ -200,7 +202,7 @@
    "checker": "ty",
    "status": "ok",
    "exit_code": 0,
-   "duration_s": 0.018,
+   "duration_s": 0.015,
    "command": [
     "ty",
     "check",
@@ -232,7 +234,7 @@
    "profile": "baseline",
    "python_target": "3.15",
    "config_files": {
-    "ty.toml": "[environment]\npython-version = \"3.15\"\n"
+    "ty.toml": "[environment]\npython-version = \"3.15\"\npython-platform = \"linux\"\n"
    }
   },
   "zuban": {
@@ -250,6 +252,8 @@
     "3.15",
     "--show-column-numbers",
     "--show-error-codes",
+    "--platform",
+    "linux",
     "case.py"
    ],
    "stdout": "case.py:5:13: note: Revealed type is \"Literal[42]?\"\nSuccess: no issues found in 1 source file\n",

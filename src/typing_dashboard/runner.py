@@ -18,7 +18,7 @@ from pathlib import Path
 
 from typing_dashboard import __version__
 from typing_dashboard.adapters import ALL_ADAPTERS, Adapter
-from typing_dashboard.adapters.base import ParseError, strip_ansi
+from typing_dashboard.adapters.base import TARGET_PLATFORM, ParseError, strip_ansi
 from typing_dashboard.corpus import Case, Corpus, supports
 from typing_dashboard.models import (
     NORMALIZATION_VERSION,
@@ -170,6 +170,7 @@ def run_all(
         corpus_revision=corpus.revision,
         checkers=infos,
         runs=runs,
+        python_platform=TARGET_PLATFORM,
     )
 
 

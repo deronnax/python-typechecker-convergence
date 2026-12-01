@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 
-from typing_dashboard.adapters.base import Adapter, Invocation, ParseError
+from typing_dashboard.adapters.base import TARGET_PLATFORM, Adapter, Invocation, ParseError
 from typing_dashboard.models import Diagnostic
 
 _REVEAL = re.compile(r'^Revealed type is "(.*)"$', re.DOTALL)
@@ -34,7 +34,7 @@ class Mypy(Adapter):
         extra = ["--enable-error-code", "deprecated"] if profile == "conformance" else []
         return Invocation(
             [exe, "--config-file", "mypy.ini", "--output", "json", "--no-incremental",
-             "--cache-dir", "/dev/null", "--no-site-packages", *extra, filename],
+             "--cache-dir", "/dev/null", "--no-site-packages", "--platform", TARGET_PLATFORM, *extra, filename],
             {"mypy.ini": _INI.format(py=python_version)},
         )
 
@@ -101,7 +101,7 @@ class Zuban(Adapter):
         extra = ["--enable-error-code", "deprecated"] if profile == "conformance" else []
         return Invocation(
             [exe, "check", "--config-file", "mypy.ini", "--python-version", python_version,
-             "--show-column-numbers", "--show-error-codes", *extra, filename],
+             "--show-column-numbers", "--show-error-codes", "--platform", TARGET_PLATFORM, *extra, filename],
             {"mypy.ini": _INI.format(py=python_version)},
         )
 
