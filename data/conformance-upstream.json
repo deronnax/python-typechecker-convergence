@@ -18,7 +18,8 @@
    "tests": {
     "aliases_explicit": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not reject specialization of type alias that has already been implicitly specialized."
     },
     "aliases_implicit": {
      "conformant": "Pass",
@@ -26,7 +27,8 @@
     },
     "aliases_newtype": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "`NewType`s are incorrectly considered to be classes."
     },
     "aliases_recursive": {
      "conformant": "Pass",
@@ -38,7 +40,8 @@
     },
     "aliases_typealiastype": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Incorrectly rejects some recursive type aliases using `TypeAliasType`.\nIncorrectly rejects the use of a class-scoped `TypeVar` in a `TypeAliasType` definition."
     },
     "aliases_variance": {
      "conformant": "Pass",
@@ -50,19 +53,23 @@
     },
     "annotations_forward_refs": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not report error for a forward reference that is not enclosed in quotes.\nDoes not report error for use of quoted type with `|` operator (runtime error).\nResolves some forward references in type annotations in classes at the point of definition instead of end-of-scope"
     },
     "annotations_future_import": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Resolves some forward references in type annotations in classes at the point of definition instead of end-of-scope"
     },
     "annotations_generators": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not report incompatible `Generator` type in `yield from` statement."
     },
     "annotations_methods": {
      "conformant": "Pass",
-     "automated": "Pass"
+     "automated": "Pass",
+     "notes": "Type evaluation differs from other type checkers because of ambiguity in the spec related to method bindings."
     },
     "annotations_typeexpr": {
      "conformant": "Pass",
@@ -70,11 +77,13 @@
     },
     "callables_annotation": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Incorrectly treats `*args: T, **kwargs: T` as `...` when `T` is specialized to `Any`.\nDoes not treat `*args: Any, **kargs: Any` as `...` when separated by keyword parameter."
     },
     "callables_kwargs": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Allows callable without kwargs to be assigned to callable with unpacked kwargs."
     },
     "callables_protocol": {
      "conformant": "Pass",
@@ -86,35 +95,43 @@
     },
     "classes_classvar": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Internal error if `TypeVarTuple` is used in `ClassVar`.\nDoes not reject use of `ParamSpec` in `ClassVar`.\nRejects `ClassVar` nested in `Annotated`.\nDoes not reject use of `ClassVar` in `TypeAlias` definition."
     },
     "classes_override": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not honor `@override` compatibility checks for `__init__` and `__new__`:\nthe incompatible constructor overrides in `ChildC2` are not flagged."
     },
     "constructors_call_init": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not report errors during binding to self parameter of `__init__` method.\nDoes not reject use of class-scoped type variables in annotation of self parameter in `__init__` method."
     },
     "constructors_call_metaclass": {
      "conformant": "Unsupported",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not honor metaclass `__call__` method when evaluating constructor call.\nDoes not skip evaluation of `__new__` and `__init__` if custom metaclass call returns non-class."
     },
     "constructors_call_new": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not support `__new__` return type that is not a subclass of the class being constructed.\nDoes not skip evaluation of `__init__` based on `__new__` return type.\nDoes not report errors during binding to `cls` parameter of `__new__` method."
     },
     "constructors_call_type": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not validate call to custom metaclass `__call__` method through `type[T]`."
     },
     "constructors_callable": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not generate a union type for `__new__` and `__init__` when converting class to callable.\nDoes not ignore `__init__` based on `__new__` return type when converting class to callable.\nDoes not support `__new__` return type that is different from class being constructed."
     },
     "constructors_consistency": {
      "conformant": "Pass",
-     "automated": "Pass"
+     "automated": "Pass",
+     "notes": "Does not report inconsistency between `__new__` and `__init__` (optional)."
     },
     "dataclasses_descriptors": {
      "conformant": "Not scored",
@@ -122,7 +139,8 @@
     },
     "dataclasses_final": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Wrongly requires a `Final` dataclass field to be initialized at class level.\nDoesn't support `Final` nested inside `ClassVar`."
     },
     "dataclasses_frozen": {
      "conformant": "Pass",
@@ -130,7 +148,8 @@
     },
     "dataclasses_hash": {
      "conformant": "Unsupported",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not synthesize `__hash__ = None` as a class attribute for unhashable dataclasses.\nDoes not report when an unhashable dataclass has `__hash__` called directly on an instance.\nDoes not report when dataclass is not compatible with `Hashable` protocol."
     },
     "dataclasses_inheritance": {
      "conformant": "Pass",
@@ -154,7 +173,8 @@
     },
     "dataclasses_slots": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not reject write to instance variable that is not defined in `__slots__`."
     },
     "dataclasses_transform_class": {
      "conformant": "Pass",
@@ -162,15 +182,18 @@
     },
     "dataclasses_transform_converter": {
      "conformant": "Unsupported",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Converter parameter not yet supported."
     },
     "dataclasses_transform_field": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not properly handle field constructor that has default value for `kw_only` or `init` parameter."
     },
     "dataclasses_transform_func": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not handle `kw_only=False` override when `kw_only_default=True`.\nDoes not report error when `order=False` and comparison operators are used."
     },
     "dataclasses_transform_meta": {
      "conformant": "Pass",
@@ -178,7 +201,8 @@
     },
     "dataclasses_usage": {
      "conformant": "Pass",
-     "automated": "Pass"
+     "automated": "Pass",
+     "notes": "Does not detect unannotated usage of `dataclasses.field()`."
     },
     "directives_assert_type": {
      "conformant": "Pass",
@@ -198,7 +222,8 @@
     },
     "directives_no_type_check": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not honor `@no_type_check` class decorator (allowed).\nDoes not reject invalid call of `@no_type_check` function."
     },
     "directives_reveal_type": {
      "conformant": "Pass",
@@ -210,7 +235,8 @@
     },
     "directives_type_ignore": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not honor `# type: ignore` comment if comment includes additional text."
     },
     "directives_type_ignore_file1": {
      "conformant": "Pass",
@@ -222,7 +248,8 @@
     },
     "directives_version_platform": {
      "conformant": "Pass",
-     "automated": "Pass"
+     "automated": "Pass",
+     "notes": "Does not understand three-element form of `sys.version` checks.\nDoes not understand `os.name` checks."
     },
     "enums_behaviors": {
      "conformant": "Pass",
@@ -234,19 +261,23 @@
     },
     "enums_expansion": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Improperly applies narrowing to `Flag` subclass."
     },
     "enums_member_names": {
      "conformant": "Pass",
-     "automated": "Pass"
+     "automated": "Pass",
+     "notes": "Does not support special-cased handling of member name literal types in some cases (optional)."
     },
     "enums_member_values": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not enforce declared type of `_value_`.\nDoes not enforce assigned tuple types for enum members (optional)."
     },
     "enums_members": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not treat attribute with annotation and no assignment as non-member.\nDoes not treat callables as non-members.\nDoes not honor `enum.member` as method decorator.\nDoes not properly handle aliased enum members.\nDoes not support `_ignore_` mechanism (optional).\nDoes not treat attributes with private names as non-members."
     },
     "exceptions_context_managers": {
      "conformant": "Pass",
@@ -254,7 +285,8 @@
     },
     "generics_base_class": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not detect inconsistent type variable ordering."
     },
     "generics_basic": {
      "conformant": "Pass",
@@ -262,11 +294,13 @@
     },
     "generics_defaults": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not detect a `TypeVar` with a default used after a `TypeVarTuple`.\nDoes not fully support defaults on `TypeVarTuple` and `ParamSpec`."
     },
     "generics_defaults_referential": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not correctly handle defaults referencing other `TypeVar`s."
     },
     "generics_defaults_specialization": {
      "conformant": "Pass",
@@ -302,7 +336,8 @@
     },
     "generics_self_advanced": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not infer the type of an unannotated `self` parameter to be type `Self`.\nDoes not retain `Self` when calling method that returns `Self`.\nDoes not infer the type of an unannotated `cls` parameter to be type `type[Self]`.\nDoes not retain `Self` when accessing attribute through `type[Self]`."
     },
     "generics_self_attributes": {
      "conformant": "Pass",
@@ -326,27 +361,33 @@
     },
     "generics_syntax_declarations": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Doesn't flag TypeVar with empty constraints."
     },
     "generics_syntax_infer_variance": {
      "conformant": "Unsupported",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Type parameter syntax not yet supported."
     },
     "generics_syntax_scoping": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not following runtime scoping rules for type parameters in all cases."
     },
     "generics_type_erasure": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Infers `Node[Never]` instead of `Node[Any]` when argument is not provided."
     },
     "generics_typevartuple_args": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not enforce that tuples captured by `TypeVarTuple` are of the same length."
     },
     "generics_typevartuple_basic": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not enforce that tuples captured by `TypeVarTuple` are same length."
     },
     "generics_typevartuple_callable": {
      "conformant": "Pass",
@@ -362,7 +403,8 @@
     },
     "generics_typevartuple_specialization": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Incorrectly specializes generic alias that includes a `TypeVar` and `TypeVarTuple` if no type arguments are provided.\nRejects specialization of generic type alias defined as a tuple containing a `TypeVar`."
     },
     "generics_typevartuple_unpack": {
      "conformant": "Pass",
@@ -374,31 +416,38 @@
     },
     "generics_upper_bound": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not reject use of type variable within an upper bound."
     },
     "generics_variance": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not reject use of class-scoped `TypeVar` used in a base class when variance is incompatible."
     },
     "generics_variance_inference": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "polymorphic functions with bound self type influence variance inference,\nwhich is not part of the variance inference algorithm as described in the spec.\nSee gh-2281 for details."
     },
     "historical_positional": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not reject positional-only parameter after non-positional-only parameter.\nTreats keyword-only parameter as positional-only.\nApplies legacy positional-only rules when PEP 570 syntax is used."
     },
     "literals_interactions": {
      "conformant": "Not scored",
-     "automated": "Pass"
+     "automated": "Pass",
+     "notes": "Does not narrow `str` or `LiteralString` types to `Literal` string types via equality or containment checks."
     },
     "literals_literalstring": {
      "conformant": "Unsupported",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Support for `LiteralString` is not implemented."
     },
     "literals_parameterizations": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not reject tuple within `Literal`."
     },
     "literals_semantics": {
      "conformant": "Pass",
@@ -406,7 +455,8 @@
     },
     "namedtuples_define_class": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not reject override of named tuple attribute in child class.\nDoes not support version-conditional fields."
     },
     "namedtuples_define_functional": {
      "conformant": "Pass",
@@ -418,7 +468,8 @@
     },
     "namedtuples_usage": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not reject attempt to delete named tuple field by name."
     },
     "narrowing_typeguard": {
      "conformant": "Pass",
@@ -438,15 +489,18 @@
     },
     "overloads_definitions": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Allows `@override` to be on all overloads and implementation, instead of just implementation."
     },
     "overloads_definitions_stub": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Allows `@override` to appear in a stub file not on the first overload."
     },
     "overloads_evaluation": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not expand boolean arguments to `Literal[True]` and `Literal[False]`.\nDoes not expand enum arguments to literal variants.\nDoes not expand tuple arguments to possible combinations.\nEvaluates `Any` in some cases where overload is not ambiguous."
     },
     "protocols_class_objects": {
      "conformant": "Pass",
@@ -454,11 +508,13 @@
     },
     "protocols_definition": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not detect protocol mismatch if concrete method is missing annotations.\nDoes not detect protocol mismatch if concrete method's parameters are position-only."
     },
     "protocols_explicit": {
      "conformant": "Pass",
-     "automated": "Pass"
+     "automated": "Pass",
+     "notes": "Does not report unimplemented attributes for class that explicitly derives from protocol until it is instantiated."
     },
     "protocols_generic": {
      "conformant": "Pass",
@@ -478,7 +534,8 @@
     },
     "protocols_runtime_checkable": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not report unsafe overlap for `runtime_checkable` protocol."
     },
     "protocols_self": {
      "conformant": "Pass",
@@ -490,15 +547,18 @@
     },
     "protocols_variance": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "False report of ParamSpec variance keywords."
     },
     "qualifiers_annotated": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not allow `ClassVar` to be nested within `Annotated`.\nDoes not allow `Final` to be nested within `Annotated`.\nDoes not allow `Required` and `NotRequired` to be nested within `Annotated`.\nDoes not reject `type[T]` compatibility for type alias defined with `Annotated`.\nDoes not reject call of type alias defined with `Annotated`."
     },
     "qualifiers_final_annotation": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not treat use of `Final` name as if it was replaced by the literal in `NamedTuple` definition.\nDoes not allow conditional assignment of `Final` instance variable in `__init__` method.\nDoes not allow redefinition of private class variable that is marked `Final` in parent class.\nDoes not report modification of local `Final` variable via `for` statement."
     },
     "qualifiers_final_decorator": {
      "conformant": "Pass",
@@ -526,11 +586,13 @@
     },
     "specialtypes_type": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not treat `type` same as `type[Any]` for `assert_type`.\nDoes not allow access to unknown attributes from object of type `type[Any]`."
     },
     "tuples_type_compat": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not support tuple narrowing based on `len()` type guard (optional).\nIncorrectly marks a match case as unreachable."
     },
     "tuples_type_form": {
      "conformant": "Pass",
@@ -538,15 +600,18 @@
     },
     "tuples_unpacked": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "\"More than one unpack\" error is missing in some cases."
     },
     "typeddicts_alt_syntax": {
      "conformant": "Pass",
-     "automated": "Pass"
+     "automated": "Pass",
+     "notes": "Does not support keyword-argument form of alternative syntax (deprecated in 3.11)."
     },
     "typeddicts_class_syntax": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not support version-conditional items in `TypedDict` definitions."
     },
     "typeddicts_extra_items": {
      "conformant": "Unsupported",
@@ -574,7 +639,8 @@
     },
     "typeddicts_readonly_inheritance": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Incorrectly rejects non-`ReadOnly` override of `ReadOnly` item.\nIncorrectly rejects override of `ReadOnly` item with another `ReadOnly` item with narrower type.\nIncorrectly rejects override of `NotRequired ReadOnly` item with a `Required ReadOnly` item."
     },
     "typeddicts_readonly_kwargs": {
      "conformant": "Pass",
@@ -582,7 +648,8 @@
     },
     "typeddicts_readonly_update": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Incorrectly allows update of `ReadOnly` item.\nIncorrectly rejects update involving an item with `Never` type."
     },
     "typeddicts_required": {
      "conformant": "Pass",
@@ -598,7 +665,8 @@
     },
     "typeforms_typeform": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not support assigning `Union` and `GenericAlias` objects to their runtime types."
     }
    }
   },
@@ -620,7 +688,8 @@
     },
     "aliases_implicit": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Fails to handle various weird annotations.\nVarious bugs with resolving generic aliases."
     },
     "aliases_newtype": {
      "conformant": "Not scored",
@@ -632,7 +701,8 @@
     },
     "aliases_type_statement": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Fails to reject various weird annotations.\nRejects a valid recursive generic type alias."
     },
     "aliases_typealiastype": {
      "conformant": "Not scored",
@@ -648,11 +718,13 @@
     },
     "annotations_forward_refs": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Fails to reject `\"x\" | int` annotations that fail at runtime.\nResolves forward references in type annotations in classes at the point of definition instead of end-of-scope\nRejects some valid quoted annotations."
     },
     "annotations_future_import": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Forward references to nested classes are not resolved\nNested classes are resolved, but its type is Any\nResolves some class annotations to outer names instead of shadowing class bindings"
     },
     "annotations_generators": {
      "conformant": "Not scored",
@@ -664,7 +736,8 @@
     },
     "annotations_typeexpr": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Fails to reject various weird annotations"
     },
     "callables_annotation": {
      "conformant": "Not scored",
@@ -996,7 +1069,8 @@
     },
     "literals_parameterizations": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Fails to reject various invalid literal parameterizations."
     },
     "literals_semantics": {
      "conformant": "Not scored",
@@ -1028,7 +1102,8 @@
     },
     "overloads_basic": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does less literal promotion than the test asks for."
     },
     "overloads_consistency": {
      "conformant": "Not scored",
@@ -1040,7 +1115,8 @@
     },
     "overloads_definitions_stub": {
      "conformant": "Unsupported",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not support checking stubs."
     },
     "overloads_evaluation": {
      "conformant": "Not scored",
@@ -1048,7 +1124,8 @@
     },
     "protocols_class_objects": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Abstract `type[Proto]` still allows protocol class objects in some paths."
     },
     "protocols_definition": {
      "conformant": "Not scored",
@@ -1060,7 +1137,8 @@
     },
     "protocols_generic": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Treats global object as a literal."
     },
     "protocols_merging": {
      "conformant": "Not scored",
@@ -1092,7 +1170,8 @@
     },
     "qualifiers_annotated": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Fails to reject various weird annotations.\nFalse positive on lambda in `Annotated`."
     },
     "qualifiers_final_annotation": {
      "conformant": "Not scored",
@@ -1108,7 +1187,8 @@
     },
     "specialtypes_never": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not enforce invariance in some contexts\nDoes not allow `Any` to be assigned to `Never`"
     },
     "specialtypes_none": {
      "conformant": "Not scored",
@@ -1196,7 +1276,8 @@
     },
     "typeforms_typeform": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Fails to reject various weird annotations"
     }
    }
   },
@@ -1496,7 +1577,8 @@
     },
     "generics_self_advanced": {
      "conformant": "Pass",
-     "automated": "Pass"
+     "automated": "Pass",
+     "notes": "Treats attributes not initialized on the class as instance-only."
     },
     "generics_self_attributes": {
      "conformant": "Pass",
@@ -1843,11 +1925,13 @@
     },
     "annotations_forward_refs": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Prefers to resolve forward references in classes outside of the class instead of end-of-scope"
     },
     "annotations_future_import": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Prefers to resolve forward references in classes outside of the class instead of end-of-scope"
     },
     "annotations_generators": {
      "conformant": "Pass",
@@ -1855,7 +1939,8 @@
     },
     "annotations_methods": {
      "conformant": "Pass",
-     "automated": "Pass"
+     "automated": "Pass",
+     "notes": "Type evaluation differs from other type checkers because of ambiguity in the spec related to method bindings."
     },
     "annotations_typeexpr": {
      "conformant": "Pass",
@@ -1883,7 +1968,8 @@
     },
     "classes_override": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not honor `@override` compatibility checks for `__init__` and `__new__`:\nthe incompatible constructor overrides in `ChildC2` are not flagged."
     },
     "constructors_call_init": {
      "conformant": "Pass",
@@ -1991,7 +2077,8 @@
     },
     "directives_no_type_check": {
      "conformant": "Pass",
-     "automated": "Pass"
+     "automated": "Pass",
+     "notes": "Does not honor `@no_type_check` class decorator (allowed)."
     },
     "directives_reveal_type": {
      "conformant": "Pass",
@@ -2039,7 +2126,8 @@
     },
     "enums_members": {
      "conformant": "Pass",
-     "automated": "Pass"
+     "automated": "Pass",
+     "notes": "Does not support `_ignore_` mechanism (optional)."
     },
     "exceptions_context_managers": {
      "conformant": "Pass",
@@ -2079,7 +2167,8 @@
     },
     "generics_paramspec_semantics": {
      "conformant": "Pass",
-     "automated": "Pass"
+     "automated": "Pass",
+     "notes": "Constraint solver doesn't find common type for two signatures captured by a single `ParamSpec` (allowed)."
     },
     "generics_paramspec_specialization": {
      "conformant": "Pass",
@@ -2283,7 +2372,8 @@
     },
     "protocols_variance": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Doesn't support variance keyword arguments to ParamSpec."
     },
     "qualifiers_annotated": {
      "conformant": "Pass",
@@ -2315,7 +2405,8 @@
     },
     "specialtypes_sentinels": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Requires the string passed to `Sentinel` to match the assigned variable name.\nThis causes valid sentinel types and narrowing operations to be rejected."
     },
     "specialtypes_type": {
      "conformant": "Pass",
@@ -2485,7 +2576,8 @@
     },
     "constructors_call_init": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not reject invalid argument types to an inherited constructor in a specialized subclass of a generic superclass."
     },
     "constructors_call_metaclass": {
      "conformant": "Pass",
@@ -2501,7 +2593,8 @@
     },
     "constructors_callable": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not include `__init__` when `__new__` returns `Self`.\nDoes not ignore `__init__` when `__new__` returns `Any`.\nUnions overload return types."
     },
     "constructors_consistency": {
      "conformant": "Not scored",
@@ -2841,7 +2934,8 @@
     },
     "protocols_class_objects": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not reject protocol classes where `type[Proto]` requires a concrete class.\nIncorrectly considers instance attributes as satisfying protocol members on class objects."
     },
     "protocols_definition": {
      "conformant": "Not scored",
@@ -2849,11 +2943,13 @@
     },
     "protocols_explicit": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Allows abstract protocol methods with no default implementation to be called via `super()` on a protocol subclass.\nAllows instantiation of protocol subclasses with uninitialized `ClassVar` members."
     },
     "protocols_generic": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not reject incompatible non-generic implementations of generic protocol methods."
     },
     "protocols_merging": {
      "conformant": "Not scored",
@@ -2865,11 +2961,13 @@
     },
     "protocols_recursive": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Fails to solve a type variable involving a recursive generic protocol."
     },
     "protocols_runtime_checkable": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Does not reject `isinstance()` or `issubclass()` calls against runtime-checkable protocols where there is an unsafe overlap between the type of the first argument and the protocol."
     },
     "protocols_self": {
      "conformant": "Not scored",
@@ -2917,7 +3015,8 @@
     },
     "specialtypes_type": {
      "conformant": "Partial",
-     "automated": "Fail"
+     "automated": "Fail",
+     "notes": "Treats `type` equivalently to `type[object]` rather than `type[typing.Any]`."
     },
     "tuples_type_compat": {
      "conformant": "Not scored",

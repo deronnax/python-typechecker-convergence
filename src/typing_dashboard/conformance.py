@@ -27,7 +27,7 @@ def import_upstream(checkout: Path) -> dict[str, Any]:
     checkers: dict[str, Any] = {}
     for d in sorted(p for p in results.iterdir() if p.is_dir()):
         version = tomllib.loads((d / "version.toml").read_text(encoding="utf-8"))["version"]
-        tests: dict[str, dict[str, str]] = {}
+        tests: dict[str, dict[str, str]] = {}  # per test: conformant, automated and (when written) notes
         for f in sorted(d.glob("*.toml")):
             if f.name == "version.toml":
                 continue
@@ -37,6 +37,9 @@ def import_upstream(checkout: Path) -> dict[str, Any]:
                 "conformant": data.get("conformant", "Not scored"),
                 "automated": data.get("conformance_automated", "Not recorded"),
             }
+            if data.get("notes", "").strip():
+                # Free text written by the typing council's reviewers; copied verbatim.
+                tests[f.stem]["notes"] = data["notes"].strip()
         counts: dict[str, int] = {}
         automated: dict[str, int] = {}
         for t in tests.values():

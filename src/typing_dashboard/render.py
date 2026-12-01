@@ -243,7 +243,7 @@ def build_site(
     checkers = [c.name for c in snap.checkers if c.available and c.version != "n/a"]
     pages = 0
     for cmp in comparisons:
-        (out / "cases" / f"{cmp.case.id}.html").write_text(_case_page(corpus, snap, cmp, repo_url), encoding="utf-8")
+        (out / "cases" / f"{cmp.case.id}.html").write_text(_case_page(corpus, snap, cmp, repo_url, conformance), encoding="utf-8")
         pages += 1
     (out / "index.html").write_text(_index(corpus, snap, comparisons, checkers), encoding="utf-8")
     (out / "conformance.html").write_text(_conformance_page(conformance, comparisons, checkers, crosscheck), encoding="utf-8")
@@ -373,7 +373,7 @@ def _index(corpus: Corpus, snap: Snapshot, all_comparisons: list[CaseComparison]
     return _page("Python type checker convergence", "".join(body), 0, "diff")
 
 
-def _case_page(corpus: Corpus, snap: Snapshot, cmp: CaseComparison, repo_url: str) -> str:
+def _case_page(corpus: Corpus, snap: Snapshot, cmp: CaseComparison, repo_url: str, conformance: dict[str, Any] | None = None) -> str:
     c = cmp.case
     div_lines = {ln for d in cmp.divergences for ln in d.highlight_lines}
     src_lines = c.source.rstrip("\n").split("\n")
@@ -425,6 +425,8 @@ def _case_page(corpus: Corpus, snap: Snapshot, cmp: CaseComparison, repo_url: st
             if tri:
                 b.append(f" — {escape(tri.note)}" + "".join(f' · <a href="{escape(i)}">{escape(i)}</a>' for i in tri.issues))
             b.append("</p>")
+    if conformance and c.origin == "conformance":
+        b.append(_upstream_scoring(conformance, c.id))
     b.append(f"<h2>Per-checker results</h2><table><thead><tr><th>Checker</th><th>Version</th><th>Execution</th><th>Exit</th><th>Time</th><th>Diagnostics (<b>reveal</b> = {term('reveal_type', 'reveal_type', 1)} output)</th></tr></thead><tbody>")
     versions = {k.name: k.version for k in snap.checkers}
     for ck, r in cmp.runs.items():
@@ -584,6 +586,21 @@ def _about(snap: Snapshot, repo_url: str) -> str:
 {_typeshed_table(snap)}
 <p><a href="{repo_url}">Source, corpus and documentation</a></p>"""
     return _page("Method & limits", body, 0, "about")
+
+
+def _upstream_scoring(conf: dict[str, Any], test: str) -> str:
+    rows = []
+    for ck, d in conf["checkers"].items():
+        t = d["tests"].get(test)
+        if t:
+            notes = escape(t.get("notes", "")) or '<span class="muted">no note</span>'
+            rows.append(f"<tr><td>{escape(ck)}</td><td>{escape(t['conformant'])}</td><td>{escape(t['automated'])}</td><td>{notes}</td></tr>")
+    return (
+        "<h2>Scoring by the typing council's reviewers (imported)</h2>"
+        f'<p class="muted">Copied verbatim from the official results at revision <code>{escape(conf["upstream_revision"][:12])}</code>, produced with the checker versions upstream used. '
+        "“Manual” is a human verdict, “Automated” the official marker check; the notes describe known gaps of the whole test, not necessarily the observation above.</p>"
+        "<table><thead><tr><th>Checker</th><th>Manual</th><th>Automated</th><th>Reviewer notes</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>"
+    )
 
 
 def _typeshed_table(snap: Snapshot) -> str:

@@ -46,3 +46,177 @@ observation = "diagnostic:26"
 classification = "policy"
 issues = ["https://github.com/DetachHead/basedpyright/issues/70", "https://github.com/microsoft/pyright/issues/7192"]
 note = "Same deliberate basedpyright behavior as protocols_class_objects diagnostic:94 (same-type redeclaration of an attribute in __init__); see reductions/dataclasses_transform_meta__diagnostic26."
+
+[[triage]]
+case = "dataclasses_hash"
+observation = "diagnostic:17"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 17 of the official test dataclasses_hash.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/dataclasses_hash.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "dataclasses_hash"
+observation = "diagnostic:18"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 18 of the official test dataclasses_hash.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/dataclasses_hash.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "dataclasses_hash"
+observation = "diagnostic:39"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 39 of the official test dataclasses_hash.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/dataclasses_hash.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "dataclasses_hash"
+observation = "diagnostic:40"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 40 of the official test dataclasses_hash.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/dataclasses_hash.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "dataclasses_transform_converter"
+observation = "diagnostic:118"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 118 of the official test dataclasses_transform_converter.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/dataclasses_transform_converter.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "generics_paramspec_variance"
+observation = "diagnostic:15"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 15 of the official test generics_paramspec_variance.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/generics_paramspec_variance.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "generics_paramspec_variance"
+observation = "diagnostic:30"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 30 of the official test generics_paramspec_variance.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/generics_paramspec_variance.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "generics_paramspec_variance"
+observation = "diagnostic:111"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 111 of the official test generics_paramspec_variance.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/generics_paramspec_variance.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "generics_paramspec_variance"
+observation = "diagnostic:132"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 132 of the official test generics_paramspec_variance.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/generics_paramspec_variance.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "generics_paramspec_variance"
+observation = "diagnostic:151"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 151 of the official test generics_paramspec_variance.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/generics_paramspec_variance.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "generics_typevartuple_variance"
+observation = "diagnostic:14"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 14 of the official test generics_typevartuple_variance.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/generics_typevartuple_variance.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "generics_typevartuple_variance"
+observation = "diagnostic:18"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 18 of the official test generics_typevartuple_variance.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/generics_typevartuple_variance.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "generics_typevartuple_variance"
+observation = "diagnostic:28"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 28 of the official test generics_typevartuple_variance.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/generics_typevartuple_variance.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "generics_typevartuple_variance"
+observation = "diagnostic:31"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 31 of the official test generics_typevartuple_variance.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/generics_typevartuple_variance.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "generics_typevartuple_variance"
+observation = "diagnostic:68"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 68 of the official test generics_typevartuple_variance.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/generics_typevartuple_variance.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "generics_typevartuple_variance"
+observation = "diagnostic:83"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 83 of the official test generics_typevartuple_variance.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/generics_typevartuple_variance.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "generics_typevartuple_variance"
+observation = "diagnostic:107"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 107 of the official test generics_typevartuple_variance.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/generics_typevartuple_variance.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "literals_literalstring"
+observation = "diagnostic:65"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 65 of the official test literals_literalstring.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/literals_literalstring.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "literals_literalstring"
+observation = "diagnostic:119"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 119 of the official test literals_literalstring.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/literals_literalstring.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "literals_literalstring"
+observation = "diagnostic:133"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 133 of the official test literals_literalstring.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/literals_literalstring.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "literals_literalstring"
+observation = "diagnostic:171"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 171 of the official test literals_literalstring.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/literals_literalstring.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "typeddicts_extra_items"
+observation = "diagnostic:73"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 73 of the official test typeddicts_extra_items.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/typeddicts_extra_items.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "typeddicts_extra_items"
+observation = "diagnostic:109"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 109 of the official test typeddicts_extra_items.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/typeddicts_extra_items.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "typeddicts_extra_items"
+observation = "diagnostic:215"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 215 of the official test typeddicts_extra_items.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/typeddicts_extra_items.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "typeddicts_extra_items"
+observation = "diagnostic:222"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 222 of the official test typeddicts_extra_items.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/typeddicts_extra_items.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "typeddicts_extra_items"
+observation = "diagnostic:242"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 242 of the official test typeddicts_extra_items.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/typeddicts_extra_items.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "typeddicts_extra_items"
+observation = "diagnostic:256"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 256 of the official test typeddicts_extra_items.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/typeddicts_extra_items.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "typeddicts_extra_items"
+observation = "diagnostic:257"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 257 of the official test typeddicts_extra_items.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/typeddicts_extra_items.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "typeddicts_extra_items"
+observation = "diagnostic:268"
+classification = "unsupported-feature"
+note = """Required error (`# E` at line 268 of the official test typeddicts_extra_items.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/typeddicts_extra_items.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""

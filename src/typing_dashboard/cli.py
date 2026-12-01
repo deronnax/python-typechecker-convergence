@@ -59,6 +59,9 @@ def _parser() -> argparse.ArgumentParser:
     xc.add_argument("checkout", type=Path, help="checkout of github.com/python/typing at the pinned revision")
     xc.add_argument("--conformance", type=Path, default=Path("data/conformance-upstream.json"))
     xc.add_argument("--output", "-o", type=Path, default=Path("out/crosscheck.json"))
+    ts = sub.add_parser("triage-suggest", help="print triage entries derivable from official evidence (for human review; nothing is written)")
+    ts.add_argument("--results", type=Path, default=DEFAULT_RESULTS)
+    ts.add_argument("--conformance", type=Path, default=Path("data/conformance-upstream.json"))
     sub.add_parser("check-links", help="check that spec/doc links and anchors resolve (needs network)")
     t = sub.add_parser("import-conformance-tests", help="copy the official test programs into corpus/conformance")
     t.add_argument("checkout", type=Path)
@@ -85,6 +88,16 @@ def main(argv: list[str] | None = None) -> int:
         corpus = load_corpus(args.corpus)
         if args.command == "validate":
             print(f"OK: {len(corpus.cases)} cases, revision {corpus.revision}")
+            return 0
+        if args.command == "triage-suggest":
+            from typing_dashboard.compare import compare_snapshot
+            from typing_dashboard.suggest_triage import suggest, to_toml
+
+            snap = Snapshot.from_dict(json.loads(args.results.read_text(encoding="utf-8")))
+            conf = json.loads(args.conformance.read_text(encoding="utf-8"))
+            entries = suggest(corpus, compare_snapshot(corpus, snap), conf)
+            print(to_toml(entries), end="")
+            print(f"{len(entries)} suggestion(s); review, then append to corpus/triage.toml", file=sys.stderr)
             return 0
         if args.command == "crosscheck":
             from typing_dashboard.crosscheck import crosscheck
