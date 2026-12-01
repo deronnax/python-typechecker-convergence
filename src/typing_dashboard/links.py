@@ -20,6 +20,8 @@ def collect_urls(corpus: Corpus) -> dict[str, list[str]]:
     for key, concept in GLOSSARY.items():
         if concept.url:
             used.setdefault(concept.url, []).append(f"glossary:{key}")
+        if concept.guide:
+            used.setdefault(concept.guide[1], []).append(f"glossary:{key}")
     for case in corpus.cases:
         for url in case.spec:
             used.setdefault(url, []).append(case.id)

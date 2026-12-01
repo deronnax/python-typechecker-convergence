@@ -41,3 +41,37 @@ def test_unknown_schema_version_is_rejected() -> None:
 
     with pytest.raises(ValueError, match="schema_version"):
         Snapshot.from_dict({"schema_version": 999})
+
+
+def _cmp(runs_spec: dict[str, list[int]]):  # type: ignore[no-untyped-def]
+    from typing_dashboard.compare import compare_case
+    from typing_dashboard.models import Diagnostic, RunResult, Status
+    from tests.test_compare import case
+
+    runs = {
+        n: RunResult("c", n, Status.OK, 0, 0.0, [], "", "", [Diagnostic("error", ln, "x") for ln in lines])
+        for n, lines in runs_spec.items()
+    }
+    return compare_case(case(), runs)
+
+
+def test_plain_summary_wording() -> None:
+    from typing_dashboard.render import plain_summary
+
+    assert "All 2 checkers accept" in plain_summary(_cmp({"a": [], "b": []}))
+    assert "nothing to investigate" in plain_summary(_cmp({"a": [3], "b": [3]}))
+    text = plain_summary(_cmp({"a": [3], "b": [], "c": []}))
+    assert "2 of 3 checkers accept" in text and "on line 3, a report an error while b, c do not" in text
+    assert "nothing to compare" in plain_summary(_cmp({"a": [1]}))
+
+
+def test_case_page_has_plain_words_and_why_box(tmp_path: Path) -> None:
+    corpus = load_corpus(ROOT / "corpus")
+    snap = Snapshot.from_dict(json.loads((ROOT / "snapshots/latest/results.json").read_text()))
+    build_site(corpus, snap, None, tmp_path, "https://example.invalid")
+    page = (tmp_path / "cases/decorator_untyped.html").read_text()
+    assert "In plain words:" in page and "Why might checkers differ here?" in page
+    index = (tmp_path / "index.html").read_text()
+    assert "New here?" in index and "Interesting disagreements" in index
+    assert "window.GLOSSARY" in (tmp_path / "glossary.js").read_text()
+    assert "help-example" in index

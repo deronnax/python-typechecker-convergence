@@ -42,6 +42,12 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid va
 .src{display:grid;grid-template-columns:auto 1fr}.src .n{color:var(--muted);text-align:right;padding-right:10px;user-select:none}.src span{white-space:pre}.src .hl{background:rgba(154,103,0,.18)}
 .note{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--card);padding:8px 12px;border-radius:4px;margin:10px 0}
 a.term{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:help}a.term:hover{color:var(--accent)}
+a.term::after{content:"?";display:inline-block;margin-left:3px;width:1.15em;height:1.15em;line-height:1.1em;text-align:center;font-size:.72em;font-weight:600;border:1px solid var(--muted);border-radius:50%;color:var(--muted);vertical-align:.12em;text-decoration:none}
+a.term:hover::after{border-color:var(--accent);color:var(--accent)}
+dialog#help pre{margin:10px 0 0;white-space:pre-wrap}dialog#help .guide{display:block;margin-top:6px}
+.howto{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;background:var(--card);padding:6px 14px;margin:12px 0}.howto summary{font-weight:600}.howto li{margin:4px 0}
+.plain{font-size:16px;border-left:4px solid var(--accent);padding:4px 12px;margin:10px 0;background:var(--card)}
+.why{border:1px dashed var(--line);border-radius:4px;padding:6px 14px;margin:10px 0}.why ul{margin:4px 0 4px 18px;padding:0}
 dialog#help{max-width:520px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);padding:18px 20px}
 dialog#help::backdrop{background:rgba(0,0,0,.45)}dialog#help h2{margin:0 0 8px;border:0;font-size:18px}dialog#help .grp{color:var(--muted);font-size:13px;margin:0 0 6px}
 dialog#help .row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:14px}dialog#help button{font:inherit;padding:4px 14px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--fg);cursor:pointer}
@@ -56,6 +62,8 @@ if(a){var g=window.GLOSSARY[a.dataset.term];if(!g)return;e.preventDefault();
 document.getElementById('help-title').textContent=g.title;document.getElementById('help-group').textContent=g.group;
 document.getElementById('help-text').textContent=g.summary;var l=document.getElementById('help-link');
 if(g.url){l.href=g.url;l.textContent=g.label+' ↗';l.hidden=false}else{l.hidden=true}
+var ex=document.getElementById('help-example');if(g.example){ex.textContent=g.example;ex.hidden=false}else{ex.hidden=true}
+var gd=document.getElementById('help-guide');if(g.guide){gd.href=g.guide[1];gd.textContent='Beginner-friendly guide: '+g.guide[0]+' \u2197';gd.hidden=false}else{gd.hidden=true}
 var m=document.getElementById('help-more');m.href=a.getAttribute('href');d.showModal();return}
 if(e.target===d)d.close()});
 document.getElementById('help-close').addEventListener('click',function(){d.close()})})();
@@ -83,7 +91,7 @@ def _page(title: str, body: str, depth: int = 0, active: str = "") -> str:
     nav = "".join(
         f'<a href="{p}{href}"{" aria-current=page" if key == active else ""}>{label}</a>'
         for key, href, label in (
-            ("diff", "index.html", "Differential testing"),
+            ("diff", "index.html", "Checker comparison"),
             ("conf", "conformance.html", "Official conformance"),
             ("concepts", "concepts.html", "Concepts"),
             ("about", "about.html", "Method & limits"),
@@ -94,7 +102,7 @@ def _page(title: str, body: str, depth: int = 0, active: str = "") -> str:
         f"<title>{escape(title)}</title><link rel=stylesheet href=\"{p}style.css\"></head><body>"
         f'<header class="top"><div class="in"><strong>Python type checker convergence</strong><nav>{nav}</nav></div></header>'
         f"<main>{body}</main>"
-        '<dialog id="help" aria-labelledby="help-title"><p class="grp" id="help-group"></p><h2 id="help-title"></h2><p id="help-text"></p>'
+        '<dialog id="help" aria-labelledby="help-title"><p class="grp" id="help-group"></p><h2 id="help-title"></h2><p id="help-text"></p><pre id="help-example" hidden></pre><a id="help-guide" class="guide" target="_blank" rel="noopener" hidden></a>'
         '<div class="row"><span><a id="help-link" target="_blank" rel="noopener"></a> · <a id="help-more">All concepts</a></span>'
         '<button id="help-close" type="button">Close</button></div></dialog>'
         f'<script src="{p}glossary.js"></script><script src="{p}app.js"></script></body></html>'
@@ -153,6 +161,50 @@ def _status_badge(case: Case, depth: int) -> str:
     return f' <span class="tag">{inner}</span>'
 
 
+def _names(names: list[str]) -> str:
+    return ", ".join(names)
+
+
+def plain_summary(cmp: CaseComparison) -> str:
+    """One or two sentences in plain language describing what the checkers did."""
+    n = len(cmp.comparable)
+    if n < 2:
+        return "Fewer than two checkers completed normally, so there is nothing to compare for this program."
+    acc = [c for c, v in cmp.verdicts.items() if v == "accepted"]
+    rej = [c for c, v in cmp.verdicts.items() if v == "rejected"]
+    if not rej:
+        head = f"All {n} checkers accept this program (they report no error)."
+    elif not acc:
+        head = f"All {n} checkers reject this program (each reports at least one error)."
+    else:
+        head = f"{len(acc)} of {n} checkers accept this program ({_names(acc)}); {len(rej)} reject it ({_names(rej)})."
+    if not cmp.divergences:
+        return head + " They also agree on every error line and every revealed type, so there is nothing to investigate."
+    parts = []
+    for d in cmp.divergences[:3]:
+        if d.kind == "diagnostic":
+            yes = [c for g in d.groups for c in g if d.values[c].startswith("error")]
+            no = [c for g in d.groups for c in g if not d.values[c].startswith("error")]
+            parts.append(f"on line {d.line}, {_names(yes)} report an error while {_names(no)} do not")
+        else:
+            shown = "; ".join(f"{_names(list(g))}: {d.values[g[0]]}" for g in d.groups[:3])
+            parts.append(f"on line {d.line}, the inferred type differs ({shown})")
+    more = f" (and {len(cmp.divergences) - 3} more)" if len(cmp.divergences) > 3 else ""
+    return head + " They disagree: " + "; ".join(parts) + more + "."
+
+
+def _why_box(cmp: CaseComparison, depth: int) -> str:
+    if not cmp.divergences:
+        return ""
+    return (
+        '<div class="why"><b>Why might checkers differ here?</b><ul>'
+        f"<li><b>The specification leaves it open.</b> Most {term('inference', 'type inference', depth)} (what type an unannotated expression gets) is not specified, so each checker makes its own design choice. That is usually not a bug.</li>"
+        "<li><b>Different defaults.</b> A checker can be stricter or more lenient by policy (for example whether unannotated functions are checked).</li>"
+        "<li><b>A limitation or a bug.</b> Only after checking the specification and the checker's documentation. This dashboard does not decide it for you.</li></ul>"
+        f'See also {term("divergence", "what a divergence means", depth)}.</div>'
+    )
+
+
 def _kind(kind: str, depth: int = 0) -> str:
     return term("accepted-rejected" if kind == "diagnostic" else "inference", KIND_LABEL[kind], depth)
 
@@ -175,7 +227,7 @@ def build_site(corpus: Corpus, snap: Snapshot, conformance: dict[str, Any] | Non
     (out / "app.js").write_text(JS, encoding="utf-8")
     (out / "glossary.js").write_text(
         "window.GLOSSARY=" + json.dumps(
-            {k: {"title": c.title, "summary": c.summary, "url": c.url, "label": c.link_label, "group": c.group} for k, c in GLOSSARY.items()},
+            {k: {"title": c.title, "summary": c.summary, "url": c.url, "label": c.link_label, "group": c.group, "example": c.example, "guide": c.guide} for k, c in GLOSSARY.items()},
             ensure_ascii=False,
         ) + ";",
         encoding="utf-8",
@@ -192,6 +244,35 @@ def build_site(corpus: Corpus, snap: Snapshot, conformance: dict[str, Any] | Non
     (out / "about.html").write_text(_about(snap, repo_url), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     return pages + 4
+
+
+def _howto() -> str:
+    return (
+        '<details class="howto" open><summary>New here? How to read this page</summary><ul>'
+        "<li><b>What it is.</b> A type checker (mypy, pyright, …) reads your annotated Python and reports errors without running it. "
+        "Here, the same small programs are given to several checkers, and we record where they <b>disagree</b>.</li>"
+        f"<li><b>Why it matters.</b> If your code passes one checker and fails another, you hit friction. Agreement helps developers, CI and coding assistants.</li>"
+        f"<li><b>Reading the table.</b> ✓ accepted means no error was reported; ✗ rejected means at least one. "
+        f"A disagreement is <i>not</i> automatically a bug: often the {term('inference', 'specification says little')} about the case.</li>"
+        f"<li><b>Unfamiliar word?</b> Terms with a <b>?</b> (like {term('narrowing', 'narrowing')} or {term('variance', 'variance')}) open a short explanation with an example and a link to the documentation. "
+        '<a href="concepts.html">All concepts</a>.</li>'
+        '<li><b>Looking for the official scores?</b> They are on the <a href="conformance.html">conformance page</a>, kept separate from this comparison.</li></ul></details>'
+    )
+
+
+def _start_here(comparisons: list[CaseComparison]) -> str:
+    ranked = sorted((c for c in comparisons if c.divergences), key=lambda c: (-len(c.divergences), c.case.id))[:5]
+    if not ranked:
+        return ""
+    rows = "".join(
+        f'<tr><td><a href="cases/{c.case.id}.html">{escape(c.case.title)}</a></td><td>{escape(plain_summary(c))}</td></tr>'
+        for c in ranked
+    )
+    return (
+        "<h2>Interesting disagreements to start with</h2>"
+        '<p class="muted">The cases where checkers differ in the most places (a way to find examples, not a ranking of checkers).</p>'
+        f"<table><thead><tr><th>Case</th><th>What happens</th></tr></thead><tbody>{rows}</tbody></table>"
+    )
 
 
 def _index(corpus: Corpus, snap: Snapshot, all_comparisons: list[CaseComparison], checkers: list[str]) -> str:
@@ -212,13 +293,14 @@ def _index(corpus: Corpus, snap: Snapshot, all_comparisons: list[CaseComparison]
         (len(unavailable), "runs unavailable (unsupported)"),
     ]
     body = [
-        "<h1>Differential testing of Python type checkers</h1>",
+        "<h1>Do Python type checkers agree?</h1>",
         '<p class="muted">The same small programs are given to several type checkers under a documented baseline. '
         f'A {term("divergence", "divergence")} is an <b>observation</b>, not a verdict: the typing specification is the authority, and no checker (nor the majority) is treated as the reference. '
         'See <a href="about.html">method &amp; limits</a>. This page covers the exploratory corpus; the '
         f'{n_official} official conformance tests have their own <a href="conformance.html">page</a>.</p>',
         f'<p class="muted">Snapshot {escape(snap.created_at)} · target Python {escape(snap.python_target)} (default) · {escape(snap.platform)} · '
         f"corpus <code>{escape(snap.corpus_revision)}</code> · harness {escape(snap.harness_version)} · {term('normalization', 'normalization')} v{snap.normalization_version}</p>",
+        _howto(),
         '<div class="tiles">' + "".join(f'<div class="tile"><b>{n}</b><span>{escape(label)}</span></div>' for n, label in tiles) + "</div>",
         "<h2>Checkers</h2><table><thead><tr><th>Checker</th><th>Version</th><th>Baseline profile</th><th>Runs</th></tr></thead><tbody>",
     ]
@@ -230,6 +312,7 @@ def _index(corpus: Corpus, snap: Snapshot, all_comparisons: list[CaseComparison]
             f"<td>{escape(info.profile)}</td><td>{ok} of {len(runs)} completed</td></tr>"
         )
     body.append("</tbody></table>")
+    body.append(_start_here(comparisons))
     # by area
     by_area: dict[str, list[CaseComparison]] = defaultdict(list)
     for item in comparisons:
@@ -292,6 +375,8 @@ def _case_page(corpus: Corpus, snap: Snapshot, cmp: CaseComparison, repo_url: st
         f'<p class="muted"><code>{c.id}</code>{_status_badge(c, 1)} · {term(AREA_TERMS.get(c.area), c.area, 1)} · origin: {escape(c.origin)} · {term("profile", "profile", 1)}: {escape(c.profile)} · needs Python ≥ {c.min_python} · '
         f'{" ".join(f"<span class=tag>{term(key_for_tag(t), t, 1)}</span>" for t in c.tags)}</p>',
         f"<p>{escape(c.description)}</p>",
+        f'<p class="plain"><b>In plain words:</b> {escape(plain_summary(cmp))}</p>',
+        _why_box(cmp, 1),
         f'<p><b>Result:</b> {escape(_case_status_label(cmp))}'
         + (f' · excluded from comparison: {escape(", ".join(f"{k} ({v})" for k, v in cmp.excluded.items()))}' if cmp.excluded else "")
         + "</p>",
@@ -431,7 +516,9 @@ def _concepts_page() -> str:
         for key in sorted(keys, key=lambda k: GLOSSARY[k].title.lower()):
             c = GLOSSARY[key]
             link = f' <a href="{escape(c.url)}">{escape(c.link_label)} ↗</a>' if c.url else ' <span class="muted">(no dedicated specification section)</span>'
-            b.append(f'<section id="{key}"><h3>{escape(c.title)}</h3><p>{escape(c.summary)}{link}</p></section>')
+            guide = f'<br><a href="{escape(c.guide[1])}">Beginner-friendly guide: {escape(c.guide[0])} ↗</a>' if c.guide else ""
+            ex = f"<pre>{escape(c.example)}</pre>" if c.example else ""
+            b.append(f'<section id="{key}"><h3>{escape(c.title)}</h3><p>{escape(c.summary)}{link}{guide}</p>{ex}</section>')
         b.append("</div>")
     return _page("Concepts", "".join(b), 0, "concepts")
 

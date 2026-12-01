@@ -7,7 +7,7 @@ the spec says nothing, to the page that does). ``tests/test_concepts.py`` checks
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 SPEC = "https://typing.python.org/en/latest/spec"
 
@@ -19,6 +19,10 @@ class Concept:
     url: str | None = None
     link_label: str = "Typing specification"
     group: str = "Typing concepts"
+    #: Short illustrative snippet shown in the help dialog.
+    example: str | None = None
+    #: (label, url) of a beginner-friendly guide, usually mypy's documentation.
+    guide: tuple[str, str] | None = None
 
 
 def _c(title: str, summary: str, url: str | None = None, label: str = "Typing specification", group: str = "Typing concepts") -> Concept:
@@ -91,6 +95,38 @@ GLOSSARY: dict[str, Concept] = {
     "profile": _c("Baseline and conformance profiles", "Baseline: each checker's default mode, explicit minimal config. Conformance: the options the official suite's runner uses, so imported tests keep their original meaning.", None, group="This dashboard"),
     "normalization": _c("Normalization", "Only cosmetic differences between revealed types are removed: module prefixes, quote style, order of union and Literal members. Anything else (Any vs Unknown, literal vs int, callable rendering) is shown as a difference.", None, group="This dashboard"),
 }
+
+_MYPY = "https://mypy.readthedocs.io/en/stable"
+
+_EXTRAS: dict[str, dict[str, object]] = {
+    "generics": {"example": "def first[T](items: list[T]) -> T:\n    return items[0]\n\nreveal_type(first([1, 2]))  # int", "guide": ("mypy: generics", f"{_MYPY}/generics.html")},
+    "bound": {"example": "def biggest[T: int](a: T, b: T) -> T: ...\n\nbiggest(1, 2)      # OK\nbiggest('a', 'b')  # error: str is not an int"},
+    "constraints": {"example": "def add[T: (int, str)](a: T, b: T) -> T: ...\n\nadd(1, 2)      # OK, T is int\nadd(1, 'a')    # error: mixes both"},
+    "variance": {"example": "ints: list[int] = [1]\nnums: list[float] = ints  # error: list is invariant\n\nfrom collections.abc import Sequence\nok: Sequence[float] = ints  # OK: Sequence is read-only (covariant)"},
+    "defaults": {"example": "class Pair[A, B = int]: ...\n\nx: Pair[str]  # same as Pair[str, int]"},
+    "paramspec": {"example": "def logged[**P, R](f: Callable[P, R]) -> Callable[P, R]:\n    def inner(*a: P.args, **k: P.kwargs) -> R:\n        return f(*a, **k)\n    return inner"},
+    "typevartuple": {"example": "def pack[*Ts](*args: *Ts) -> tuple[*Ts]:\n    return args\n\nreveal_type(pack(1, 'a'))  # tuple[int, str]"},
+    "self": {"example": "class Base:\n    def clone(self) -> Self: ...\nclass Child(Base): ...\n\nreveal_type(Child().clone())  # Child, not Base"},
+    "overload": {"example": "@overload\ndef parse(x: int) -> str: ...\n@overload\ndef parse(x: str) -> int: ...\ndef parse(x): ...  # the real implementation", "guide": ("mypy: function overloading", f"{_MYPY}/more_types.html#function-overloading")},
+    "narrowing": {"example": "def f(x: int | None) -> int:\n    if x is None:\n        return 0\n    return x + 1  # x is int here", "guide": ("mypy: type narrowing", f"{_MYPY}/type_narrowing.html")},
+    "typeguard": {"example": "def all_str(v: list[object]) -> TypeGuard[list[str]]: ...\n\nif all_str(items):\n    ...  # items is list[str] here"},
+    "typeis": {"example": "def is_int(v: int | str) -> TypeIs[int]: ...\n\nif is_int(x): ...   # int\nelse: ...          # str (negative case narrows too)"},
+    "assert_never": {"example": "def f(x: int | str) -> None:\n    if isinstance(x, int): ...\n    elif isinstance(x, str): ...\n    else:\n        assert_never(x)  # OK: nothing left"},
+    "optional": {"example": "def f(s: str | None) -> int:\n    return s.count('a')  # error: s may be None", "guide": ("mypy: optional types", f"{_MYPY}/kinds_of_types.html#optional-types-and-the-none-type")},
+    "union": {"example": "def f(x: int | str) -> None:\n    x.upper()  # error: int has no upper()"},
+    "literal": {"example": "mode: Literal['r', 'w'] = 'r'\nmode = 'x'  # error", "guide": ("mypy: literal types", f"{_MYPY}/literal_types.html")},
+    "final": {"example": "LIMIT: Final = 10\nLIMIT = 11  # error: cannot reassign"},
+    "protocol": {"example": "class Closeable(Protocol):\n    def close(self) -> None: ...\n\nclass File:  # no inheritance needed\n    def close(self) -> None: ...\n\nc: Closeable = File()  # OK", "guide": ("mypy: protocols", f"{_MYPY}/protocols.html")},
+    "typeddict": {"example": "class Movie(TypedDict):\n    name: str\n    year: NotRequired[int]\n\nm: Movie = {'name': 'Brazil'}  # OK", "guide": ("mypy: TypedDict", f"{_MYPY}/typed_dict.html")},
+    "kwargs": {"example": "class Opts(TypedDict):\n    verbose: bool\n\ndef run(**kwargs: Unpack[Opts]) -> None: ...\n\nrun(verbose=True)"},
+    "alias": {"example": "type Json = dict[str, Json] | list[Json] | str | int | None"},
+    "newtype": {"example": "UserId = NewType('UserId', int)\n\nuid: UserId = UserId(1)\nuid2: UserId = 1  # error: a plain int is not a UserId"},
+    "dataclass": {"example": "@dataclass\nclass A:\n    x: int = 0\n    y: str  # error: non-default after default"},
+    "reveal_type": {"example": "x = [1, 2]\nreveal_type(x)  # mypy: list[int]\n                 # pyright: list[int]\n                 # (message wording differs per checker)"},
+    "any-unknown": {"example": "x = []\nreveal_type(x)  # mypy: list[Any]\n                 # pyright/ty: list[Unknown]"},
+}
+
+GLOSSARY = {k: replace(v, **_EXTRAS[k]) if k in _EXTRAS else v for k, v in GLOSSARY.items()}  # type: ignore[arg-type]
 
 #: Exploratory tags and area names -> glossary key (case-insensitive lookup on tags).
 TAG_ALIASES = {"generic": "generics", "pep696": "defaults", "dataclass": "dataclass", "subtyping": "subtyping"}
