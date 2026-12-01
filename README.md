@@ -28,6 +28,7 @@ uv run typing-dashboard list              # cases and installed checkers
 uv run typing-dashboard run               # all cases x all checkers -> snapshots/latest/results.json
 uv run typing-dashboard run -c mypy -c ty --case narrow_truthiness   # subset
 uv run typing-dashboard build             # -> site/index.html (static, open directly)
+uv run typing-dashboard reduce decorator_untyped --kind inference --line 16   # minimal verified reproducer, see docs/reduction.md
 uv run typing-dashboard import-conformance /path/to/python-typing-checkout        # upstream result files
 uv run typing-dashboard import-conformance-tests /path/to/python-typing-checkout  # the 146 test programs
 uv run pytest                             # unit + integration tests

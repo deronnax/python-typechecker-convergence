@@ -1,0 +1,226 @@
+{
+ "case": "protocols_class_objects",
+ "origin": "conformance",
+ "status": "official",
+ "original_sha256": "7f6d1ef1fc09e1cebcb32b386a7b70b332273e371c8e23f2d72583cf9df45ff6",
+ "reduced_sha256": "c25078a9c3401a51e8d3f837c1983c52622c3781bcc6a343cfbf311eb59c8623",
+ "divergence": {
+  "kind": "diagnostic",
+  "line_in_original": 94
+ },
+ "signature": {
+  "kind": "diagnostic",
+  "checkers": [
+   "basedpyright",
+   "pyright"
+  ],
+  "rejecting": [
+   "basedpyright"
+  ],
+  "accepting": [
+   "pyright"
+  ],
+  "allowed_codes": {
+   "basedpyright": [
+    "reportRedeclaration"
+   ]
+  },
+  "revealed_normalized": null
+ },
+ "python_target": "3.15",
+ "profile": "conformance",
+ "original_lines": 109,
+ "reduced_lines": 5,
+ "prepass_removed_original_lines": [
+  29,
+  34,
+  58,
+  74,
+  104,
+  106,
+  107,
+  108
+ ],
+ "candidates_tried": 55,
+ "steps_accepted": 22,
+ "budget_exhausted": false,
+ "independently_verified": true,
+ "checker_versions": {
+  "mypy": "mypy 2.4.1 (compiled: yes)",
+  "pyright": "pyright 1.1.414",
+  "basedpyright": "basedpyright 1.40.2",
+  "pyrefly": "pyrefly 1.5.1",
+  "ty": "ty 0.0.115 (82a4d6828 2026-11-30)",
+  "zuban": "zuban 0.11.1"
+ },
+ "verification_runs": {
+  "mypy": {
+   "case_id": "protocols_class_objects",
+   "checker": "mypy",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.279,
+   "command": [
+    "mypy",
+    "--config-file",
+    "mypy.ini",
+    "--output",
+    "json",
+    "--no-incremental",
+    "--cache-dir",
+    "/dev/null",
+    "--no-site-packages",
+    "--enable-error-code",
+    "deprecated",
+    "protocols_class_objects.py"
+   ],
+   "stdout": "\n",
+   "stderr": "",
+   "diagnostics": [],
+   "detail": null,
+   "source_sha256": "c25078a9c3401a51e8d3f837c1983c52622c3781bcc6a343cfbf311eb59c8623",
+   "profile": "conformance",
+   "python_target": "3.15",
+   "config_files": {
+    "mypy.ini": "[mypy]\npython_version = 3.15\nignore_missing_imports = False\n"
+   }
+  },
+  "pyright": {
+   "case_id": "protocols_class_objects",
+   "checker": "pyright",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.316,
+   "command": [
+    "pyright",
+    "--outputjson"
+   ],
+   "stdout": "{\n    \"version\": \"1.1.414\",\n    \"time\": \"1796141862139\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 0.12\n    }\n}\n\n",
+   "stderr": "",
+   "diagnostics": [],
+   "detail": null,
+   "source_sha256": "c25078a9c3401a51e8d3f837c1983c52622c3781bcc6a343cfbf311eb59c8623",
+   "profile": "conformance",
+   "python_target": "3.15",
+   "config_files": {
+    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"typeCheckingMode\": \"standard\", \"include\": [\"protocols_class_objects.py\"]}"
+   }
+  },
+  "basedpyright": {
+   "case_id": "protocols_class_objects",
+   "checker": "basedpyright",
+   "status": "ok",
+   "exit_code": 1,
+   "duration_s": 0.355,
+   "command": [
+    "basedpyright",
+    "--outputjson"
+   ],
+   "stdout": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1796141862491\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-2rab6ht9/protocols_class_objects.py\",\n            \"severity\": \"error\",\n            \"message\": \"Declaration \\\"attr1\\\" is obscured by a declaration of the same name\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 1,\n                    \"character\": 4\n                },\n                \"end\": {\n                    \"line\": 1,\n                    \"character\": 9\n                }\n            },\n            \"rule\": \"reportRedeclaration\"\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 1,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 0.13\n    }\n}\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "line": 2,
+     "message": "Declaration \"attr1\" is obscured by a declaration of the same name",
+     "code": "reportRedeclaration",
+     "column": 5,
+     "end_line": 2,
+     "end_column": 10,
+     "revealed": null
+    }
+   ],
+   "detail": null,
+   "source_sha256": "c25078a9c3401a51e8d3f837c1983c52622c3781bcc6a343cfbf311eb59c8623",
+   "profile": "conformance",
+   "python_target": "3.15",
+   "config_files": {
+    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"typeCheckingMode\": \"standard\", \"include\": [\"protocols_class_objects.py\"]}"
+   }
+  },
+  "pyrefly": {
+   "case_id": "protocols_class_objects",
+   "checker": "pyrefly",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.053,
+   "command": [
+    "pyrefly",
+    "check",
+    "--output-format",
+    "json",
+    "--config",
+    "pyrefly.toml"
+   ],
+   "stdout": "{\n  \"errors\": []\n}",
+   "stderr": " INFO Checking project configured at `/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-cv1lfkhu/pyrefly.toml`\n INFO 0 errors\n",
+   "diagnostics": [],
+   "detail": null,
+   "source_sha256": "c25078a9c3401a51e8d3f837c1983c52622c3781bcc6a343cfbf311eb59c8623",
+   "profile": "conformance",
+   "python_target": "3.15",
+   "config_files": {
+    "pyrefly.toml": "python-version = \"3.15\"\nproject-includes = [\"protocols_class_objects.py\"]\n"
+   }
+  },
+  "ty": {
+   "case_id": "protocols_class_objects",
+   "checker": "ty",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.024,
+   "command": [
+    "ty",
+    "check",
+    "--config-file",
+    "ty.toml",
+    "--output-format",
+    "gitlab",
+    "--no-progress",
+    "--color",
+    "never",
+    "protocols_class_objects.py"
+   ],
+   "stdout": "[]",
+   "stderr": "",
+   "diagnostics": [],
+   "detail": null,
+   "source_sha256": "c25078a9c3401a51e8d3f837c1983c52622c3781bcc6a343cfbf311eb59c8623",
+   "profile": "conformance",
+   "python_target": "3.15",
+   "config_files": {
+    "ty.toml": "[environment]\npython-version = \"3.15\"\n\n[rules]\ndeprecated = \"error\"\ninvalid-legacy-positional-parameter = \"error\"\nredundant-final-classvar = \"error\"\nassert-type-unspellable-subtype = \"ignore\"\ninvalid-enum-member-annotation = \"error\"\nmismatched-newtype-name = \"error\"\nmismatched-typevar-name = \"error\"\nmismatched-typevartuple-name = \"error\"\nmismatched-type-alias-name = \"error\"\nmismatched-paramspec-name = \"error\"\nmismatched-typeddict-name = \"error\"\nsingle-overload = \"error\"\nsuspicious-type-is-narrowing = \"error\"\ninvalid-named-tuple-override = \"error\"\nambiguous-protocol-member = \"error\"\n"
+   }
+  },
+  "zuban": {
+   "case_id": "protocols_class_objects",
+   "checker": "zuban",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.027,
+   "command": [
+    "zuban",
+    "check",
+    "--config-file",
+    "mypy.ini",
+    "--python-version",
+    "3.15",
+    "--show-column-numbers",
+    "--show-error-codes",
+    "--enable-error-code",
+    "deprecated",
+    "protocols_class_objects.py"
+   ],
+   "stdout": "Success: no issues found in 1 source file\n",
+   "stderr": "",
+   "diagnostics": [],
+   "detail": null,
+   "source_sha256": "c25078a9c3401a51e8d3f837c1983c52622c3781bcc6a343cfbf311eb59c8623",
+   "profile": "conformance",
+   "python_target": "3.15",
+   "config_files": {
+    "mypy.ini": "[mypy]\npython_version = 3.15\nignore_missing_imports = False\n"
+   }
+  }
+ }
+}

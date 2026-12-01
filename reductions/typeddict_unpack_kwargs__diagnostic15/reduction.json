@@ -1,0 +1,380 @@
+{
+ "case": "typeddict_unpack_kwargs",
+ "origin": "original",
+ "status": "experimental",
+ "original_sha256": "c34a95289657cf5bb6a5d5c6bd8380af01a782216ea8c997129108b8e341b880",
+ "reduced_sha256": "71697f530b8ac5beff4f0a3b6150d0fb147976505da7f20ca0b108ff1f5ff897",
+ "divergence": {
+  "kind": "diagnostic",
+  "line_in_original": 15
+ },
+ "signature": {
+  "kind": "diagnostic",
+  "checkers": [
+   "basedpyright",
+   "mypy",
+   "pyrefly",
+   "pyright",
+   "ty",
+   "zuban"
+  ],
+  "rejecting": [
+   "basedpyright",
+   "mypy",
+   "pyrefly",
+   "pyright",
+   "zuban"
+  ],
+  "accepting": [
+   "ty"
+  ],
+  "allowed_codes": {
+   "basedpyright": [
+    "reportCallIssue"
+   ],
+   "mypy": [
+    "call-arg"
+   ],
+   "pyrefly": [
+    "unexpected-keyword"
+   ],
+   "pyright": [
+    "reportCallIssue"
+   ],
+   "zuban": [
+    "call-arg"
+   ]
+  },
+  "revealed_normalized": null
+ },
+ "python_target": "3.15",
+ "profile": "baseline",
+ "original_lines": 15,
+ "reduced_lines": 8,
+ "prepass_removed_original_lines": [
+  13,
+  14
+ ],
+ "candidates_tried": 20,
+ "steps_accepted": 3,
+ "budget_exhausted": false,
+ "independently_verified": true,
+ "checker_versions": {
+  "mypy": "mypy 2.4.1 (compiled: yes)",
+  "pyright": "pyright 1.1.414",
+  "basedpyright": "basedpyright 1.40.2",
+  "pyrefly": "pyrefly 1.5.1",
+  "ty": "ty 0.0.115 (82a4d6828 2026-11-30)",
+  "zuban": "zuban 0.11.1"
+ },
+ "verification_runs": {
+  "mypy": {
+   "case_id": "typeddict_unpack_kwargs",
+   "checker": "mypy",
+   "status": "ok",
+   "exit_code": 1,
+   "duration_s": 0.272,
+   "command": [
+    "mypy",
+    "--config-file",
+    "mypy.ini",
+    "--output",
+    "json",
+    "--no-incremental",
+    "--cache-dir",
+    "/dev/null",
+    "--no-site-packages",
+    "case.py"
+   ],
+   "stdout": "{\"file\": \"case.py\", \"line\": 8, \"column\": 0, \"end_line\": 8, \"end_column\": 35, \"message\": \"Unexpected keyword argument \\\"verbose\\\" for \\\"run\\\"\", \"hint\": null, \"code\": \"call-arg\", \"severity\": \"error\"}\n{\"file\": \"case.py\", \"line\": 8, \"column\": 0, \"end_line\": 8, \"end_column\": 35, \"message\": \"Unexpected keyword argument \\\"level\\\" for \\\"run\\\"\", \"hint\": null, \"code\": \"call-arg\", \"severity\": \"error\"}\n{\"file\": \"case.py\", \"line\": 8, \"column\": 0, \"end_line\": 8, \"end_column\": 35, \"message\": \"Unexpected keyword argument \\\"extra\\\" for \\\"run\\\"\", \"hint\": null, \"code\": \"call-arg\", \"severity\": \"error\"}\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "line": 8,
+     "message": "Unexpected keyword argument \"verbose\" for \"run\"",
+     "code": "call-arg",
+     "column": 1,
+     "end_line": 8,
+     "end_column": null,
+     "revealed": null
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "message": "Unexpected keyword argument \"level\" for \"run\"",
+     "code": "call-arg",
+     "column": 1,
+     "end_line": 8,
+     "end_column": null,
+     "revealed": null
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "message": "Unexpected keyword argument \"extra\" for \"run\"",
+     "code": "call-arg",
+     "column": 1,
+     "end_line": 8,
+     "end_column": null,
+     "revealed": null
+    }
+   ],
+   "detail": null,
+   "source_sha256": "71697f530b8ac5beff4f0a3b6150d0fb147976505da7f20ca0b108ff1f5ff897",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "mypy.ini": "[mypy]\npython_version = 3.15\nignore_missing_imports = False\n"
+   }
+  },
+  "pyright": {
+   "case_id": "typeddict_unpack_kwargs",
+   "checker": "pyright",
+   "status": "ok",
+   "exit_code": 1,
+   "duration_s": 0.308,
+   "command": [
+    "pyright",
+    "--outputjson"
+   ],
+   "stdout": "{\n    \"version\": \"1.1.414\",\n    \"time\": \"1796141825537\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-cgcp_w05/case.py\",\n            \"severity\": \"error\",\n            \"message\": \"No parameter named \\\"verbose\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 7,\n                    \"character\": 4\n                },\n                \"end\": {\n                    \"line\": 7,\n                    \"character\": 11\n                }\n            },\n            \"rule\": \"reportCallIssue\"\n        },\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-cgcp_w05/case.py\",\n            \"severity\": \"error\",\n            \"message\": \"No parameter named \\\"level\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 7,\n                    \"character\": 18\n                },\n                \"end\": {\n                    \"line\": 7,\n                    \"character\": 23\n                }\n            },\n            \"rule\": \"reportCallIssue\"\n        },\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-cgcp_w05/case.py\",\n            \"severity\": \"error\",\n            \"message\": \"No parameter named \\\"extra\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 7,\n                    \"character\": 27\n                },\n                \"end\": {\n                    \"line\": 7,\n                    \"character\": 32\n                }\n            },\n            \"rule\": \"reportCallIssue\"\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 3,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 0.114\n    }\n}\n\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "line": 8,
+     "message": "No parameter named \"verbose\"",
+     "code": "reportCallIssue",
+     "column": 5,
+     "end_line": 8,
+     "end_column": 12,
+     "revealed": null
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "message": "No parameter named \"level\"",
+     "code": "reportCallIssue",
+     "column": 19,
+     "end_line": 8,
+     "end_column": 24,
+     "revealed": null
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "message": "No parameter named \"extra\"",
+     "code": "reportCallIssue",
+     "column": 28,
+     "end_line": 8,
+     "end_column": 33,
+     "revealed": null
+    }
+   ],
+   "detail": null,
+   "source_sha256": "71697f530b8ac5beff4f0a3b6150d0fb147976505da7f20ca0b108ff1f5ff897",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"typeCheckingMode\": \"standard\", \"include\": [\"case.py\"]}"
+   }
+  },
+  "basedpyright": {
+   "case_id": "typeddict_unpack_kwargs",
+   "checker": "basedpyright",
+   "status": "ok",
+   "exit_code": 1,
+   "duration_s": 0.356,
+   "command": [
+    "basedpyright",
+    "--outputjson"
+   ],
+   "stdout": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1796141825892\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-ulptvy24/case.py\",\n            \"severity\": \"error\",\n            \"message\": \"No parameter named \\\"verbose\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 7,\n                    \"character\": 4\n                },\n                \"end\": {\n                    \"line\": 7,\n                    \"character\": 11\n                }\n            },\n            \"rule\": \"reportCallIssue\"\n        },\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-ulptvy24/case.py\",\n            \"severity\": \"error\",\n            \"message\": \"No parameter named \\\"level\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 7,\n                    \"character\": 18\n                },\n                \"end\": {\n                    \"line\": 7,\n                    \"character\": 23\n                }\n            },\n            \"rule\": \"reportCallIssue\"\n        },\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-ulptvy24/case.py\",\n            \"severity\": \"error\",\n            \"message\": \"No parameter named \\\"extra\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 7,\n                    \"character\": 27\n                },\n                \"end\": {\n                    \"line\": 7,\n                    \"character\": 32\n                }\n            },\n            \"rule\": \"reportCallIssue\"\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 3,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 0.134\n    }\n}\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "line": 8,
+     "message": "No parameter named \"verbose\"",
+     "code": "reportCallIssue",
+     "column": 5,
+     "end_line": 8,
+     "end_column": 12,
+     "revealed": null
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "message": "No parameter named \"level\"",
+     "code": "reportCallIssue",
+     "column": 19,
+     "end_line": 8,
+     "end_column": 24,
+     "revealed": null
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "message": "No parameter named \"extra\"",
+     "code": "reportCallIssue",
+     "column": 28,
+     "end_line": 8,
+     "end_column": 33,
+     "revealed": null
+    }
+   ],
+   "detail": null,
+   "source_sha256": "71697f530b8ac5beff4f0a3b6150d0fb147976505da7f20ca0b108ff1f5ff897",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"typeCheckingMode\": \"standard\", \"include\": [\"case.py\"]}"
+   }
+  },
+  "pyrefly": {
+   "case_id": "typeddict_unpack_kwargs",
+   "checker": "pyrefly",
+   "status": "ok",
+   "exit_code": 1,
+   "duration_s": 0.052,
+   "command": [
+    "pyrefly",
+    "check",
+    "--output-format",
+    "json",
+    "--config",
+    "pyrefly.toml"
+   ],
+   "stdout": "{\n  \"errors\": [\n    {\n      \"line\": 8,\n      \"column\": 5,\n      \"stop_line\": 8,\n      \"stop_column\": 12,\n      \"path\": \"case.py\",\n      \"code\": -2,\n      \"name\": \"unexpected-keyword\",\n      \"description\": \"Unexpected keyword argument `verbose` in function `run`\",\n      \"concise_description\": \"Unexpected keyword argument `verbose` in function `run`\",\n      \"severity\": \"error\"\n    },\n    {\n      \"line\": 8,\n      \"column\": 19,\n      \"stop_line\": 8,\n      \"stop_column\": 24,\n      \"path\": \"case.py\",\n      \"code\": -2,\n      \"name\": \"unexpected-keyword\",\n      \"description\": \"Unexpected keyword argument `level` in function `run`\",\n      \"concise_description\": \"Unexpected keyword argument `level` in function `run`\",\n      \"severity\": \"error\"\n    },\n    {\n      \"line\": 8,\n      \"column\": 28,\n      \"stop_line\": 8,\n      \"stop_column\": 33,\n      \"path\": \"case.py\",\n      \"code\": -2,\n      \"name\": \"unexpected-keyword\",\n      \"description\": \"Unexpected keyword argument `extra` in function `run`\",\n      \"concise_description\": \"Unexpected keyword argument `extra` in function `run`\",\n      \"severity\": \"error\"\n    }\n  ]\n}",
+   "stderr": " INFO Checking project configured at `/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-3k1lnwn5/pyrefly.toml`\n INFO 3 errors\n",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "line": 8,
+     "message": "Unexpected keyword argument `verbose` in function `run`",
+     "code": "unexpected-keyword",
+     "column": 5,
+     "end_line": 8,
+     "end_column": 12,
+     "revealed": null
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "message": "Unexpected keyword argument `level` in function `run`",
+     "code": "unexpected-keyword",
+     "column": 19,
+     "end_line": 8,
+     "end_column": 24,
+     "revealed": null
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "message": "Unexpected keyword argument `extra` in function `run`",
+     "code": "unexpected-keyword",
+     "column": 28,
+     "end_line": 8,
+     "end_column": 33,
+     "revealed": null
+    }
+   ],
+   "detail": null,
+   "source_sha256": "71697f530b8ac5beff4f0a3b6150d0fb147976505da7f20ca0b108ff1f5ff897",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "pyrefly.toml": "python-version = \"3.15\"\nproject-includes = [\"case.py\"]\n"
+   }
+  },
+  "ty": {
+   "case_id": "typeddict_unpack_kwargs",
+   "checker": "ty",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.022,
+   "command": [
+    "ty",
+    "check",
+    "--config-file",
+    "ty.toml",
+    "--output-format",
+    "gitlab",
+    "--no-progress",
+    "--color",
+    "never",
+    "case.py"
+   ],
+   "stdout": "[]",
+   "stderr": "",
+   "diagnostics": [],
+   "detail": null,
+   "source_sha256": "71697f530b8ac5beff4f0a3b6150d0fb147976505da7f20ca0b108ff1f5ff897",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "ty.toml": "[environment]\npython-version = \"3.15\"\n"
+   }
+  },
+  "zuban": {
+   "case_id": "typeddict_unpack_kwargs",
+   "checker": "zuban",
+   "status": "ok",
+   "exit_code": 1,
+   "duration_s": 0.026,
+   "command": [
+    "zuban",
+    "check",
+    "--config-file",
+    "mypy.ini",
+    "--python-version",
+    "3.15",
+    "--show-column-numbers",
+    "--show-error-codes",
+    "case.py"
+   ],
+   "stdout": "case.py:8:5: error: Unexpected keyword argument \"verbose\" for \"run\"  [call-arg]\ncase.py:8:19: error: Unexpected keyword argument \"level\" for \"run\"  [call-arg]\ncase.py:8:28: error: Unexpected keyword argument \"extra\" for \"run\"  [call-arg]\nFound 3 errors in 1 file (checked 1 source file)\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "line": 8,
+     "message": "Unexpected keyword argument \"verbose\" for \"run\"",
+     "code": "call-arg",
+     "column": 5,
+     "end_line": null,
+     "end_column": null,
+     "revealed": null
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "message": "Unexpected keyword argument \"level\" for \"run\"",
+     "code": "call-arg",
+     "column": 19,
+     "end_line": null,
+     "end_column": null,
+     "revealed": null
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "message": "Unexpected keyword argument \"extra\" for \"run\"",
+     "code": "call-arg",
+     "column": 28,
+     "end_line": null,
+     "end_column": null,
+     "revealed": null
+    }
+   ],
+   "detail": null,
+   "source_sha256": "71697f530b8ac5beff4f0a3b6150d0fb147976505da7f20ca0b108ff1f5ff897",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "mypy.ini": "[mypy]\npython_version = 3.15\nignore_missing_imports = False\n"
+   }
+  }
+ }
+}

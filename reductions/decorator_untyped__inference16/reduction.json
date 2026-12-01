@@ -1,0 +1,295 @@
+{
+ "case": "decorator_untyped",
+ "origin": "original",
+ "status": "experimental",
+ "original_sha256": "60d630cb0e7159e5cdcc5cce9112568cfb94161391d64c2ef3a861d894f63266",
+ "reduced_sha256": "62cd22ea67341566229773f02d3092464d1ac2b6fb93b25a59156f837bda13a8",
+ "divergence": {
+  "kind": "inference",
+  "line_in_original": 16
+ },
+ "signature": {
+  "kind": "inference",
+  "checkers": [
+   "basedpyright",
+   "mypy",
+   "pyrefly",
+   "pyright",
+   "ty",
+   "zuban"
+  ],
+  "rejecting": [],
+  "accepting": [],
+  "allowed_codes": {
+   "basedpyright": [
+    "reportCallIssue"
+   ],
+   "mypy": [],
+   "pyrefly": [],
+   "pyright": [
+    "reportCallIssue"
+   ],
+   "ty": [],
+   "zuban": [
+    "arg-type",
+    "call-arg",
+    "untyped-decorator"
+   ]
+  },
+  "revealed_normalized": {
+   "basedpyright": "(a: int, b: int) -> int",
+   "mypy": "Any",
+   "pyrefly": "(*args: Unknown, **kwargs: Unknown) -> Unknown",
+   "pyright": "(a: int, b: int) -> int",
+   "ty": "Unknown",
+   "zuban": "def (a: int, b: int) -> Any"
+  }
+ },
+ "python_target": "3.15",
+ "profile": "baseline",
+ "original_lines": 18,
+ "reduced_lines": 12,
+ "candidates_tried": 20,
+ "steps_accepted": 2,
+ "budget_exhausted": false,
+ "independently_verified": true,
+ "checker_versions": {
+  "mypy": "mypy 2.4.1 (compiled: yes)",
+  "pyright": "pyright 1.1.414",
+  "basedpyright": "basedpyright 1.40.2",
+  "pyrefly": "pyrefly 1.5.1",
+  "ty": "ty 0.0.115 (82a4d6828 2026-11-30)",
+  "zuban": "zuban 0.11.1"
+ },
+ "verification_runs": {
+  "mypy": {
+   "case_id": "decorator_untyped",
+   "checker": "mypy",
+   "status": "ok",
+   "exit_code": 1,
+   "duration_s": 0.271,
+   "command": [
+    "mypy",
+    "--config-file",
+    "mypy.ini",
+    "--output",
+    "json",
+    "--no-incremental",
+    "--cache-dir",
+    "/dev/null",
+    "--no-site-packages",
+    "case.py"
+   ],
+   "stdout": "{\"file\": \"case.py\", \"line\": 12, \"column\": 12, \"end_line\": 12, \"end_column\": 15, \"message\": \"Revealed type is \\\"Any\\\"\", \"hint\": null, \"code\": \"misc\", \"severity\": \"note\"}\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 12,
+     "message": "Revealed type is \"Any\"",
+     "code": "misc",
+     "column": 13,
+     "end_line": 12,
+     "end_column": null,
+     "revealed": "Any"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "62cd22ea67341566229773f02d3092464d1ac2b6fb93b25a59156f837bda13a8",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "mypy.ini": "[mypy]\npython_version = 3.15\nignore_missing_imports = False\n"
+   }
+  },
+  "pyright": {
+   "case_id": "decorator_untyped",
+   "checker": "pyright",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.326,
+   "command": [
+    "pyright",
+    "--outputjson"
+   ],
+   "stdout": "{\n    \"version\": \"1.1.414\",\n    \"time\": \"1796141503103\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-vrtjml5y/case.py\",\n            \"severity\": \"information\",\n            \"message\": \"Type of \\\"add\\\" is \\\"(a: int, b: int) -> int\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 11,\n                    \"character\": 12\n                },\n                \"end\": {\n                    \"line\": 11,\n                    \"character\": 15\n                }\n            }\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 1,\n        \"timeInSec\": 0.132\n    }\n}\n\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 12,
+     "message": "Type of \"add\" is \"(a: int, b: int) -> int\"",
+     "code": null,
+     "column": 13,
+     "end_line": 12,
+     "end_column": 16,
+     "revealed": "(a: int, b: int) -> int"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "62cd22ea67341566229773f02d3092464d1ac2b6fb93b25a59156f837bda13a8",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"typeCheckingMode\": \"standard\", \"include\": [\"case.py\"]}"
+   }
+  },
+  "basedpyright": {
+   "case_id": "decorator_untyped",
+   "checker": "basedpyright",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.366,
+   "command": [
+    "basedpyright",
+    "--outputjson"
+   ],
+   "stdout": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1796141503467\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-xz7vl371/case.py\",\n            \"severity\": \"information\",\n            \"message\": \"Type of \\\"add\\\" is \\\"(a: int, b: int) -> int\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 11,\n                    \"character\": 12\n                },\n                \"end\": {\n                    \"line\": 11,\n                    \"character\": 15\n                }\n            }\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 1,\n        \"timeInSec\": 0.143\n    }\n}\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 12,
+     "message": "Type of \"add\" is \"(a: int, b: int) -> int\"",
+     "code": null,
+     "column": 13,
+     "end_line": 12,
+     "end_column": 16,
+     "revealed": "(a: int, b: int) -> int"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "62cd22ea67341566229773f02d3092464d1ac2b6fb93b25a59156f837bda13a8",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"typeCheckingMode\": \"standard\", \"include\": [\"case.py\"]}"
+   }
+  },
+  "pyrefly": {
+   "case_id": "decorator_untyped",
+   "checker": "pyrefly",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.057,
+   "command": [
+    "pyrefly",
+    "check",
+    "--output-format",
+    "json",
+    "--config",
+    "pyrefly.toml"
+   ],
+   "stdout": "{\n  \"errors\": [\n    {\n      \"line\": 12,\n      \"column\": 12,\n      \"stop_line\": 12,\n      \"stop_column\": 17,\n      \"path\": \"case.py\",\n      \"code\": -2,\n      \"name\": \"reveal-type\",\n      \"description\": \"revealed type: (*args: Unknown, **kwargs: Unknown) -> Unknown\",\n      \"concise_description\": \"revealed type: (*args: Unknown, **kwargs: Unknown) -> Unknown\",\n      \"severity\": \"info\"\n    }\n  ]\n}",
+   "stderr": " INFO Checking project configured at `/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-eg4nocja/pyrefly.toml`\n INFO 0 errors\n",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 12,
+     "message": "revealed type: (*args: Unknown, **kwargs: Unknown) -> Unknown",
+     "code": "reveal-type",
+     "column": 12,
+     "end_line": 12,
+     "end_column": 17,
+     "revealed": "(*args: Unknown, **kwargs: Unknown) -> Unknown"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "62cd22ea67341566229773f02d3092464d1ac2b6fb93b25a59156f837bda13a8",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "pyrefly.toml": "python-version = \"3.15\"\nproject-includes = [\"case.py\"]\n"
+   }
+  },
+  "ty": {
+   "case_id": "decorator_untyped",
+   "checker": "ty",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.021,
+   "command": [
+    "ty",
+    "check",
+    "--config-file",
+    "ty.toml",
+    "--output-format",
+    "gitlab",
+    "--no-progress",
+    "--color",
+    "never",
+    "case.py"
+   ],
+   "stdout": "[\n  {\n    \"check_name\": \"revealed-type\",\n    \"description\": \"revealed-type: Revealed type: `Unknown`\",\n    \"severity\": \"info\",\n    \"fingerprint\": \"36432128469c3d25\",\n    \"location\": {\n      \"path\": \"case.py\",\n      \"positions\": {\n        \"begin\": {\n          \"line\": 12,\n          \"column\": 13\n        },\n        \"end\": {\n          \"line\": 12,\n          \"column\": 16\n        }\n      }\n    }\n  }\n]",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 12,
+     "message": "revealed-type: Revealed type: `Unknown`",
+     "code": "revealed-type",
+     "column": 13,
+     "end_line": 12,
+     "end_column": 16,
+     "revealed": "Unknown"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "62cd22ea67341566229773f02d3092464d1ac2b6fb93b25a59156f837bda13a8",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "ty.toml": "[environment]\npython-version = \"3.15\"\n"
+   }
+  },
+  "zuban": {
+   "case_id": "decorator_untyped",
+   "checker": "zuban",
+   "status": "ok",
+   "exit_code": 1,
+   "duration_s": 0.026,
+   "command": [
+    "zuban",
+    "check",
+    "--config-file",
+    "mypy.ini",
+    "--python-version",
+    "3.15",
+    "--show-column-numbers",
+    "--show-error-codes",
+    "case.py"
+   ],
+   "stdout": "case.py:9:1: error: Untyped decorator makes function \"add\" untyped  [untyped-decorator]\ncase.py:12:13: note: Revealed type is \"def (a: builtins.int, b: builtins.int) -> Any\"\nFound 1 errors in 1 file (checked 1 source file)\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "line": 9,
+     "message": "Untyped decorator makes function \"add\" untyped",
+     "code": "untyped-decorator",
+     "column": 1,
+     "end_line": null,
+     "end_column": null,
+     "revealed": null
+    },
+    {
+     "severity": "information",
+     "line": 12,
+     "message": "Revealed type is \"def (a: builtins.int, b: builtins.int) -> Any\"",
+     "code": null,
+     "column": 13,
+     "end_line": null,
+     "end_column": null,
+     "revealed": "def (a: builtins.int, b: builtins.int) -> Any"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "62cd22ea67341566229773f02d3092464d1ac2b6fb93b25a59156f837bda13a8",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "mypy.ini": "[mypy]\npython_version = 3.15\nignore_missing_imports = False\n"
+   }
+  }
+ }
+}

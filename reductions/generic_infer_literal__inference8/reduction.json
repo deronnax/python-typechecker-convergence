@@ -1,0 +1,278 @@
+{
+ "case": "generic_infer_literal",
+ "origin": "original",
+ "status": "experimental",
+ "original_sha256": "cf86fc7d41a9e2ef40f9aea0a2a9b1a99fbaf4cf60487a6e5030fc694b1a4c93",
+ "reduced_sha256": "76b7824f623274670e058ab9c332edecd0da85e4d24a64e8e99204bc6ec570d5",
+ "divergence": {
+  "kind": "inference",
+  "line_in_original": 8
+ },
+ "signature": {
+  "kind": "inference",
+  "checkers": [
+   "basedpyright",
+   "mypy",
+   "pyrefly",
+   "pyright",
+   "ty",
+   "zuban"
+  ],
+  "rejecting": [],
+  "accepting": [],
+  "allowed_codes": {
+   "basedpyright": [],
+   "mypy": [],
+   "pyrefly": [],
+   "pyright": [],
+   "ty": [],
+   "zuban": []
+  },
+  "revealed_normalized": {
+   "basedpyright": "int",
+   "mypy": "int",
+   "pyrefly": "int",
+   "pyright": "int",
+   "ty": "Literal[42]",
+   "zuban": "Literal[42]?"
+  }
+ },
+ "python_target": "3.15",
+ "profile": "baseline",
+ "original_lines": 10,
+ "reduced_lines": 5,
+ "prepass_removed_original_lines": [],
+ "candidates_tried": 12,
+ "steps_accepted": 2,
+ "budget_exhausted": false,
+ "independently_verified": true,
+ "checker_versions": {
+  "mypy": "mypy 2.4.1 (compiled: yes)",
+  "pyright": "pyright 1.1.414",
+  "basedpyright": "basedpyright 1.40.2",
+  "pyrefly": "pyrefly 1.5.1",
+  "ty": "ty 0.0.115 (82a4d6828 2026-11-30)",
+  "zuban": "zuban 0.11.1"
+ },
+ "verification_runs": {
+  "mypy": {
+   "case_id": "generic_infer_literal",
+   "checker": "mypy",
+   "status": "ok",
+   "exit_code": 1,
+   "duration_s": 0.279,
+   "command": [
+    "mypy",
+    "--config-file",
+    "mypy.ini",
+    "--output",
+    "json",
+    "--no-incremental",
+    "--cache-dir",
+    "/dev/null",
+    "--no-site-packages",
+    "case.py"
+   ],
+   "stdout": "{\"file\": \"case.py\", \"line\": 5, \"column\": 12, \"end_line\": 5, \"end_column\": 24, \"message\": \"Revealed type is \\\"int\\\"\", \"hint\": null, \"code\": \"misc\", \"severity\": \"note\"}\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 5,
+     "message": "Revealed type is \"int\"",
+     "code": "misc",
+     "column": 13,
+     "end_line": 5,
+     "end_column": null,
+     "revealed": "int"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "76b7824f623274670e058ab9c332edecd0da85e4d24a64e8e99204bc6ec570d5",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "mypy.ini": "[mypy]\npython_version = 3.15\nignore_missing_imports = False\n"
+   }
+  },
+  "pyright": {
+   "case_id": "generic_infer_literal",
+   "checker": "pyright",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.299,
+   "command": [
+    "pyright",
+    "--outputjson"
+   ],
+   "stdout": "{\n    \"version\": \"1.1.414\",\n    \"time\": \"1796141837751\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-1n5p1c8m/case.py\",\n            \"severity\": \"information\",\n            \"message\": \"Type of \\\"identity(42)\\\" is \\\"int\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 4,\n                    \"character\": 12\n                },\n                \"end\": {\n                    \"line\": 4,\n                    \"character\": 24\n                }\n            }\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 1,\n        \"timeInSec\": 0.105\n    }\n}\n\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 5,
+     "message": "Type of \"identity(42)\" is \"int\"",
+     "code": null,
+     "column": 13,
+     "end_line": 5,
+     "end_column": 25,
+     "revealed": "int"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "76b7824f623274670e058ab9c332edecd0da85e4d24a64e8e99204bc6ec570d5",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"typeCheckingMode\": \"standard\", \"include\": [\"case.py\"]}"
+   }
+  },
+  "basedpyright": {
+   "case_id": "generic_infer_literal",
+   "checker": "basedpyright",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.356,
+   "command": [
+    "basedpyright",
+    "--outputjson"
+   ],
+   "stdout": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1796141838104\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-4nfsj9yk/case.py\",\n            \"severity\": \"information\",\n            \"message\": \"Type of \\\"identity(42)\\\" is \\\"int\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 4,\n                    \"character\": 12\n                },\n                \"end\": {\n                    \"line\": 4,\n                    \"character\": 24\n                }\n            }\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 1,\n        \"timeInSec\": 0.131\n    }\n}\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 5,
+     "message": "Type of \"identity(42)\" is \"int\"",
+     "code": null,
+     "column": 13,
+     "end_line": 5,
+     "end_column": 25,
+     "revealed": "int"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "76b7824f623274670e058ab9c332edecd0da85e4d24a64e8e99204bc6ec570d5",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"typeCheckingMode\": \"standard\", \"include\": [\"case.py\"]}"
+   }
+  },
+  "pyrefly": {
+   "case_id": "generic_infer_literal",
+   "checker": "pyrefly",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.051,
+   "command": [
+    "pyrefly",
+    "check",
+    "--output-format",
+    "json",
+    "--config",
+    "pyrefly.toml"
+   ],
+   "stdout": "{\n  \"errors\": [\n    {\n      \"line\": 5,\n      \"column\": 12,\n      \"stop_line\": 5,\n      \"stop_column\": 26,\n      \"path\": \"case.py\",\n      \"code\": -2,\n      \"name\": \"reveal-type\",\n      \"description\": \"revealed type: int\",\n      \"concise_description\": \"revealed type: int\",\n      \"severity\": \"info\"\n    }\n  ]\n}",
+   "stderr": " INFO Checking project configured at `/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-xus4vjgr/pyrefly.toml`\n INFO 0 errors\n",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 5,
+     "message": "revealed type: int",
+     "code": "reveal-type",
+     "column": 12,
+     "end_line": 5,
+     "end_column": 26,
+     "revealed": "int"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "76b7824f623274670e058ab9c332edecd0da85e4d24a64e8e99204bc6ec570d5",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "pyrefly.toml": "python-version = \"3.15\"\nproject-includes = [\"case.py\"]\n"
+   }
+  },
+  "ty": {
+   "case_id": "generic_infer_literal",
+   "checker": "ty",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.018,
+   "command": [
+    "ty",
+    "check",
+    "--config-file",
+    "ty.toml",
+    "--output-format",
+    "gitlab",
+    "--no-progress",
+    "--color",
+    "never",
+    "case.py"
+   ],
+   "stdout": "[\n  {\n    \"check_name\": \"revealed-type\",\n    \"description\": \"revealed-type: Revealed type: `Literal[42]`\",\n    \"severity\": \"info\",\n    \"fingerprint\": \"36432128469c3d25\",\n    \"location\": {\n      \"path\": \"case.py\",\n      \"positions\": {\n        \"begin\": {\n          \"line\": 5,\n          \"column\": 13\n        },\n        \"end\": {\n          \"line\": 5,\n          \"column\": 25\n        }\n      }\n    }\n  }\n]",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 5,
+     "message": "revealed-type: Revealed type: `Literal[42]`",
+     "code": "revealed-type",
+     "column": 13,
+     "end_line": 5,
+     "end_column": 25,
+     "revealed": "Literal[42]"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "76b7824f623274670e058ab9c332edecd0da85e4d24a64e8e99204bc6ec570d5",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "ty.toml": "[environment]\npython-version = \"3.15\"\n"
+   }
+  },
+  "zuban": {
+   "case_id": "generic_infer_literal",
+   "checker": "zuban",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.026,
+   "command": [
+    "zuban",
+    "check",
+    "--config-file",
+    "mypy.ini",
+    "--python-version",
+    "3.15",
+    "--show-column-numbers",
+    "--show-error-codes",
+    "case.py"
+   ],
+   "stdout": "case.py:5:13: note: Revealed type is \"Literal[42]?\"\nSuccess: no issues found in 1 source file\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 5,
+     "message": "Revealed type is \"Literal[42]?\"",
+     "code": null,
+     "column": 13,
+     "end_line": null,
+     "end_column": null,
+     "revealed": "Literal[42]?"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "76b7824f623274670e058ab9c332edecd0da85e4d24a64e8e99204bc6ec570d5",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "mypy.ini": "[mypy]\npython_version = 3.15\nignore_missing_imports = False\n"
+   }
+  }
+ }
+}

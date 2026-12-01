@@ -47,3 +47,22 @@ def test_official_test_with_helper_modules_runs_cleanly(checker: str) -> None:
     r = run_case(CORPUS.get("enums_members"), adapter, exe, "3.15")
     assert r.status is Status.OK, r.detail
     assert r.profile == "conformance" and r.python_target == "3.15"
+
+
+def test_reducer_end_to_end_on_a_real_divergence(tmp_path: Path) -> None:
+    """Reduce mypy's 'Need type annotation' divergence and independently verify it."""
+    import argparse
+    import json
+
+    from typing_dashboard.reduction_cli import run_reduce
+
+    args = argparse.Namespace(
+        case="infer_empty_collection", kind="diagnostic", line=5, checker=None, max_candidates=100,
+        results=Path(__file__).parents[2] / "snapshots/latest/results.json", output=tmp_path,
+    )
+    assert run_reduce(CORPUS, args) == 0
+    out = tmp_path / "infer_empty_collection__diagnostic5"
+    meta = json.loads((out / "reduction.json").read_text())
+    assert meta["independently_verified"] and meta["reduced_lines"] < meta["original_lines"]
+    assert (out / "original.py").read_text() == CORPUS.get("infer_empty_collection").source
+    assert set(meta["verification_runs"]) == set(ALL_ADAPTERS)  # every checker was re-run

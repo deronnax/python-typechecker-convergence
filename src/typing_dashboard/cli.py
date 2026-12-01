@@ -37,6 +37,14 @@ def _parser() -> argparse.ArgumentParser:
     c = sub.add_parser("import-conformance", help="import upstream conformance results (pinned checkout)")
     c.add_argument("checkout", type=Path, help="path to a checkout of github.com/python/typing")
     c.add_argument("--output", "-o", type=Path, default=Path("data/conformance-upstream.json"))
+    rd = sub.add_parser("reduce", help="reduce a divergence of a case to a minimal verified reproducer")
+    rd.add_argument("case")
+    rd.add_argument("--kind", choices=["diagnostic", "inference"], required=True)
+    rd.add_argument("--line", type=int, required=True, help="line of the divergent observation")
+    rd.add_argument("--results", type=Path, default=DEFAULT_RESULTS)
+    rd.add_argument("--checker", "-c", action="append", help="restrict to these checkers (must keep both sides)")
+    rd.add_argument("--max-candidates", type=int, default=400)
+    rd.add_argument("--output", "-o", type=Path, default=Path("reductions"))
     sub.add_parser("check-links", help="check that spec/doc links and anchors resolve (needs network)")
     t = sub.add_parser("import-conformance-tests", help="copy the official test programs into corpus/conformance")
     t.add_argument("checkout", type=Path)
@@ -64,6 +72,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "validate":
             print(f"OK: {len(corpus.cases)} cases, revision {corpus.revision}")
             return 0
+        if args.command == "reduce":
+            from typing_dashboard.reduction_cli import run_reduce
+
+            return run_reduce(corpus, args)
         if args.command == "check-links":
             from typing_dashboard.links import check
 
