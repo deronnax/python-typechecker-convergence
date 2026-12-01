@@ -32,15 +32,3 @@ case = "generic_default_typevar"
 observation = "inference:15"
 classification = "harness"
 note = "Same rendering difference as inference:11."
-
-[[triage]]
-case = "overload_missing_impl"
-observation = "diagnostic:4"
-classification = "harness"
-note = """Mypy reports the missing implementation on the first overload (line 4), the other checkers on the last one (line 5). Every checker rejects the file for the same reason; the line-based comparison counts it as two divergent observations. A limitation of comparing by source line."""
-
-[[triage]]
-case = "overload_missing_impl"
-observation = "diagnostic:5"
-classification = "harness"
-note = "Counterpart of diagnostic:4 (same error, different reported line)."

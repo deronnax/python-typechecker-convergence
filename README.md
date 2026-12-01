@@ -57,7 +57,7 @@ See [docs/adding-cases.md](docs/adding-cases.md) (cases and checker adapters), [
 ## Limitations
 
 - Exploratory corpus is small and hand-picked (49 cases), not a statistical sample; the other 146 cases are the official suite. Expectations marked `# E` are authored by this project from the spec and are pending upstream review.
-- Divergences are compared by source line; one semantic error reported on different lines counts as two observations (see the `overload_missing_impl` triage).
+- Divergences are compared per *statement* (decorators and one-line bodies belong to their definition), so the same error reported on different lines of one statement is not a disagreement; two different errors inside one multi-line statement are merged into one observation.
 - Revealed types are compared textually after cosmetic normalization only; equivalent but differently rendered types show as divergences until a rule exists.
 - Bundled typeshed versions are not aligned across checkers.
 - No network isolation beyond a scrubbed environment and CPU/file-size limits; run untrusted corpus contributions in a sandbox.

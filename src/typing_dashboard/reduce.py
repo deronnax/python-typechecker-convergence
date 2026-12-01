@@ -58,11 +58,11 @@ class Signature:
         }
 
 
-def _codes(run: RunResult, line: int | None) -> frozenset[str]:
+def _codes(run: RunResult, lines: tuple[int, ...] | None) -> frozenset[str]:
     sev = _severities(run)
     return frozenset(
         d.code or "<no code>" for d in run.diagnostics
-        if d.severity in sev and d.revealed is None and (line is None or d.line == line)
+        if d.severity in sev and d.revealed is None and (lines is None or d.line in lines)
     )
 
 
@@ -81,9 +81,16 @@ def signature_from(d: Divergence, runs: dict[str, RunResult], checkers: tuple[st
             raise ValueError("the chosen checkers do not include both sides of the divergence")
         return Signature(
             "diagnostic", involved, rej, acc,
-            allowed_codes={c: _codes(runs[c], d.line) for c in rej},
+            allowed_codes={c: _codes(runs[c], d.actual_lines.get(c, (d.line,))) for c in rej},
         )
-    norm = {c: " / ".join(normalize_revealed(t) for t in reveals(runs[c].diagnostics).get(d.line, ["<no reveal>"])) for c in involved}
+    norm = {
+        c: " / ".join(
+            normalize_revealed(t)
+            for ln in d.actual_lines.get(c, (d.line,))
+            for t in reveals(runs[c].diagnostics).get(ln, ["<no reveal>"])
+        )
+        for c in involved
+    }
     if len(set(norm.values())) < 2:
         raise ValueError("the chosen checkers all agree on this observation")
     return Signature(

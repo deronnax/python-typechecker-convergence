@@ -108,6 +108,10 @@ def main(argv: list[str] | None = None) -> int:
 
             snap = Snapshot.from_dict(json.loads(args.results.read_text(encoding="utf-8")))
             conf = json.loads(args.conformance.read_text(encoding="utf-8")) if args.conformance.is_file() else None
+            from typing_dashboard.compare import compare_snapshot, stale_triage
+
+            for stale_entry in stale_triage(corpus, compare_snapshot(corpus, snap)):
+                print(f"warning: triage entry {stale_entry} matches no current divergence", file=sys.stderr)
             n = build_site(corpus, snap, conf, args.output, args.repo_url)
             print(f"wrote {n} pages to {args.output}/ (open {args.output}/index.html)")
             return 0

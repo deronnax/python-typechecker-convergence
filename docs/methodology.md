@@ -10,7 +10,7 @@
 - Checkers that import the analyzed code (e.g. Pycroscope) are not run: programs are never executed.
 
 ## Observations
-- *Diagnostic*: a line with at least one `error`-severity diagnostic. Warnings/info are recorded, not compared.
+- *Diagnostic*: a statement ("site") containing at least one `error`-severity diagnostic. The site of a line is the first line of the innermost statement containing it; decorators and an inline body belong to their definition. Expectations (`# E`) stay strictly line-based, as in the official suite. Warnings/info are recorded, not compared.
 - *Inference*: the type revealed by `reveal_type` on a line, after normalization (`normalize.py`, versioned): module qualification, quote style, order of union and `Literal` members. Nothing else is merged (`Any`/`Unknown`/`object`/`Never`, literal vs widened, callable rendering stay distinct).
 - A case is *comparable* when at least two checkers completed normally. Others are excluded and listed, never counted as accepted/rejected.
 - Expectations (`# E`, `expect = "complete"`) are authored here, cite the spec, and are shown separately from exploratory observations.

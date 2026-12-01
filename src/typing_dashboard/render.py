@@ -367,7 +367,7 @@ def _index(corpus: Corpus, snap: Snapshot, all_comparisons: list[CaseComparison]
 
 def _case_page(corpus: Corpus, snap: Snapshot, cmp: CaseComparison, repo_url: str) -> str:
     c = cmp.case
-    div_lines = {d.line for d in cmp.divergences}
+    div_lines = {ln for d in cmp.divergences for ln in d.highlight_lines}
     src_lines = c.source.rstrip("\n").split("\n")
     nums = "".join(f'<span class="n">{i}</span><span class="{"hl" if i in div_lines else ""}">{escape(t) or " "}</span>' for i, t in enumerate(src_lines, 1))
     b = [
@@ -408,9 +408,11 @@ def _case_page(corpus: Corpus, snap: Snapshot, cmp: CaseComparison, repo_url: st
         for d in cmp.divergences:
             tri = corpus.triage.get((d.case_id, d.key))
             cls = CLASSIFICATIONS[tri.classification] if tri else CLASSIFICATIONS["unreviewed"]
-            b.append(f"<h3>Line {d.line}: {_kind(d.kind, 1)}</h3><table><thead><tr><th>Checkers</th><th>Observed</th></tr></thead><tbody>")
+            b.append(f"<h3>Statement at line {d.line}: {_kind(d.kind, 1)}</h3><table><thead><tr><th>Checkers</th><th>Observed</th></tr></thead><tbody>")
             for g in d.groups:
-                b.append(f"<tr><td>{escape(', '.join(g))}</td><td><code>{escape(d.values[g[0]])}</code></td></tr>")
+                lines = sorted({ln for ck in g for ln in d.actual_lines.get(ck, ())})
+                at = f' <span class="muted">(reported at line{"s" if len(lines) > 1 else ""} {", ".join(map(str, lines))})</span>' if lines and lines != [d.line] else ""
+                b.append(f"<tr><td>{escape(', '.join(g))}</td><td><code>{escape(d.values[g[0]])}</code>{at}</td></tr>")
             b.append(f"</tbody></table><p><b>Classification:</b> {escape(cls)}")
             if tri:
                 b.append(f" — {escape(tri.note)}" + "".join(f' · <a href="{escape(i)}">{escape(i)}</a>' for i in tri.issues))

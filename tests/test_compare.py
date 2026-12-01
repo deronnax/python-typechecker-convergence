@@ -103,3 +103,31 @@ def test_conformance_profile_counts_pyright_warnings_as_errors() -> None:
     warn = Diagnostic("warning", 1, "w")
     cmp = compare_case(c, {"pyright": run("pyright", warn), "mypy": run("mypy", warn)})
     assert cmp.expectations["pyright"].met and not cmp.expectations["mypy"].met
+
+
+def test_site_map_groups_decorators_inline_bodies_and_multiline_statements() -> None:
+    from typing_dashboard.compare import site_map
+
+    src = "@dec\ndef f(x): ...\n\nvalue = call(\n    1,\n    2,\n)\n\nclass A:\n    y = 1\n"
+    m = site_map(src)
+    assert m[1] == m[2] == 1  # decorator + def line + inline body
+    assert m[4] == m[5] == m[6] == m[7] == 4  # multi-line call
+    assert m[9] == 9 and m[10] == 10  # class header vs its body statement
+    assert site_map("def broken(:\n") == {}  # unparseable: fall back to plain lines
+
+
+def test_same_error_on_different_lines_of_one_statement_is_not_a_divergence() -> None:
+    src = "from typing import overload\n\n@overload\ndef g(x: int) -> int: ...\n"
+    cmp = compare_case(case(source=src), {"a": run("a", err(3)), "b": run("b", err(4))})
+    assert cmp.status == "agree"
+    cmp2 = compare_case(case(source=src), {"a": run("a", err(3)), "b": run("b")})
+    (d,) = cmp2.divergences
+    assert d.line == 3 and d.actual_lines == {"a": (3,)}
+
+
+def test_stale_triage_is_reported() -> None:
+    from typing_dashboard.compare import stale_triage
+    from typing_dashboard.corpus import Corpus, Triage
+
+    corpus = Corpus(Path("."), [], {("c", "diagnostic:9"): Triage("c", "diagnostic:9", "policy", "x")})
+    assert stale_triage(corpus, []) == ["c:diagnostic:9"]
