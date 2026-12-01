@@ -39,6 +39,11 @@ class Mypy(Adapter):
             {"mypy.ini": _INI.format(py=python_version)},
         )
 
+    typeshed_package = ("mypy", "typeshed")
+
+    def typeshed_args(self, directory: str) -> list[str] | None:
+        return ["--custom-typeshed-dir", directory]
+
     def parse(self, stdout: str, stderr: str, exit_code: int) -> list[Diagnostic]:
         out: list[Diagnostic] = []
         for raw in stdout.splitlines():
@@ -96,6 +101,7 @@ class Zuban(Adapter):
     homepage = "https://github.com/zubanls/zuban"
     repo = "zubanls/zuban"
     executable = "zuban"
+    typeshed_package = ("zuban", "third_party/typeshed")
     profile = "mypy-compatible mode (default 'zuban check'); untyped function bodies are not checked"
     ok_exit_codes = frozenset({0, 1})
 

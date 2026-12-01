@@ -541,7 +541,7 @@ def _about(snap: Snapshot, repo_url: str) -> str:
 <ul><li>Python target {escape(snap.python_target)} and target platform {escape(snap.python_platform or 'unspecified')}, both fixed explicitly with each checker's own option so results do not depend on the machine running the harness; the checkers are run without site-packages from the host.</li>
 <li>Each checker runs in its <b>default</b> mode from a temporary directory with an explicit minimal config file, so no project or user configuration leaks in. Settings are not tuned per checker to manufacture agreement.</li>
 <li>Strict modes are not equivalent across checkers and are not part of this baseline.</li>
-<li>Corpus programs are never executed. Checkers that import (execute) the analyzed module, such as Pycroscope, are therefore not run.</li></ul>
+<li>Corpus programs are never executed. Checkers that import (execute) the analyzed module are therefore not run.</li></ul>
 <h2>Reading the results</h2>
 <ul><li>A rejection is an <b>error-severity</b> diagnostic. Divergences are compared per source line: a checker reporting an error where another does not, or a different revealed type.</li>
 <li>Revealed types are compared after conservative normalization (module qualification, quote style, order of union and Literal members). Everything else, including <code>Any</code> versus <code>Unknown</code>, <code>Literal[1]</code> versus <code>int</code>, and callable rendering, is shown as different even when the checkers may mean the same thing.</li>
@@ -549,10 +549,22 @@ def _about(snap: Snapshot, repo_url: str) -> str:
 <li>Line-based comparison can be fooled by multi-line statements; cases are kept to one statement per line.</li></ul>
 <h2>Limits</h2>
 <ul><li>Small hand-picked corpus; not a statistical sample.</li><li>Expectations in this corpus are authored by this project from the spec and pending upstream review.</li>
-<li>Bundled typeshed versions differ between checkers and are not aligned yet; they can cause differences in stdlib-dependent cases.</li>
+<li>Each checker uses its own bundled standard-library stubs (typeshed), listed below; they are part of the implementation under test and are deliberately not aligned. A controlled experiment measured how much that matters (see the repository's <code>docs/methodology.md</code>).</li>
 <li>Checkers are run without network isolation beyond not passing credentials; see the repository docs.</li></ul>
+{_typeshed_table(snap)}
 <p><a href="{repo_url}">Source, corpus and documentation</a></p>"""
     return _page("Method & limits", body, 0, "about")
+
+
+def _typeshed_table(snap: Snapshot) -> str:
+    rows = "".join(
+        f"<tr><td>{escape(c.display_name)}</td><td>{escape(c.typeshed) if c.typeshed else '<span class=muted>not inspectable (vendored in a native binary) or not recorded in this snapshot</span>'}</td></tr>"
+        for c in snap.checkers if c.available
+    )
+    return (
+        "<h2>Standard-library stubs (typeshed) per checker</h2><table><thead><tr><th>Checker</th><th>Bundled typeshed</th></tr></thead>"
+        f"<tbody>{rows}</tbody></table><p class=muted>Equal content fingerprints mean identical stubs. Checkers that record the same upstream commit can still differ when they patch the stubs.</p>"
+    )
 
 
 def _sparkline(values: list[int | None], total: int) -> str:

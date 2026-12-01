@@ -20,6 +20,7 @@ from typing_dashboard import __version__
 from typing_dashboard.adapters import ALL_ADAPTERS, Adapter
 from typing_dashboard.adapters.base import TARGET_PLATFORM, ParseError, strip_ansi
 from typing_dashboard.corpus import Case, Corpus, supports
+from typing_dashboard.typeshed import describe, locate
 from typing_dashboard.models import (
     NORMALIZATION_VERSION,
     SCHEMA_VERSION,
@@ -81,7 +82,8 @@ def checker_version(adapter: Adapter, exe: str) -> str:
 
 
 def run_case(
-    case: Case, adapter: Adapter, exe: str | None, target: str, timeout: float = DEFAULT_TIMEOUT_S
+    case: Case, adapter: Adapter, exe: str | None, target: str, timeout: float = DEFAULT_TIMEOUT_S,
+    typeshed: Path | None = None,
 ) -> RunResult:
     target = case.target or target
     base = RunResult(
@@ -100,6 +102,12 @@ def run_case(
         base.detail = f"executable {adapter.executable!r} not found"
         return base
     inv = adapter.invocation(exe, target, case.filename, case.profile)
+    if typeshed is not None:
+        extra = adapter.typeshed_args(str(typeshed))
+        if extra is None:
+            base.status, base.detail = Status.UNSUPPORTED, "this checker cannot use an external typeshed"
+            return base
+        inv.args[1:1] = extra
     base.command = [Path(inv.args[0]).name, *inv.args[1:]]
     base.config_files = dict(inv.files)
     with tempfile.TemporaryDirectory(prefix="tc-") as tmp:
@@ -137,6 +145,7 @@ def run_all(
     jobs: int = 4,
     timeout: float = DEFAULT_TIMEOUT_S,
     progress: Callable[[str], None] | None = None,
+    typeshed: Path | None = None,
 ) -> Snapshot:
     cases = [c for c in corpus.cases if not case_ids or c.id in case_ids]
     adapters = [ALL_ADAPTERS[n] for n in checkers]
@@ -145,15 +154,20 @@ def run_all(
     for a in adapters:
         exe = exes[a.name]
         ver = checker_version(a, exe) if exe and a.supports_python(target) else "n/a"
+        bundled = locate(a)
+        if typeshed is not None:
+            ts = f"external, {describe(typeshed)}" if a.typeshed_args(str(typeshed)) is not None else None
+        else:
+            ts = describe(bundled) if bundled else None
         infos.append(
             CheckerInfo(a.name, a.display_name, ver, a.homepage, a.profile, available=exe is not None,
-                        note=None if exe else "not installed")
+                        note=None if exe else "not installed", typeshed=ts)
         )
     tasks = [(c, a) for c in cases for a in adapters]
 
     def work(t: tuple[Case, Adapter]) -> RunResult:
         c, a = t
-        r = run_case(c, a, exes[a.name], target, timeout)
+        r = run_case(c, a, exes[a.name], target, timeout, typeshed)
         if progress:
             progress(f"{a.name:8s} {c.id:40s} {r.status}")
         return r

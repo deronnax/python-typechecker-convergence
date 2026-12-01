@@ -29,6 +29,7 @@ def _parser() -> argparse.ArgumentParser:
     r.add_argument("--python-version", default=DEFAULT_TARGET)
     r.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT_S)
     r.add_argument("--jobs", "-j", type=int, default=4)
+    r.add_argument("--typeshed", type=Path, help="EXPERIMENT: use this typeshed directory for checkers that accept one (mypy, pyright, basedpyright); never for the published baseline")
     r.add_argument("--output", "-o", type=Path, default=DEFAULT_RESULTS)
     b = sub.add_parser("build", help="render the static dashboard from results.json")
     b.add_argument("--results", type=Path, default=DEFAULT_RESULTS)
@@ -118,7 +119,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "run":
             snap = run_all(
                 corpus, args.checker or list(ALL_ADAPTERS), args.case, args.python_version,
-                args.jobs, args.timeout, progress=lambda s: print(s, file=sys.stderr),
+                args.jobs, args.timeout, progress=lambda s: print(s, file=sys.stderr), typeshed=args.typeshed,
             )
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(snap.to_dict(), indent=1) + "\n", encoding="utf-8")

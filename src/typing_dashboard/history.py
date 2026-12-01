@@ -79,6 +79,7 @@ def entry_from_snapshot(corpus: Corpus, snap: Snapshot) -> dict[str, Any]:
         "python_platform": snap.python_platform,
         "host": snap.platform,
         "checkers": {c.name: c.version for c in snap.checkers if c.available and c.version != "n/a"},
+        "typeshed": {c.name: c.typeshed for c in snap.checkers if c.available and c.typeshed},
         "official": {ck: [official_pass[ck], official_total[ck]] for ck in sorted(official_total)},
         "exploratory": {
             "comparable_cases": len(exploratory),
@@ -158,6 +159,10 @@ def diff(older: dict[str, Any], newer: dict[str, Any]) -> Transition:
         if a != b:
             t.environment.append(f"{name}: {a or 'absent'} → {b or 'absent'}")
             upgraded[name] = f"{name} {a or 'absent'} → {b or 'absent'}"
+    for name in sorted(set(older.get("typeshed", {})) | set(newer.get("typeshed", {}))):
+        a, b = older.get("typeshed", {}).get(name), newer.get("typeshed", {}).get(name)
+        if a != b:
+            t.environment.append(f"{name} typeshed: {a or 'unknown'} → {b or 'unknown'}")
     old_runs, new_runs = older["runs"], newer["runs"]
     for key in sorted(set(old_runs) | set(new_runs)):
         _case, checker, _profile = key.split("|")

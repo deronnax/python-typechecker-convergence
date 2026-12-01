@@ -40,3 +40,25 @@ changed case source, then changed checker configuration, then an upgraded checke
 An outcome change is an observation. Verdict flips (`pass→fail`) are reported for official tests because the
 automated check says so, not as a statement about which checker became more correct. Pull-request builds show the
 current measurement as "not recorded yet" and never push.
+
+## Standard-library stubs (typeshed)
+
+Every checker bundles its own typeshed. Measured at the pinned versions (see the *Method & limits* page for the
+current table): mypy, pyright, basedpyright and zuban all ship **different** stub contents (basedpyright records
+the same upstream commit as pyright but patches the stubs); ty and pyrefly vendor theirs in a native binary and
+cannot be inspected. Only mypy (`--custom-typeshed-dir`) and pyright/basedpyright (`--typeshedpath`) accept an
+external typeshed, so a full alignment is impossible, and forcing a foreign typeshed onto a checker would test a
+configuration its users do not run. The published baseline therefore keeps each checker's own stubs and **reports**
+them.
+
+To bound the confound, `typing-dashboard run --typeshed DIR` (an experiment, never the baseline) runs the checkers
+that accept one against a single directory. Result on the 195-program corpus (49 exploratory + 146 official), 2026-12-01:
+
+| Shared typeshed | Runs whose outcome changed (mypy / pyright / basedpyright) | Divergent observations among the three |
+|---|---|---|
+| pyright's bundled (commit `289e5d356896`) | 0 / 0 (control) / 0 | 409 → 409 |
+| mypy's bundled | 0 (control) / 1 / 1 (`literals_literalstring`) | 409 → 413 |
+
+Stub differences therefore explain at most a handful of the observed divergences for these three checkers on this
+corpus. This says nothing about ty, pyrefly or zuban, whose stubs could not be swapped, nor about stdlib-heavy
+programs outside this corpus.

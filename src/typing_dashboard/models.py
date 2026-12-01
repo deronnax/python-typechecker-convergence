@@ -74,6 +74,9 @@ class CheckerInfo:
     profile: str  # what "default mode" means for this checker
     available: bool = True
     note: str | None = None
+    #: Typeshed the checker used: bundled revision/fingerprint, "external ..." when overridden,
+    #: or None when it cannot be inspected (native binary).
+    typeshed: str | None = None
 
 
 @dataclass

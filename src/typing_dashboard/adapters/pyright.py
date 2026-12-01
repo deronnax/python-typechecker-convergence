@@ -27,6 +27,11 @@ class Pyright(Adapter):
         }
         return Invocation([exe, "--outputjson"], {"pyrightconfig.json": json.dumps(cfg)})
 
+    typeshed_package = ("pyright", "dist/dist/typeshed-fallback")
+
+    def typeshed_args(self, directory: str) -> list[str] | None:
+        return ["--typeshedpath", directory]
+
     def parse(self, stdout: str, stderr: str, exit_code: int) -> list[Diagnostic]:
         try:
             data = json.loads(stdout)
@@ -60,6 +65,7 @@ class Basedpyright(Pyright):
     homepage = "https://github.com/DetachHead/basedpyright"
     repo = "DetachHead/basedpyright"
     executable = "basedpyright"
+    typeshed_package = ("basedpyright", "dist/typeshed-fallback")
     profile = (
         'typeCheckingMode = "standard", like Pyright. basedpyright\'s own default is "recommended", '
         "much stricter policy; standard is used so differences from Pyright reflect the fork's behavior, not stricter rules"

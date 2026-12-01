@@ -66,6 +66,14 @@ class Adapter(abc.ABC):
     def parse(self, stdout: str, stderr: str, exit_code: int) -> list[Diagnostic]:
         """Parse raw output. Raise ParseError rather than guessing."""
 
+    #: Where the checker's bundled typeshed lives, relative to the importable package
+    #: (``None``: not inspectable, e.g. vendored inside a native binary).
+    typeshed_package: tuple[str, str] | None = None
+
+    def typeshed_args(self, directory: str) -> list[str] | None:
+        """Arguments making the checker use an external typeshed, or ``None`` if it cannot."""
+        return None
+
     def version_args(self) -> list[str]:
         return ["--version"]
 
