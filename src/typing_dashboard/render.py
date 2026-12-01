@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import shlex
-from collections import defaultdict
+from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
 from typing import Any
@@ -13,6 +13,7 @@ import json
 from typing_dashboard.concepts import AREA_TERMS, GLOSSARY, key_for_tag
 from typing_dashboard.compare import CaseComparison, Divergence, compare_snapshot
 from typing_dashboard.corpus import CLASSIFICATIONS, Case, Corpus
+from typing_dashboard.history import Transition, entry_from_snapshot, transitions, with_pending
 from typing_dashboard.models import RunResult, Snapshot, Status
 
 STATUS_LABEL = {
@@ -52,7 +53,7 @@ dialog#help{max-width:520px;width:calc(100% - 32px);border:1px solid var(--line)
 dialog#help::backdrop{background:rgba(0,0,0,.45)}dialog#help h2{margin:0 0 8px;border:0;font-size:18px}dialog#help .grp{color:var(--muted);font-size:13px;margin:0 0 6px}
 dialog#help .row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:14px}dialog#help button{font:inherit;padding:4px 14px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--fg);cursor:pointer}
 .glossary section{border-top:1px solid var(--line);padding:6px 0}.glossary h3{margin:.4em 0 .2em;font-size:16px}.glossary p{margin:.2em 0}
-details{margin:6px 0}summary{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details{margin:6px 0}details.warn{border-left:4px solid #b8860b;padding-left:8px}.spark{vertical-align:middle;color:var(--accent)}summary{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 """
 
 JS = """
@@ -93,6 +94,7 @@ def _page(title: str, body: str, depth: int = 0, active: str = "") -> str:
         for key, href, label in (
             ("diff", "index.html", "Checker comparison"),
             ("conf", "conformance.html", "Official conformance"),
+            ("history", "history.html", "History"),
             ("concepts", "concepts.html", "Concepts"),
             ("about", "about.html", "Method & limits"),
         )
@@ -220,7 +222,10 @@ def _div_row(corpus: Corpus, d: Divergence) -> str:
     )
 
 
-def build_site(corpus: Corpus, snap: Snapshot, conformance: dict[str, Any] | None, out: Path, repo_url: str) -> int:
+def build_site(
+    corpus: Corpus, snap: Snapshot, conformance: dict[str, Any] | None, out: Path, repo_url: str,
+    history: list[dict[str, Any]] | None = None,
+) -> int:
     out.mkdir(parents=True, exist_ok=True)
     (out / "cases").mkdir(exist_ok=True)
     (out / "style.css").write_text(CSS, encoding="utf-8")
@@ -242,8 +247,10 @@ def build_site(corpus: Corpus, snap: Snapshot, conformance: dict[str, Any] | Non
     (out / "index.html").write_text(_index(corpus, snap, comparisons, checkers), encoding="utf-8")
     (out / "conformance.html").write_text(_conformance_page(conformance, comparisons, checkers), encoding="utf-8")
     (out / "about.html").write_text(_about(snap, repo_url), encoding="utf-8")
+    entries, pending = with_pending(history or [], entry_from_snapshot(corpus, snap))
+    (out / "history.html").write_text(_history_page(entries, pending), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
-    return pages + 4
+    return pages + 5
 
 
 def _howto() -> str:
@@ -546,3 +553,97 @@ def _about(snap: Snapshot, repo_url: str) -> str:
 <li>Checkers are run without network isolation beyond not passing credentials; see the repository docs.</li></ul>
 <p><a href="{repo_url}">Source, corpus and documentation</a></p>"""
     return _page("Method & limits", body, 0, "about")
+
+
+def _sparkline(values: list[int | None], total: int) -> str:
+    """Tiny inline SVG of a series (None = no data); the numbers are always shown next to it."""
+    pts = [(i, v) for i, v in enumerate(values) if v is not None]
+    if len(pts) < 2 or total <= 0:
+        return ""
+    w, h = 90, 18
+    step = w / (len(values) - 1)
+    path = " ".join(f"{i * step:.1f},{h - 2 - (v / total) * (h - 4):.1f}" for i, v in pts)
+    return f'<svg class="spark" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="trend"><polyline fill="none" stroke="currentColor" stroke-width="1.5" points="{path}"/></svg>'
+
+
+def _short_key(key: str) -> str:
+    case, checker, profile = key.split("|")
+    suffix = "" if profile == "baseline" else f" [{profile}]"
+    return f'<a href="cases/{escape(case)}.html">{escape(case)}</a> · {escape(checker)}{suffix}'
+
+
+def _transition_html(t: Transition, label: str) -> str:
+    groups = t.by_cause()
+    out = [f"<h3>{escape(label)}</h3>"]
+    if t.environment:
+        out.append("<p class=muted>Inputs that changed: " + "; ".join(escape(e) for e in t.environment) + ".</p>")
+    else:
+        out.append("<p class=muted>No input changed (same checker versions, corpus and settings).</p>")
+    if not t.changes:
+        out.append("<p>No run changed outcome.</p>")
+        return "".join(out)
+    flips = Counter(c.verdict for c in t.changes if c.verdict)
+    if flips:
+        out.append(
+            "<p>Official-test automated verdict changes: "
+            + ", ".join(f"{n}× {escape(v)}" for v, n in sorted(flips.items()))
+            + ". These say how the automated check scored a run, not that the checker got better or worse in absolute terms.</p>"
+        )
+    for cause, changes in sorted(groups.items(), key=lambda kv: (cause_rank(kv[0]), kv[0])):
+        shown = changes[:60]
+        rows = "".join(
+            f"<li>{_short_key(c.key)}{' — <b>' + escape(c.verdict) + '</b>' if c.verdict else ''}</li>" for c in shown
+        )
+        more = f"<li>… and {len(changes) - len(shown)} more</li>" if len(changes) > len(shown) else ""
+        warn = ' class="warn"' if cause.startswith("unexplained") else ""
+        out.append(f"<details{warn}><summary><b>{len(changes)}</b> · {escape(cause)}</summary><ul>{rows}{more}</ul></details>")
+    return "".join(out)
+
+
+def cause_rank(cause: str) -> int:
+    return 0 if cause.startswith("unexplained") else 1
+
+
+def _history_page(entries: list[dict[str, Any]], pending: bool) -> str:
+    body = [
+        "<h1>History</h1>",
+        '<p class="muted">Each row is one recorded measurement. A new row is recorded only when something measured differs from the previous one '
+        "(a checker version, the corpus, the harness settings, or an outcome). Changes are attributed to the <i>inputs that changed</i>; "
+        "an outcome change is an <b>observation</b>, never by itself a regression or a fix with respect to the typing specification.</p>",
+    ]
+    if not entries:
+        return _page("History", "".join(body + ["<p>No history recorded yet.</p>"]), 0, "history")
+    names = sorted({n for e in entries for n in e["checkers"]})
+    head = "".join(f"<th>{escape(n)}</th>" for n in names)
+    rows = []
+    for i, e in enumerate(entries):
+        cells = []
+        for n in names:
+            ver = e["checkers"].get(n)
+            ok = e["official"].get(n)
+            prev = entries[i - 1]["checkers"].get(n) if i else ver
+            mark = " <b>↑</b>" if i and ver != prev else ""
+            cells.append(f"<td class=c><code>{escape(ver.split(' (')[0]) if ver else '—'}</code>{mark}<br><span class=muted>{ok[0]}/{ok[1]} official</span></td>" if ver and ok else "<td class=na>—</td>")
+        flag = " <i>(this build, not recorded yet)</i>" if pending and i == len(entries) - 1 else ""
+        rows.append(
+            f"<tr><td>{escape(e['recorded_at'][:10])}{flag}<br><span class=muted>corpus <code>{escape(e['corpus_revision'][7:15])}</code>, py {escape(e['python_target'])}</span></td>"
+            f"{''.join(cells)}<td class=c>{e['exploratory']['divergent_cases']} / {e['exploratory']['comparable_cases']}</td></tr>"
+        )
+    trend = "".join(
+        f"<tr><td>{escape(n)}</td><td>{_sparkline([(e['official'].get(n) or [None, 0])[0] for e in entries], max((e['official'].get(n) or [0, 0])[1] for e in entries))}</td></tr>"
+        for n in names
+    )
+    body.append(
+        '<div class="scroll"><table><thead><tr><th>Recorded</th>' + head + "<th>Divergent / comparable exploratory cases</th></tr></thead><tbody>"
+        + "".join(reversed(rows)) + "</tbody></table></div><p class=muted>↑ = checker version changed since the previous row.</p>"
+        "<h2>Official automated-check passes over time</h2><table><tbody>" + trend + "</tbody></table>"
+    )
+    ts = transitions(entries)
+    if ts:
+        body.append("<h2>What changed between measurements</h2>")
+        for k, t in enumerate(reversed(ts)):
+            label = f"{t.older['recorded_at'][:10]} → {t.newer['recorded_at'][:10]}" + (" (this build)" if pending and k == 0 else "")
+            body.append(_transition_html(t, label))
+    else:
+        body.append("<p>Only one measurement so far; differences will appear once a second, different one is recorded.</p>")
+    return _page("History", "".join(body), 0, "history")

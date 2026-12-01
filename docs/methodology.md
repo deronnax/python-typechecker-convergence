@@ -24,3 +24,19 @@ Programs are never executed by the harness. Subprocesses run in their own proces
 
 ## Snapshots
 `results.json` has `schema_version`, `normalization_version`, a corpus content hash, checker versions, platform and, per run, command, config files, exit code, duration and raw output. A changed corpus or normalization version invalidates comparisons across snapshots.
+
+## History
+
+Every CI run on `main` (push or weekly cron) records a compact fingerprint of its snapshot in `index.json` on the
+`history` branch, **only if something measured differs from the previous entry** (checker version, corpus revision,
+normalization version, target version/platform, or any run outcome). Per run, the entry stores a digest of the
+outcome (status, error/reveal lines and codes, normalized revealed types), the official-test automated verdict, and
+hashes of the case source and the checker configuration.
+
+Each transition is attributed to the *inputs that changed*, in a fixed order: changed measurement settings, then
+changed case source, then changed checker configuration, then an upgraded checker. An outcome that changed while
+**no** input changed is shown as "unexplained" (a possible non-determinism), never absorbed into another category.
+
+An outcome change is an observation. Verdict flips (`pass→fail`) are reported for official tests because the
+automated check says so, not as a statement about which checker became more correct. Pull-request builds show the
+current measurement as "not recorded yet" and never push.

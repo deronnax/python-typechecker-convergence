@@ -14,6 +14,7 @@ from typing_dashboard.runner import DEFAULT_TARGET, DEFAULT_TIMEOUT_S, run_all
 
 DEFAULT_CORPUS = Path("corpus")
 DEFAULT_RESULTS = Path("snapshots/latest/results.json")
+DEFAULT_HISTORY = Path("history/index.json")
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -33,7 +34,11 @@ def _parser() -> argparse.ArgumentParser:
     b.add_argument("--results", type=Path, default=DEFAULT_RESULTS)
     b.add_argument("--conformance", type=Path, default=Path("data/conformance-upstream.json"))
     b.add_argument("--output", "-o", type=Path, default=Path("site"))
+    b.add_argument("--history", type=Path, default=DEFAULT_HISTORY, help="history file (index.json) to render")
     b.add_argument("--repo-url", default="https://github.com/deronnax/python-typechecker-convergence")
+    h = sub.add_parser("history-add", help="record a snapshot in the history file (no-op if nothing measured changed)")
+    h.add_argument("--results", type=Path, default=DEFAULT_RESULTS)
+    h.add_argument("--history", type=Path, default=DEFAULT_HISTORY)
     c = sub.add_parser("import-conformance", help="import upstream conformance results (pinned checkout)")
     c.add_argument("checkout", type=Path, help="path to a checkout of github.com/python/typing")
     c.add_argument("--output", "-o", type=Path, default=Path("data/conformance-upstream.json"))
@@ -74,6 +79,13 @@ def main(argv: list[str] | None = None) -> int:
         corpus = load_corpus(args.corpus)
         if args.command == "validate":
             print(f"OK: {len(corpus.cases)} cases, revision {corpus.revision}")
+            return 0
+        if args.command == "history-add":
+            from typing_dashboard.history import append, entry_from_snapshot
+
+            snap = Snapshot.from_dict(json.loads(args.results.read_text(encoding="utf-8")))
+            added = append(args.history, entry_from_snapshot(corpus, snap))
+            print(f"{'recorded in' if added else 'unchanged, not recorded in'} {args.history}")
             return 0
         if args.command == "reduce":
             from typing_dashboard.reduction_cli import run_reduce
@@ -122,7 +134,9 @@ def main(argv: list[str] | None = None) -> int:
 
             for stale_entry in stale_triage(corpus, compare_snapshot(corpus, snap)):
                 print(f"warning: triage entry {stale_entry} matches no current divergence", file=sys.stderr)
-            n = build_site(corpus, snap, conf, args.output, args.repo_url)
+            from typing_dashboard.history import load as load_history
+
+            n = build_site(corpus, snap, conf, args.output, args.repo_url, load_history(args.history))
             print(f"wrote {n} pages to {args.output}/ (open {args.output}/index.html)")
             return 0
     except (CorpusError, ValueError, OSError) as exc:

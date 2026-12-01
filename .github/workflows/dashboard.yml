@@ -32,14 +32,35 @@ jobs:
   snapshot:
     needs: test
     runs-on: ubuntu-latest
+    permissions:
+      # Only to push the measurement history to the `history` branch (never on pull requests).
+      contents: write
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: history
+          path: hist
       - uses: astral-sh/setup-uv@v7
       - run: uv sync
       - name: Run all checkers on Linux (fresh snapshot)
         run: uv run typing-dashboard run -o out/results.json
+      - name: Record snapshot in history (not on pull requests)
+        if: github.event_name != 'pull_request'
+        run: uv run typing-dashboard history-add --results out/results.json --history hist/index.json
       - name: Build site
-        run: uv run typing-dashboard build --results out/results.json -o site
+        run: uv run typing-dashboard build --results out/results.json --history hist/index.json -o site
+      - name: Publish history (only if a measured input or outcome changed)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        working-directory: hist
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.json
+            git commit -m "Record snapshot $(date -u +%Y-%m-%d)"
+            git push origin HEAD:history
+          fi
       - uses: actions/upload-artifact@v7
         with:
           name: results
