@@ -50,6 +50,7 @@ class Pyright(Adapter):
                         message=msg,
                         code=d.get("rule"),
                         revealed=m.group(1) if m else None,
+                        file=d.get("file"),
                     )
                 )
             return out

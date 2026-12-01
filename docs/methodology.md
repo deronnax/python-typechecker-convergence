@@ -75,8 +75,17 @@ verdicts test by test (CI does this on every run; the result is section 4 of the
 It validates this harness's *port* of the marker rules and runner options, not any checker. Disagreements are
 categorised mechanically only when verifiable: `ignore-list` (the official results carry a hand-curated per-checker,
 per-test list of message substrings that the official runner ignores; applying it to this harness's diagnostics
-reproduces the official verdict), otherwise `unexplained`, with the official difference text. Known sources of
-residual differences: the official runner sees the interpreter's installed packages (e.g. `typing_extensions`) while
-this harness isolates the checkers from them, `tests/ty.toml` fixes `python-version = "3.12"`, and the official
-pyright verdicts depend on which `python` is on `PATH` (warnings such as `reportMissingModuleSource`).
-At the time of writing: 143–146 of 146 identical verdicts per checker.
+reproduces the official verdict), otherwise `unexplained`, with the official difference text. The harness runs each
+checker at the Python version the official runner effectively uses: the interpreter's, except where the official tests
+directory pins one in the checker's own configuration (today `tests/ty.toml`, `3.12`), which is read from the checkout.
+Remaining known sources of environment differences: the official runner sees the interpreter's installed packages (e.g.
+`typing_extensions`) while this harness isolates the checkers from them, and the official pyright verdicts depend on
+which `python` is on `PATH` (warnings such as `reportMissingModuleSource`).
+At the time of writing: 144–146 of 146 identical verdicts per checker, and every remaining disagreement is reproduced
+by the official ignore-list.
+
+The cross-check found one defect of this harness, now fixed: for the six official programs that import a helper module,
+mypy and zuban also report errors located in the helper, and these were counted as errors of the test program (the
+official runner keeps only the lines of the file under test). Diagnostics now carry their file and the runner keeps
+only those of the case program. This changed exactly one result (mypy, `directives_deprecated`, fail → pass), recorded
+in the history as a change of the harness (entry format 3), not of mypy.

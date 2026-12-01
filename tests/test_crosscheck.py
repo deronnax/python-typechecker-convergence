@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from typing_dashboard import crosscheck
 from typing_dashboard.corpus import load_corpus
 from typing_dashboard.crosscheck import compare
 from typing_dashboard.models import Snapshot
@@ -80,3 +81,11 @@ def test_version_number_ignores_formatting() -> None:
 
     assert version_number("mypy 2.4.1 (compiled: yes)") == version_number("mypy 2.4.1") == "2.4.1"
     assert version_number("ty 0.0.115 (82a4d6828 2026-11-30)") == "0.0.115"
+
+
+def test_official_target_reads_the_pin_from_the_checkout(tmp_path: Path) -> None:
+    tests = tmp_path / "conformance" / "tests"
+    tests.mkdir(parents=True)
+    (tests / "ty.toml").write_text('[environment]\npython-version = "3.12"\n')
+    assert crosscheck.official_target(tmp_path, "ty", "3.13") == "3.12"
+    assert crosscheck.official_target(tmp_path, "mypy", "3.13") == "3.13"

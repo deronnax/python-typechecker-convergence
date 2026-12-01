@@ -30,8 +30,14 @@ from typing_dashboard.models import RunResult, Snapshot, version_number
 from typing_dashboard.normalize import normalize_revealed
 
 HISTORY_SCHEMA = 1
-#: Format of an entry (missing = 1). 2: per-case input hashes include the case's helper modules.
-ENTRY_FORMAT = 2
+#: Format of an entry (missing = 1). A change of format is a change of the *harness* measurement.
+#: 2: per-case input hashes include the case's helper modules.
+#: 3: diagnostics reported in helper modules are no longer attributed to the case program.
+ENTRY_FORMAT = 3
+_FORMAT_NOTES = {
+    2: "per-case input hashes now include helper modules",
+    3: "diagnostics in helper modules are no longer counted as errors of the case program",
+}
 
 # Environment keys whose change makes *every* outcome incomparable (the measurement changed).
 _MEASUREMENT_KEYS = ("normalization_version", "python_target", "python_platform")
@@ -171,8 +177,10 @@ def diff(older: dict[str, Any], newer: dict[str, Any]) -> Transition:
         t.environment.append(f"corpus revision: {older['corpus_revision']} → {newer['corpus_revision']}")
     f0, f1 = older.get("format", 1), newer.get("format", 1)
     if f0 != f1:
-        t.environment.append(f"history entry format {f0} → {f1} (per-case input hashes now include helper modules; not a change of the cases)")
+        notes = "; ".join(_FORMAT_NOTES[v] for v in range(f0 + 1, f1 + 1) if v in _FORMAT_NOTES)
+        t.environment.append(f"harness measurement changed (history entry format {f0} → {f1}): {notes}")
     upgraded: dict[str, str] = {}
+
     for name in sorted(set(older["checkers"]) | set(newer["checkers"])):
         a, b = older["checkers"].get(name), newer["checkers"].get(name)
         if (a and version_number(a)) != (b and version_number(b)):
@@ -197,6 +205,8 @@ def diff(older: dict[str, Any], newer: dict[str, Any]) -> Transition:
         verdict = f"{v0}→{v1}" if v0 != v1 and "-" not in (v0, v1) else ""
         if measurement_changed:
             cause = "measurement settings changed (see environment)"
+        elif f0 != f1 and s0 == s1 and c0 == c1 and checker not in upgraded:
+            cause = f"harness measurement changed (entry format {f0} → {f1}, see environment)"
         elif s0 != s1 and f0 == f1:
             cause = "case source changed"
         elif c0 != c1:

@@ -60,6 +60,7 @@ class Mypy(Adapter):
                         message=d["message"],
                         code=d.get("code"),
                         revealed=_revealed(d["message"]),
+                        file=d.get("file"),
                     )
                 )
             except (ValueError, KeyError, TypeError) as exc:
@@ -90,6 +91,7 @@ def parse_mypy_text(stdout: str) -> list[Diagnostic]:
                 message=m["msg"],
                 code=m["code"],
                 revealed=_revealed(m["msg"]),
+                file=m["file"],
             )
         )
     return out

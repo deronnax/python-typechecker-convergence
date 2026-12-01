@@ -131,7 +131,8 @@ def run_case(
         base.detail = f"exit code {code}" + (" with internal-error marker" if code in adapter.ok_exit_codes else "")
         return base
     try:
-        base.diagnostics = adapter.parse(base.stdout, base.stderr, code if code is not None else -1)
+        parsed = adapter.parse(base.stdout, base.stderr, code if code is not None else -1)
+        base.diagnostics = [d for d in parsed if d.file is None or Path(d.file).name == case.filename]
     except ParseError as exc:
         base.status, base.detail = Status.PARSE_FAILURE, str(exc)
     return base

@@ -18,6 +18,7 @@ checker. Disagreements are categorised mechanically only when that can be verifi
 
 from __future__ import annotations
 
+import dataclasses
 import os
 import shutil
 import subprocess
@@ -71,6 +72,21 @@ def run_official(checkout: Path, checkers: list[str], timeout: float = 900) -> d
     return out
 
 
+def official_target(checkout: Path, name: str, default: str) -> str:
+    """Python version the official runner effectively uses for ``name``.
+
+    It is the interpreter's, except where the official test directory pins one in the checker's own
+    configuration (today only ``ty.toml``). Reading the pin from the checkout keeps the cross-check
+    comparing the same measurement instead of hard-coding it.
+    """
+    cfg = checkout / "conformance" / "tests" / f"{name}.toml"
+    if cfg.is_file():
+        pinned = tomllib.loads(cfg.read_text(encoding="utf-8")).get("environment", {}).get("python-version")
+        if isinstance(pinned, str):
+            return pinned
+    return default
+
+
 def _met(case_expected: Any, diags: list[Diagnostic], severities: frozenset[str], ignore: list[str]) -> bool:
     # The official runner matches substrings of the whole output line (message and rule code).
     kept = [d for d in diags if not any(i in d.message or i in (d.code or "") for i in ignore)]
@@ -114,7 +130,10 @@ def crosscheck(corpus: Corpus, checkout: Path, revision: str, checkers: list[str
     official = run_official(checkout, names)
     target = f"{sys.version_info.major}.{sys.version_info.minor}"
     ids = [c.id for c in corpus.cases if c.origin == "conformance"]
-    snap = run_all(corpus, names, ids, target=target)
+    parts = [run_all(corpus, [name], ids, target=official_target(checkout, name, target)) for name in names]
+    snap = dataclasses.replace(
+        parts[0], checkers=[c for p in parts for c in p.checkers], runs=[r for p in parts for r in p.runs]
+    )
     for c in snap.checkers:
         if version_number(c.version) != version_number(official[c.name]["version"]):
             raise RuntimeError(

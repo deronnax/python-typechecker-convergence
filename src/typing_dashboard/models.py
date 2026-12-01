@@ -43,6 +43,9 @@ class Diagnostic:
     end_column: int | None = None
     #: Raw type text when this diagnostic is a ``reveal_type`` report, else None.
     revealed: str | None = None
+    #: File the checker attributed this diagnostic to, when it says so. The runner keeps only
+    #: diagnostics of the case program, like the official runner (helper modules are not under test).
+    file: str | None = None
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Diagnostic:

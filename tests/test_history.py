@@ -123,6 +123,17 @@ def test_entry_format_change_is_explained_not_blamed_on_cases() -> None:
     old["runs"][key][2] = "formatone"
     old["runs"][key][0] = "other"
     t = history.diff(old, a)
-    assert any("entry format 1 → 2" in e for e in t.environment)
+    assert any(f"history entry format 1 → {history.ENTRY_FORMAT}" in e for e in t.environment)
     assert t.changes[0].cause != "case source changed"
     assert history.fingerprint(old) != history.fingerprint(a)
+
+
+def test_format_change_is_attributed_to_the_harness_not_unexplained() -> None:
+    old = _entry()
+    new = copy.deepcopy(old)
+    old["format"], new["format"] = 2, 3
+    key = next(iter(new["runs"]))
+    new["runs"][key][0] = "changed-digest"  # same inputs, different outcome, but the harness changed
+    t = history.diff(old, new)
+    assert [c.cause for c in t.changes] == ["harness measurement changed (entry format 2 → 3, see environment)"]
+    assert any("helper modules" in e for e in t.environment)

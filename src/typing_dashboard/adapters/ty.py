@@ -71,6 +71,7 @@ class Ty(Adapter):
                         message=msg,
                         code=d.get("check_name"),
                         revealed=m.group(1) if m else None,
+                        file=d.get("location", {}).get("path"),
                     )
                 )
             return out

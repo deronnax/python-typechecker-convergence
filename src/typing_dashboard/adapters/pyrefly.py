@@ -48,6 +48,7 @@ class Pyrefly(Adapter):
                         message=msg,
                         code=d.get("name"),
                         revealed=m.group(1) if m else None,
+                        file=d.get("path"),
                     )
                 )
             return out
