@@ -6,7 +6,8 @@
 - Default mode of each checker (mypy: no `--strict`; pyright: `standard`; others: defaults). Strict modes differ in meaning across tools and are out of the baseline. No per-checker tuning to create agreement.
 - Pyrefly gets an explicit `pyrefly.toml`: without any config it silently uses a laxer `basic` preset (observed: `x: int = "s"` is not reported).
 - Official conformance tests use the *conformance profile*: the options the official runner passes (mypy/zuban `--enable-error-code deprecated`; ty rules from `tests/ty.toml`; pyright and pyrefly warnings count as errors), the official `# E` / `# E?` / `# E[tag]` semantics, one test per directory with its helper modules. Differences from upstream: target 3.15 (upstream 3.12), newer checker versions, mypy's TypeForm flag omitted (on by default in 2.4), no per-test ignore lists. Only the automated check is reproduced, never the manual scoring.
-- Pycroscope is not run (it imports analyzed code).
+- basedpyright runs in `standard` mode like Pyright, not in its own stricter default (`recommended`), so differences reflect the fork's behavior rather than stricter policy. Its `recommended` profile could be compared separately.
+- Checkers that import the analyzed code (e.g. Pycroscope) are not run: programs are never executed.
 
 ## Observations
 - *Diagnostic*: a line with at least one `error`-severity diagnostic. Warnings/info are recorded, not compared.

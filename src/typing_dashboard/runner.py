@@ -49,6 +49,7 @@ def _clean_env(home: Path) -> dict[str, str]:
         "HOME": os.environ.get("HOME", str(home)),  # keep tool caches (e.g. pyright's node)
         "XDG_CONFIG_HOME": str(home / "xdg-config"),  # hides ~/.config/{mypy,ty,...}
         "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",  # basedpyright localizes messages from the environment
         "NO_COLOR": "1",
         "PYTHONDONTWRITEBYTECODE": "1",
     }

@@ -13,7 +13,7 @@ from typing_dashboard.runner import run_case
 
 pytestmark = pytest.mark.integration
 CORPUS = load_corpus(Path(__file__).parents[2] / "corpus")
-REAL = [n for n in ALL_ADAPTERS if n != "pycroscope"]
+REAL = list(ALL_ADAPTERS)
 
 
 @pytest.mark.parametrize("checker", REAL)
@@ -36,11 +36,6 @@ def test_reveal_type_is_captured(checker: str) -> None:
     r = run_case(CORPUS.get("generic_infer_literal"), adapter, exe, "3.15")
     assert r.status is Status.OK, r.detail
     assert [d.line for d in r.diagnostics if d.revealed is not None] == [8, 9, 10]
-
-
-def test_pycroscope_reports_unsupported_without_running() -> None:
-    r = run_case(CORPUS.get("generic_infer_literal"), ALL_ADAPTERS["pycroscope"], None, "3.15")
-    assert r.status is Status.UNSUPPORTED and r.command == []
 
 
 @pytest.mark.parametrize("checker", REAL)

@@ -10,7 +10,7 @@ from typing_dashboard.adapters import ALL_ADAPTERS
 from typing_dashboard.adapters.base import ParseError
 from typing_dashboard.adapters.mypy_family import parse_mypy_text
 
-CHECKERS = ["mypy", "pyright", "pyrefly", "ty", "zuban"]
+CHECKERS = ["mypy", "pyright", "basedpyright", "pyrefly", "ty", "zuban"]
 
 
 @pytest.mark.parametrize("checker", CHECKERS)
@@ -65,5 +65,8 @@ def test_pyrefly_tolerates_trailing_summary_after_json() -> None:
     assert d.revealed == "int" and d.severity == "information"
 
 
-def test_pycroscope_is_declared_unsupported() -> None:
-    assert not ALL_ADAPTERS["pycroscope"].supports_python("3.13")
+def test_basedpyright_shares_pyright_parsing_but_is_its_own_checker() -> None:
+    adapter = ALL_ADAPTERS["basedpyright"]
+    assert adapter.executable == "basedpyright" and adapter.name != ALL_ADAPTERS["pyright"].name
+    inv = adapter.invocation("basedpyright", "3.15", "case.py", "baseline")
+    assert '"standard"' in inv.files["pyrightconfig.json"]

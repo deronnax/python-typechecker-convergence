@@ -1,0 +1,30 @@
+
+{
+    "version": "1.40.2",
+    "time": "1796133537648",
+    "generalDiagnostics": [
+        {
+            "file": "/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-6ps_0c54/case.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['s']\" cannot be assigned to parameter \"value\" of type \"T@double\" in function \"double\"\n  Type \"Literal['s']\" is not assignable to type \"int\"\n    \"Literal['s']\" is not assignable to \"int\"",
+            "range": {
+                "start": {
+                    "line": 5,
+                    "character": 7
+                },
+                "end": {
+                    "line": 5,
+                    "character": 10
+                }
+            },
+            "rule": "reportArgumentType"
+        }
+    ],
+    "summary": {
+        "filesAnalyzed": 1,
+        "errorCount": 1,
+        "warningCount": 0,
+        "informationCount": 0,
+        "timeInSec": 0.194
+    }
+}

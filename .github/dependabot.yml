@@ -9,7 +9,7 @@ updates:
       interval: "daily"
     groups:
       type-checkers:
-        patterns: ["mypy", "pyright", "pyrefly", "ty", "zuban", "pycroscope"]
+        patterns: ["mypy", "pyright", "pyrefly", "ty", "zuban", "basedpyright"]
         update-types: ["minor", "patch"]
   - package-ecosystem: "github-actions"
     directory: "/"

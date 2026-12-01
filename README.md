@@ -17,7 +17,7 @@ Principles: the official python/typing conformance suite is the normative baseli
 | [Pyrefly](https://github.com/facebook/pyrefly) | 1.5.1 | run |
 | [ty](https://github.com/astral-sh/ty) | 0.0.115 | run |
 | [Zuban](https://github.com/zubanls/zuban) | 0.11.1 | run |
-| [Pycroscope](https://github.com/JelleZijlstra/pycroscope) | 0.5.0 | **not run**: it imports (executes) the analyzed module |
+| [basedpyright](https://github.com/DetachHead/basedpyright) | 1.40.2 | run (standard mode, see methodology) |
 
 ## Usage
 

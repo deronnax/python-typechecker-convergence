@@ -19,6 +19,7 @@ checkers = [
     "pyrefly==1.5.1",
     "ty==0.0.115",
     "zuban==0.11.1",
+    "basedpyright==1.40.2",
 ]
 dev = ["pytest>=8", "mypy==2.4.1"]
 

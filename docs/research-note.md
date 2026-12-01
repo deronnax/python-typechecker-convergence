@@ -6,7 +6,7 @@
 - I did **not** establish that no other project does cross-checker differential testing; searching for one is a to-do before upstream reporting.
 
 **Findings that shaped the design**
-- All six conformance participants are installable from PyPI; five have CLIs usable without executing code. Pycroscope imports modules, so it is excluded.
+- All six conformance participants are installable from PyPI; five have CLIs usable without executing code. Pycroscope imports modules, so it is excluded; basedpyright (a Pyright fork, not in the conformance suite) is included from the start.
 - Machine-readable output: mypy `--output json`, pyright `--outputjson`, pyrefly `--output-format json`, ty `--output-format gitlab` (severity only via gitlab mapping); Zuban only mypy-style text.
 - Pyrefly without a config silently uses a laxer preset, so every run gets an explicit config.
 - Upstream results record `conformance_automated` for all tests but the manual `conformant` verdict only for some; the dashboard shows both separately.

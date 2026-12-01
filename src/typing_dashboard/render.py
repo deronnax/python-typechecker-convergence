@@ -445,7 +445,7 @@ def _about(snap: Snapshot, repo_url: str) -> str:
 <ul><li>Python target {escape(snap.python_target)}, fixed with each checker's own option; the checkers are run without site-packages from the host.</li>
 <li>Each checker runs in its <b>default</b> mode from a temporary directory with an explicit minimal config file, so no project or user configuration leaks in. Settings are not tuned per checker to manufacture agreement.</li>
 <li>Strict modes are not equivalent across checkers and are not part of this baseline.</li>
-<li>Corpus programs are never executed. Pycroscope is not run because it imports the analyzed module.</li></ul>
+<li>Corpus programs are never executed. Checkers that import (execute) the analyzed module, such as Pycroscope, are therefore not run.</li></ul>
 <h2>Reading the results</h2>
 <ul><li>A rejection is an <b>error-severity</b> diagnostic. Divergences are compared per source line: a checker reporting an error where another does not, or a different revealed type.</li>
 <li>Revealed types are compared after conservative normalization (module qualification, quote style, order of union and Literal members). Everything else, including <code>Any</code> versus <code>Unknown</code>, <code>Literal[1]</code> versus <code>int</code>, and callable rendering, is shown as different even when the checkers may mean the same thing.</li>

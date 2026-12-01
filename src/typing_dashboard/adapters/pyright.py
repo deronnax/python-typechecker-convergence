@@ -46,3 +46,16 @@ class Pyright(Adapter):
             return out
         except (ValueError, KeyError, TypeError) as exc:
             raise ParseError(f"unrecognized pyright JSON: {exc}") from exc
+
+
+class Basedpyright(Pyright):
+    """A fork of Pyright with its own behavior changes. Output format is Pyright's."""
+
+    name = "basedpyright"
+    display_name = "basedpyright"
+    homepage = "https://github.com/DetachHead/basedpyright"
+    executable = "basedpyright"
+    profile = (
+        'typeCheckingMode = "standard", like Pyright. basedpyright\'s own default is "recommended", '
+        "much stricter policy; standard is used so differences from Pyright reflect the fork's behavior, not stricter rules"
+    )

@@ -1,0 +1,59 @@
+
+{
+    "version": "1.40.2",
+    "time": "1796133538742",
+    "generalDiagnostics": [
+        {
+            "file": "/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-42sn84dp/case.py",
+            "severity": "information",
+            "message": "Type of \"identity(42)\" is \"int\"",
+            "range": {
+                "start": {
+                    "line": 7,
+                    "character": 12
+                },
+                "end": {
+                    "line": 7,
+                    "character": 24
+                }
+            }
+        },
+        {
+            "file": "/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-42sn84dp/case.py",
+            "severity": "information",
+            "message": "Type of \"identity(\"a\")\" is \"str\"",
+            "range": {
+                "start": {
+                    "line": 8,
+                    "character": 12
+                },
+                "end": {
+                    "line": 8,
+                    "character": 25
+                }
+            }
+        },
+        {
+            "file": "/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-42sn84dp/case.py",
+            "severity": "information",
+            "message": "Type of \"identity([1, 2])\" is \"list[int]\"",
+            "range": {
+                "start": {
+                    "line": 9,
+                    "character": 12
+                },
+                "end": {
+                    "line": 9,
+                    "character": 28
+                }
+            }
+        }
+    ],
+    "summary": {
+        "filesAnalyzed": 1,
+        "errorCount": 0,
+        "warningCount": 0,
+        "informationCount": 3,
+        "timeInSec": 0.184
+    }
+}
