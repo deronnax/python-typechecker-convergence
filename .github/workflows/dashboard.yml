@@ -41,15 +41,26 @@ jobs:
         with:
           ref: history
           path: hist
+      - name: Read the pinned upstream revision
+        id: upstream
+        run: echo "sha=$(python3 -c "import json;print(json.load(open('data/conformance-upstream.json'))['upstream_revision'])")" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: python/typing
+          ref: ${{ steps.upstream.outputs.sha }}
+          path: upstream
+          sparse-checkout: conformance
       - uses: astral-sh/setup-uv@v7
       - run: uv sync
       - name: Run all checkers on Linux (fresh snapshot)
         run: uv run typing-dashboard run -o out/results.json
+      - name: Cross-check against the unmodified official runner
+        run: uv run typing-dashboard crosscheck upstream -o out/crosscheck.json
       - name: Record snapshot in history (not on pull requests)
         if: github.event_name != 'pull_request'
         run: uv run typing-dashboard history-add --results out/results.json --history hist/index.json
       - name: Build site
-        run: uv run typing-dashboard build --results out/results.json --history hist/index.json -o site
+        run: uv run typing-dashboard build --results out/results.json --crosscheck out/crosscheck.json --history hist/index.json -o site
       - name: Publish history (only if a measured input or outcome changed)
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         working-directory: hist
@@ -64,7 +75,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: results
-          path: out/results.json
+          path: |
+            out/results.json
+            out/crosscheck.json
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

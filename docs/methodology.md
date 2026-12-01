@@ -62,3 +62,19 @@ that accept one against a single directory. Result on the 195-program corpus (49
 Stub differences therefore explain at most a handful of the observed divergences for these three checkers on this
 corpus. This says nothing about ty, pyrefly or zuban, whose stubs could not be swapped, nor about stdlib-heavy
 programs outside this corpus.
+
+## Cross-check against the official runner
+
+`typing-dashboard crosscheck CHECKOUT` executes the **unmodified** official runner (`conformance/src/main.py` of the
+pinned python/typing revision, on a copy of the checkout) with the checkers installed in the current environment, then
+re-runs the 146 official programs in this harness at the interpreter's Python version and compares the two automated
+verdicts test by test (CI does this on every run; the result is section 4 of the conformance page).
+
+It validates this harness's *port* of the marker rules and runner options, not any checker. Disagreements are
+categorised mechanically only when verifiable: `ignore-list` (the official results carry a hand-curated per-checker,
+per-test list of message substrings that the official runner ignores; applying it to this harness's diagnostics
+reproduces the official verdict), otherwise `unexplained`, with the official difference text. Known sources of
+residual differences: the official runner sees the interpreter's installed packages (e.g. `typing_extensions`) while
+this harness isolates the checkers from them, `tests/ty.toml` fixes `python-version = "3.12"`, and the official
+pyright verdicts depend on which `python` is on `PATH` (warnings such as `reportMissingModuleSource`).
+At the time of writing: 143–146 of 146 identical verdicts per checker.

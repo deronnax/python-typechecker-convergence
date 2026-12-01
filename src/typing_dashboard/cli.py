@@ -35,6 +35,7 @@ def _parser() -> argparse.ArgumentParser:
     b.add_argument("--results", type=Path, default=DEFAULT_RESULTS)
     b.add_argument("--conformance", type=Path, default=Path("data/conformance-upstream.json"))
     b.add_argument("--output", "-o", type=Path, default=Path("site"))
+    b.add_argument("--crosscheck", type=Path, help="crosscheck.json to render on the conformance page")
     b.add_argument("--history", type=Path, default=DEFAULT_HISTORY, help="history file (index.json) to render")
     b.add_argument("--repo-url", default="https://github.com/deronnax/python-typechecker-convergence")
     h = sub.add_parser("history-add", help="record a snapshot in the history file (no-op if nothing measured changed)")
@@ -54,6 +55,10 @@ def _parser() -> argparse.ArgumentParser:
     dr = sub.add_parser("draft-report", help="write a DRAFT upstream report (never filed) from a verified reduction directory")
     dr.add_argument("reduction_dir", type=Path)
     dr.add_argument("--no-search", action="store_true", help="skip the read-only GitHub duplicate search")
+    xc = sub.add_parser("crosscheck", help="run the unmodified official runner and compare its verdicts with this harness")
+    xc.add_argument("checkout", type=Path, help="checkout of github.com/python/typing at the pinned revision")
+    xc.add_argument("--conformance", type=Path, default=Path("data/conformance-upstream.json"))
+    xc.add_argument("--output", "-o", type=Path, default=Path("out/crosscheck.json"))
     sub.add_parser("check-links", help="check that spec/doc links and anchors resolve (needs network)")
     t = sub.add_parser("import-conformance-tests", help="copy the official test programs into corpus/conformance")
     t.add_argument("checkout", type=Path)
@@ -80,6 +85,16 @@ def main(argv: list[str] | None = None) -> int:
         corpus = load_corpus(args.corpus)
         if args.command == "validate":
             print(f"OK: {len(corpus.cases)} cases, revision {corpus.revision}")
+            return 0
+        if args.command == "crosscheck":
+            from typing_dashboard.crosscheck import crosscheck
+
+            revision = json.loads(args.conformance.read_text(encoding="utf-8"))["upstream_revision"]
+            report = crosscheck(corpus, args.checkout, revision)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+            for name, d in report["checkers"].items():
+                print(f"{name:8s} {d['agree']}/{d['total']} same verdict as the official runner")
             return 0
         if args.command == "history-add":
             from typing_dashboard.history import append, entry_from_snapshot
@@ -137,7 +152,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"warning: triage entry {stale_entry} matches no current divergence", file=sys.stderr)
             from typing_dashboard.history import load as load_history
 
-            n = build_site(corpus, snap, conf, args.output, args.repo_url, load_history(args.history))
+            xcheck = json.loads(args.crosscheck.read_text(encoding="utf-8")) if args.crosscheck and args.crosscheck.is_file() else None
+            n = build_site(corpus, snap, conf, args.output, args.repo_url, load_history(args.history), xcheck)
             print(f"wrote {n} pages to {args.output}/ (open {args.output}/index.html)")
             return 0
     except (CorpusError, ValueError, OSError) as exc:

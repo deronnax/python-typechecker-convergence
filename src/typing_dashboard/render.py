@@ -225,6 +225,7 @@ def _div_row(corpus: Corpus, d: Divergence) -> str:
 def build_site(
     corpus: Corpus, snap: Snapshot, conformance: dict[str, Any] | None, out: Path, repo_url: str,
     history: list[dict[str, Any]] | None = None,
+    crosscheck: dict[str, Any] | None = None,
 ) -> int:
     out.mkdir(parents=True, exist_ok=True)
     (out / "cases").mkdir(exist_ok=True)
@@ -245,7 +246,7 @@ def build_site(
         (out / "cases" / f"{cmp.case.id}.html").write_text(_case_page(corpus, snap, cmp, repo_url), encoding="utf-8")
         pages += 1
     (out / "index.html").write_text(_index(corpus, snap, comparisons, checkers), encoding="utf-8")
-    (out / "conformance.html").write_text(_conformance_page(conformance, comparisons, checkers), encoding="utf-8")
+    (out / "conformance.html").write_text(_conformance_page(conformance, comparisons, checkers, crosscheck), encoding="utf-8")
     (out / "about.html").write_text(_about(snap, repo_url), encoding="utf-8")
     entries, pending = with_pending(history or [], entry_from_snapshot(corpus, snap))
     (out / "history.html").write_text(_history_page(entries, pending), encoding="utf-8")
@@ -449,7 +450,7 @@ def _case_page(corpus: Corpus, snap: Snapshot, cmp: CaseComparison, repo_url: st
     return _page(f"{c.title} — type checker convergence", "".join(b), 1, "diff")
 
 
-def _conformance_page(conf: dict[str, Any] | None, comparisons: list[CaseComparison], checkers: list[str]) -> str:
+def _conformance_page(conf: dict[str, Any] | None, comparisons: list[CaseComparison], checkers: list[str], crosscheck: dict[str, Any] | None = None) -> str:
     official = [c for c in comparisons if c.case.origin == "conformance"]
     body = ["<h1>Official conformance suite</h1>"]
     if conf is None:
@@ -508,7 +509,36 @@ def _conformance_page(conf: dict[str, Any] | None, comparisons: list[CaseCompari
                 f"<td>{n_div} observation{'s' if n_div != 1 else ''}</td></tr>"
             )
         body.append("</tbody></table></div>")
+    if crosscheck:
+        body.append(_crosscheck_html(crosscheck))
     return _page("Official conformance", "".join(body), 0, "conf")
+
+
+def _crosscheck_html(xc: dict[str, Any]) -> str:
+    rows, details = [], []
+    for name, d in xc["checkers"].items():
+        rows.append(
+            f"<tr><td>{escape(name)}</td><td><code>{escape(d['official_runner_version'])}</code></td>"
+            f"<td>{d['agree']} of {d['total']}</td><td>{len(d['disagreements'])}</td></tr>"
+        )
+        for x in d["disagreements"]:
+            why = (
+                "explained: the official results carry a per-test ignore list that this harness does not apply"
+                if x["category"] == "ignore-list" else "not explained mechanically; see the official runner's own difference text"
+            )
+            text = escape(x["official_diff"][:400] or "(none)")
+            details.append(
+                f"<li><b>{escape(name)}</b> · {escape(x['test'])}: official runner <b>{x['official']}</b>, this harness <b>{x['harness']}</b>. {why}.<pre>{text}</pre></li>"
+            )
+    return (
+        "<h2>4. Cross-check against the unmodified official runner</h2>"
+        f'<div class="note">The official runner (revision <code>{escape(xc["upstream_revision"][:12])}</code>) was executed unmodified with the same checker versions, '
+        f'in the same environment, at the interpreter\'s Python version (<b>{escape(xc["python"])}</b>, not the 3.15 of the baseline above); this harness was re-run at that same version and the two automated verdicts compared. '
+        "It validates this harness's port of the marker rules and runner options, <b>not any checker</b>.</div>"
+        "<table><thead><tr><th>Checker</th><th>Version</th><th>Same verdict</th><th>Disagreements</th></tr></thead><tbody>"
+        + "".join(rows) + "</tbody></table>"
+        + (f"<details><summary>Disagreements ({len(details)})</summary><ul>{''.join(details)}</ul></details>" if details else "<p>No disagreement.</p>")
+    )
 
 
 def _concepts_page() -> str:

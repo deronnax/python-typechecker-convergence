@@ -22,9 +22,11 @@ checkers = [
     "basedpyright==1.40.2",
 ]
 dev = ["pytest>=8", "mypy==2.4.1"]
+# Needed only to execute the unmodified official runner (crosscheck command).
+upstream-runner = ["jinja2", "markdown", "tomlkit"]
 
 [tool.uv]
-default-groups = ["checkers", "dev"]
+default-groups = ["checkers", "dev", "upstream-runner"]
 
 [build-system]
 requires = ["hatchling"]
