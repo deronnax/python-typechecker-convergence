@@ -6,7 +6,7 @@ A differential testing and compatibility dashboard for Python type checkers: ide
 
 It is *not* a re-skin of the official [typing conformance results](https://github.com/python/typing/tree/main/conformance), which measure conformance on spec-defined behavior. That page is imported here verbatim (pinned revision, clearly labelled as imported), and the 146 official test programs are also vendored and re-run by this harness (clearly labelled as reproduced, with the differences from upstream conditions listed). This project targets what the suite cannot: unspecified inference, features outside the suite, and disagreements between checkers that each pass it.
 
-Principles: the specification is the authority, never a checker and never the majority; a divergence is an observation, not a verdict; infrastructure failures (crash, timeout, parse failure) are never mixed with typing results; programs are never executed.
+Principles: the official python/typing conformance suite is the normative baseline (imported verbatim, pinned); anything written here is *experimental* until validated or accepted upstream ([docs/upstreaming.md](docs/upstreaming.md)); the specification is the authority, never a checker and never the majority; a divergence is an observation, not a verdict; infrastructure failures (crash, timeout, parse failure) are never mixed with typing results; programs are never executed.
 
 ## Checkers (pinned in `pyproject.toml`)
 

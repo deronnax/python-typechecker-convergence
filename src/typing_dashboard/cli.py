@@ -37,6 +37,7 @@ def _parser() -> argparse.ArgumentParser:
     c = sub.add_parser("import-conformance", help="import upstream conformance results (pinned checkout)")
     c.add_argument("checkout", type=Path, help="path to a checkout of github.com/python/typing")
     c.add_argument("--output", "-o", type=Path, default=Path("data/conformance-upstream.json"))
+    sub.add_parser("check-links", help="check that spec/doc links and anchors resolve (needs network)")
     t = sub.add_parser("import-conformance-tests", help="copy the official test programs into corpus/conformance")
     t.add_argument("checkout", type=Path)
     return p
@@ -63,6 +64,16 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "validate":
             print(f"OK: {len(corpus.cases)} cases, revision {corpus.revision}")
             return 0
+        if args.command == "check-links":
+            from typing_dashboard.links import check
+
+            problems, stale = check(corpus)
+            for line in problems:
+                print(line)
+            for line in stale:
+                print(f"[upstream, informational] {line}")
+            print(f"{len(problems)} broken link(s) owned by this project, {len(stale)} stale in upstream test comments")
+            return 1 if problems else 0
         if args.command == "list":
             for c in corpus.cases:
                 print(f"{c.id:36s} {c.area:26s} expect={c.expect:8s} {c.title}")

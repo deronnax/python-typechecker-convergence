@@ -20,6 +20,10 @@ from pathlib import Path
 
 ORIGINS = {"original", "conformance", "upstream-regression", "real-world", "generated"}
 PROFILES = {"baseline", "conformance"}
+#: Lifecycle of a case. Only "official" cases are normative (verbatim from python/typing);
+#: everything this project writes is "experimental" until validated against the specification
+#: or accepted upstream.
+STATUSES = {"experimental", "proposed-upstream", "accepted-upstream", "official"}
 CLASSIFICATIONS = {
     "unreviewed": "Unreviewed divergence",
     "spec-violation": "Confirmed specification violation",
@@ -107,6 +111,9 @@ class Case:
     #: Helper modules copied next to the source (file names, resolved against ``path.parent``).
     support: tuple[str, ...] = ()
     profile: str = "baseline"
+    status: str = "experimental"
+    #: Link to the upstream PR/issue when status is "proposed-upstream" / "accepted-upstream".
+    upstream: str | None = None
     #: Python version to target for this case; None means the run's default target.
     target: str | None = None
 
@@ -168,6 +175,13 @@ def _load_manifest(root: Path, manifest: Path, seen: set[str]) -> list[Case]:
         profile = entry.get("profile", "baseline")
         if profile not in PROFILES:
             raise CorpusError(f"{cid}: unknown profile {profile!r}")
+        status = entry.get("status", "official" if entry["origin"] == "conformance" else "experimental")
+        if status not in STATUSES:
+            raise CorpusError(f"{cid}: unknown status {status!r}")
+        if (status == "official") != (entry["origin"] == "conformance"):
+            raise CorpusError(f"{cid}: only imported conformance cases may be 'official'")
+        if status in ("proposed-upstream", "accepted-upstream") and not entry.get("upstream"):
+            raise CorpusError(f"{cid}: status {status!r} requires an 'upstream' link")
         path = root / entry.get("path", f"cases/{cid}.py")
         if not path.is_file():
             raise CorpusError(f"{cid}: source file not found: {path}")
@@ -196,6 +210,7 @@ def _load_manifest(root: Path, manifest: Path, seen: set[str]) -> list[Case]:
                 source=source, sha256=hashlib.sha256(source.encode()).hexdigest(),
                 notes=entry.get("notes", ""), expected=expected,
                 filename=entry.get("filename", "case.py"), support=support, profile=profile,
+                status=status, upstream=entry.get("upstream"),
                 target=entry.get("target"),
             )
         )

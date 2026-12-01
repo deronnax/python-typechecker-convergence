@@ -81,3 +81,15 @@ def test_spec_violation_triage_requires_evidence(tmp_path: Path) -> None:
 def test_python_version_gate() -> None:
     case = load_corpus(ROOT).get("typeis_narrowing")
     assert supports(case, "3.13") and not supports(case, "3.12")
+
+
+def test_status_defaults_and_rules(tmp_path: Path) -> None:
+    corpus = load_corpus(ROOT)
+    assert {c.status for c in corpus.cases if c.origin == "original"} == {"experimental"}
+    assert {c.status for c in corpus.cases if c.origin == "conformance"} == {"official"}
+    root = make(tmp_path, f'[[case]]\nid="c"\nstatus="proposed-upstream"\n{BASE}', {"c": "x = 1\n"})
+    with pytest.raises(CorpusError, match="upstream"):
+        load_corpus(root)
+    root2 = make(tmp_path / "b" if (tmp_path / "b").mkdir() is None else tmp_path, f'[[case]]\nid="c"\nstatus="official"\n{BASE}', {"c": "x = 1\n"})
+    with pytest.raises(CorpusError, match="official"):
+        load_corpus(root2)

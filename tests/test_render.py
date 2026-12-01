@@ -15,7 +15,7 @@ def test_site_builds_from_the_committed_snapshot(tmp_path: Path) -> None:
     snap = Snapshot.from_dict(json.loads((ROOT / "snapshots/latest/results.json").read_text()))
     conf = json.loads((ROOT / "data/conformance-upstream.json").read_text())
     n = build_site(corpus, snap, conf, tmp_path, "https://example.invalid/repo")
-    assert n == len(corpus.cases) + 3
+    assert n == len(corpus.cases) + 4
     index = (tmp_path / "index.html").read_text()
     assert "Divergence to review" in index and 'id="matrix"' in index
     assert "denominator" in index.lower() or "of " in index

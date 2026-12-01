@@ -1,7 +1,7 @@
 # Adding a case
 
 1. Create `corpus/cases/<id>.py` (`id`: lowercase, digits, underscores). Self-contained, single file, one statement per line where an observation matters. Use `reveal_type` (from `typing`) for inference observations.
-2. Add a `[[case]]` to `corpus/manifest.toml`: `id`, `title`, `description`, `area`, `tags`, `origin` (`original`, `conformance`, `upstream-regression`, `real-world`, `generated`), `min_python`, `spec` (URLs), optional `notes`.
+2. New cases are `experimental` by default (`status` in the manifest; see `upstreaming.md`). Add a `[[case]]` to `corpus/manifest.toml`: `id`, `title`, `description`, `area`, `tags`, `origin` (`original`, `conformance`, `upstream-regression`, `real-world`, `generated`), `min_python`, `spec` (URLs), optional `notes`.
 3. Optional expectation: set `expect = "complete"`, a `spec` link, and mark every line that must be rejected with `# E` (`# E?` for optional). Every other line must then be accepted. Only do this when the spec is unambiguous.
 4. `uv run typing-dashboard validate`, then `run --case <id>` and `build`; inspect the raw output.
 5. Triage divergences in `corpus/triage.toml` (see `triage.md`).

@@ -8,6 +8,9 @@ from html import escape
 from pathlib import Path
 from typing import Any
 
+import json
+
+from typing_dashboard.concepts import AREA_TERMS, GLOSSARY, key_for_tag
 from typing_dashboard.compare import CaseComparison, Divergence, compare_snapshot
 from typing_dashboard.corpus import CLASSIFICATIONS, Case, Corpus
 from typing_dashboard.models import RunResult, Snapshot, Status
@@ -38,15 +41,41 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid va
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}input,select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg)}
 .src{display:grid;grid-template-columns:auto 1fr}.src .n{color:var(--muted);text-align:right;padding-right:10px;user-select:none}.src span{white-space:pre}.src .hl{background:rgba(154,103,0,.18)}
 .note{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--card);padding:8px 12px;border-radius:4px;margin:10px 0}
+a.term{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:help}a.term:hover{color:var(--accent)}
+dialog#help{max-width:520px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);padding:18px 20px}
+dialog#help::backdrop{background:rgba(0,0,0,.45)}dialog#help h2{margin:0 0 8px;border:0;font-size:18px}dialog#help .grp{color:var(--muted);font-size:13px;margin:0 0 6px}
+dialog#help .row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:14px}dialog#help button{font:inherit;padding:4px 14px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--fg);cursor:pointer}
+.glossary section{border-top:1px solid var(--line);padding:6px 0}.glossary h3{margin:.4em 0 .2em;font-size:16px}.glossary p{margin:.2em 0}
 details{margin:6px 0}summary{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 """
 
 JS = """
+(function(){var d=document.getElementById('help');if(!d||!d.showModal||!window.GLOSSARY)return;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.term');
+if(a){var g=window.GLOSSARY[a.dataset.term];if(!g)return;e.preventDefault();
+document.getElementById('help-title').textContent=g.title;document.getElementById('help-group').textContent=g.group;
+document.getElementById('help-text').textContent=g.summary;var l=document.getElementById('help-link');
+if(g.url){l.href=g.url;l.textContent=g.label+' ↗';l.hidden=false}else{l.hidden=true}
+var m=document.getElementById('help-more');m.href=a.getAttribute('href');d.showModal();return}
+if(e.target===d)d.close()});
+document.getElementById('help-close').addEventListener('click',function(){d.close()})})();
 (function(){var q=document.getElementById('q'),st=document.getElementById('st'),ar=document.getElementById('ar');
 if(!q)return;var rows=[].slice.call(document.querySelectorAll('#matrix tbody tr')),cnt=document.getElementById('count');
 function f(){var t=q.value.toLowerCase(),n=0;rows.forEach(function(r){var ok=(!t||r.dataset.text.indexOf(t)>=0)&&(!st.value||r.dataset.status===st.value)&&(!ar.value||r.dataset.area===ar.value);r.hidden=!ok;if(ok)n++});cnt.textContent=n+' of '+rows.length+' cases shown'}
 [q,st,ar].forEach(function(e){e.addEventListener('input',f)});f()})();
 """
+
+
+def term(key: str | None, label: str, depth: int = 0) -> str:
+    """A glossary term: a real link to the Concepts page (works without JavaScript), upgraded
+    to a help dialog by app.js. Unknown keys render as plain text."""
+    if key is None or key not in GLOSSARY:
+        return escape(label)
+    tip = GLOSSARY[key].summary.split(". ")[0].rstrip(".") + "."
+    return (
+        f'<a class="term" href="{"../" * depth}concepts.html#{key}" data-term="{key}" '
+        f'title="{escape(tip)} (click for details)">{escape(label)}</a>'
+    )
 
 
 def _page(title: str, body: str, depth: int = 0, active: str = "") -> str:
@@ -56,6 +85,7 @@ def _page(title: str, body: str, depth: int = 0, active: str = "") -> str:
         for key, href, label in (
             ("diff", "index.html", "Differential testing"),
             ("conf", "conformance.html", "Official conformance"),
+            ("concepts", "concepts.html", "Concepts"),
             ("about", "about.html", "Method & limits"),
         )
     )
@@ -63,7 +93,11 @@ def _page(title: str, body: str, depth: int = 0, active: str = "") -> str:
         f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f"<title>{escape(title)}</title><link rel=stylesheet href=\"{p}style.css\"></head><body>"
         f'<header class="top"><div class="in"><strong>Python type checker convergence</strong><nav>{nav}</nav></div></header>'
-        f"<main>{body}</main></body></html>"
+        f"<main>{body}</main>"
+        '<dialog id="help" aria-labelledby="help-title"><p class="grp" id="help-group"></p><h2 id="help-title"></h2><p id="help-text"></p>'
+        '<div class="row"><span><a id="help-link" target="_blank" rel="noopener"></a> · <a id="help-more">All concepts</a></span>'
+        '<button id="help-close" type="button">Close</button></div></dialog>'
+        f'<script src="{p}glossary.js"></script><script src="{p}app.js"></script></body></html>'
     )
 
 
@@ -111,13 +145,25 @@ def _expectation_summary(comparisons: list[CaseComparison], checkers: list[str])
     )
 
 
+def _status_badge(case: Case, depth: int) -> str:
+    if case.status == "official":
+        return ""
+    label = {"experimental": "experimental", "proposed-upstream": "proposed upstream", "accepted-upstream": "accepted upstream"}[case.status]
+    inner = term("experimental", label, depth) if case.status == "experimental" else escape(label)
+    return f' <span class="tag">{inner}</span>'
+
+
+def _kind(kind: str, depth: int = 0) -> str:
+    return term("accepted-rejected" if kind == "diagnostic" else "inference", KIND_LABEL[kind], depth)
+
+
 def _div_row(corpus: Corpus, d: Divergence) -> str:
     tri = corpus.triage.get((d.case_id, d.key))
     cls = CLASSIFICATIONS[tri.classification] if tri else CLASSIFICATIONS["unreviewed"]
     groups = " &nbsp;|&nbsp; ".join(escape(", ".join(g)) for g in d.groups)
-    gradual = ' <span class="tag">involves Any/Unknown</span>' if d.gradual else ""
+    gradual = f' <span class="tag">involves {term("any-unknown", "Any/Unknown")}</span>' if d.gradual else ""
     return (
-        f'<tr><td><a href="cases/{d.case_id}.html">{escape(d.case_id)}</a></td><td>{KIND_LABEL[d.kind]}{gradual}</td>'
+        f'<tr><td><a href="cases/{d.case_id}.html">{escape(d.case_id)}</a></td><td>{_kind(d.kind)}{gradual}</td>'
         f"<td>line {d.line}</td><td>{groups}</td><td>{escape(cls)}</td></tr>"
     )
 
@@ -127,6 +173,14 @@ def build_site(corpus: Corpus, snap: Snapshot, conformance: dict[str, Any] | Non
     (out / "cases").mkdir(exist_ok=True)
     (out / "style.css").write_text(CSS, encoding="utf-8")
     (out / "app.js").write_text(JS, encoding="utf-8")
+    (out / "glossary.js").write_text(
+        "window.GLOSSARY=" + json.dumps(
+            {k: {"title": c.title, "summary": c.summary, "url": c.url, "label": c.link_label, "group": c.group} for k, c in GLOSSARY.items()},
+            ensure_ascii=False,
+        ) + ";",
+        encoding="utf-8",
+    )
+    (out / "concepts.html").write_text(_concepts_page(), encoding="utf-8")
     comparisons = compare_snapshot(corpus, snap)
     checkers = [c.name for c in snap.checkers if c.available and c.version != "n/a"]
     pages = 0
@@ -137,7 +191,7 @@ def build_site(corpus: Corpus, snap: Snapshot, conformance: dict[str, Any] | Non
     (out / "conformance.html").write_text(_conformance_page(conformance, comparisons, checkers), encoding="utf-8")
     (out / "about.html").write_text(_about(snap, repo_url), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
-    return pages + 3
+    return pages + 4
 
 
 def _index(corpus: Corpus, snap: Snapshot, all_comparisons: list[CaseComparison], checkers: list[str]) -> str:
@@ -160,11 +214,11 @@ def _index(corpus: Corpus, snap: Snapshot, all_comparisons: list[CaseComparison]
     body = [
         "<h1>Differential testing of Python type checkers</h1>",
         '<p class="muted">The same small programs are given to several type checkers under a documented baseline. '
-        "A divergence is an <b>observation</b>, not a verdict: the typing specification is the authority, and no checker (nor the majority) is treated as the reference. "
+        f'A {term("divergence", "divergence")} is an <b>observation</b>, not a verdict: the typing specification is the authority, and no checker (nor the majority) is treated as the reference. '
         'See <a href="about.html">method &amp; limits</a>. This page covers the exploratory corpus; the '
         f'{n_official} official conformance tests have their own <a href="conformance.html">page</a>.</p>',
         f'<p class="muted">Snapshot {escape(snap.created_at)} · target Python {escape(snap.python_target)} (default) · {escape(snap.platform)} · '
-        f"corpus <code>{escape(snap.corpus_revision)}</code> · harness {escape(snap.harness_version)} · normalization v{snap.normalization_version}</p>",
+        f"corpus <code>{escape(snap.corpus_revision)}</code> · harness {escape(snap.harness_version)} · {term('normalization', 'normalization')} v{snap.normalization_version}</p>",
         '<div class="tiles">' + "".join(f'<div class="tile"><b>{n}</b><span>{escape(label)}</span></div>' for n, label in tiles) + "</div>",
         "<h2>Checkers</h2><table><thead><tr><th>Checker</th><th>Version</th><th>Baseline profile</th><th>Runs</th></tr></thead><tbody>",
     ]
@@ -185,11 +239,11 @@ def _index(corpus: Corpus, snap: Snapshot, all_comparisons: list[CaseComparison]
         comp = [c for c in cs if c.status != "not-comparable"]
         div = [c for c in comp if c.status == "divergent"]
         body.append(
-            f"<tr><td>{escape(area)}</td><td>{len(cs)}</td><td>{len(comp)} of {len(cs)}</td>"
+            f"<tr><td>{term(AREA_TERMS.get(area), area)}</td><td>{len(cs)}</td><td>{len(comp)} of {len(cs)}</td>"
             f"<td>{len(comp) - len(div)} of {len(comp)}</td><td>{len(div)} of {len(comp)}</td></tr>"
         )
     body.append("</tbody></table>")
-    body.append("<h2>Spec-based expectations (project-authored)</h2>" + _expectation_summary(comparisons, checkers))
+    body.append("<h2>Spec-based " + term("expectation", "expectations") + " (project-authored)</h2>" + _expectation_summary(comparisons, checkers))
     # matrix
     areas = sorted(by_area)
     body.append("<h2>Test-by-checker matrix</h2>")
@@ -209,12 +263,12 @@ def _index(corpus: Corpus, snap: Snapshot, all_comparisons: list[CaseComparison]
         cells = "".join(f'<td class="c">{_cell(cmp.runs.get(ck), cmp)}</td>' for ck in checkers)
         body.append(
             f'<tr class="st-{cmp.status}" data-text="{text}" data-status="{cmp.status}" data-area="{escape(c.area)}">'
-            f'<td><a href="cases/{c.id}.html">{escape(c.title)}</a><br><code class="muted">{c.id}</code></td><td>{escape(c.area)}</td>{cells}'
+            f'<td><a href="cases/{c.id}.html">{escape(c.title)}</a>{_status_badge(c, 0)}<br><code class="muted">{c.id}</code></td><td>{term(AREA_TERMS.get(c.area), c.area)}</td>{cells}'
             f"<td>{escape(_case_status_label(cmp))}</td></tr>"
         )
     body.append("</tbody></table></div>")
     body.append(
-        '<p class="muted">✓ accepted: no error-severity diagnostic. ✗ rejected: n error-severity diagnostics (whether that is right is a separate question). '
+        f'<p class="muted">See {term("accepted-rejected", "accepted / rejected")}. ✓ accepted: no error-severity diagnostic. ✗ rejected: n error-severity diagnostics (whether that is right is a separate question). '
         "Warnings and informational diagnostics are kept in the case pages but do not count as rejection.</p>"
     )
     # divergences
@@ -225,7 +279,6 @@ def _index(corpus: Corpus, snap: Snapshot, all_comparisons: list[CaseComparison]
         + "".join(_div_row(corpus, d) for d in divs)
         + "</tbody></table>"
     )
-    body.append('<script src="app.js"></script>')
     return _page("Python type checker convergence", "".join(body), 0, "diff")
 
 
@@ -236,8 +289,8 @@ def _case_page(corpus: Corpus, snap: Snapshot, cmp: CaseComparison, repo_url: st
     nums = "".join(f'<span class="n">{i}</span><span class="{"hl" if i in div_lines else ""}">{escape(t) or " "}</span>' for i, t in enumerate(src_lines, 1))
     b = [
         f'<p><a href="../index.html">← all cases</a></p><h1>{escape(c.title)}</h1>',
-        f'<p class="muted"><code>{c.id}</code> · {escape(c.area)} · origin: {escape(c.origin)} · profile: {escape(c.profile)} · needs Python ≥ {c.min_python} · '
-        f'{" ".join(f"<span class=tag>{escape(t)}</span>" for t in c.tags)}</p>',
+        f'<p class="muted"><code>{c.id}</code>{_status_badge(c, 1)} · {term(AREA_TERMS.get(c.area), c.area, 1)} · origin: {escape(c.origin)} · {term("profile", "profile", 1)}: {escape(c.profile)} · needs Python ≥ {c.min_python} · '
+        f'{" ".join(f"<span class=tag>{term(key_for_tag(t), t, 1)}</span>" for t in c.tags)}</p>',
         f"<p>{escape(c.description)}</p>",
         f'<p><b>Result:</b> {escape(_case_status_label(cmp))}'
         + (f' · excluded from comparison: {escape(", ".join(f"{k} ({v})" for k, v in cmp.excluded.items()))}' if cmp.excluded else "")
@@ -257,7 +310,7 @@ def _case_page(corpus: Corpus, snap: Snapshot, cmp: CaseComparison, repo_url: st
             else "Written by this project from the specification, pending upstream review."
         )
         b.append(
-            f"<h2>Expectation</h2><p>Lines that must be rejected: {', '.join(map(str, marks)) or 'none'}"
+            f"<h2>{term('expectation', 'Expectation', 1)}</h2><p>Lines that must be rejected: {', '.join(map(str, marks)) or 'none'}"
             f"{'; plus optional lines and tagged groups, see the source markers' if c.expected.groups or any(o for _, o in c.expected.lines.values()) else ''}. "
             f"Every other line must be accepted. <span class=muted>{source_note}</span></p><table><thead><tr><th>Checker</th><th>Expectation</th></tr></thead><tbody>"
         )
@@ -270,14 +323,14 @@ def _case_page(corpus: Corpus, snap: Snapshot, cmp: CaseComparison, repo_url: st
         for d in cmp.divergences:
             tri = corpus.triage.get((d.case_id, d.key))
             cls = CLASSIFICATIONS[tri.classification] if tri else CLASSIFICATIONS["unreviewed"]
-            b.append(f"<h3>Line {d.line}: {KIND_LABEL[d.kind]}</h3><table><thead><tr><th>Checkers</th><th>Observed</th></tr></thead><tbody>")
+            b.append(f"<h3>Line {d.line}: {_kind(d.kind, 1)}</h3><table><thead><tr><th>Checkers</th><th>Observed</th></tr></thead><tbody>")
             for g in d.groups:
                 b.append(f"<tr><td>{escape(', '.join(g))}</td><td><code>{escape(d.values[g[0]])}</code></td></tr>")
             b.append(f"</tbody></table><p><b>Classification:</b> {escape(cls)}")
             if tri:
                 b.append(f" — {escape(tri.note)}" + "".join(f' · <a href="{escape(i)}">{escape(i)}</a>' for i in tri.issues))
             b.append("</p>")
-    b.append("<h2>Per-checker results</h2><table><thead><tr><th>Checker</th><th>Version</th><th>Execution</th><th>Exit</th><th>Time</th><th>Diagnostics</th></tr></thead><tbody>")
+    b.append(f"<h2>Per-checker results</h2><table><thead><tr><th>Checker</th><th>Version</th><th>Execution</th><th>Exit</th><th>Time</th><th>Diagnostics (<b>reveal</b> = {term('reveal_type', 'reveal_type', 1)} output)</th></tr></thead><tbody>")
     versions = {k.name: k.version for k in snap.checkers}
     for ck, r in cmp.runs.items():
         diags = "<br>".join(
@@ -327,8 +380,8 @@ def _conformance_page(conf: dict[str, Any] | None, comparisons: list[CaseCompari
         )
     body.append(
         "<h2>2. Independent reproduction by this harness</h2>"
-        '<div class="note">Each official test program is run <b>unmodified</b> with the official <code># E</code> semantics, one file per directory (with its helper modules), '
-        "under the <i>conformance profile</i>: the options of the official runner (mypy/zuban <code>--enable-error-code deprecated</code>, the ty rule set of <code>tests/ty.toml</code>, "
+        f'<div class="note">Each official test program is run <b>unmodified</b> with the official {term("expectation", "<code># E</code> semantics".replace("<code>", "").replace("</code>", ""))}, one file per directory (with its helper modules), '
+        f"under the <i>{term('profile', 'conformance profile')}</i>: the options of the official runner (mypy/zuban <code>--enable-error-code deprecated</code>, the ty rule set of <code>tests/ty.toml</code>, "
         "pyright and pyrefly warnings counted as errors). <b>Differences from upstream conditions:</b> target Python 3.15 instead of 3.12, checker versions below instead of the upstream ones, "
         "mypy's <code>TypeForm</code> flag omitted (enabled by default in 2.4), upstream per-test ignore lists not applied. Only the automated check is reproduced, not the manual scoring.</div>"
     )
@@ -362,6 +415,25 @@ def _conformance_page(conf: dict[str, Any] | None, comparisons: list[CaseCompari
             )
         body.append("</tbody></table></div>")
     return _page("Official conformance", "".join(body), 0, "conf")
+
+
+def _concepts_page() -> str:
+    groups: dict[str, list[str]] = {}
+    for key, c in GLOSSARY.items():
+        groups.setdefault(c.group, []).append(key)
+    b = [
+        "<h1>Concepts</h1>",
+        '<p class="muted">Short explanations of the typing notions used in the corpus, each linked to the specification where it defines the behavior. '
+        "Dotted-underlined terms elsewhere open these entries. Where the specification says nothing (most inference behavior), the entry says so.</p>",
+    ]
+    for group, keys in groups.items():
+        b.append(f'<h2>{escape(group)}</h2><div class="glossary">')
+        for key in sorted(keys, key=lambda k: GLOSSARY[k].title.lower()):
+            c = GLOSSARY[key]
+            link = f' <a href="{escape(c.url)}">{escape(c.link_label)} ↗</a>' if c.url else ' <span class="muted">(no dedicated specification section)</span>'
+            b.append(f'<section id="{key}"><h3>{escape(c.title)}</h3><p>{escape(c.summary)}{link}</p></section>')
+        b.append("</div>")
+    return _page("Concepts", "".join(b), 0, "concepts")
 
 
 def _about(snap: Snapshot, repo_url: str) -> str:

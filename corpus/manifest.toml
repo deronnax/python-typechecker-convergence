@@ -29,7 +29,7 @@ area = "Generics"
 tags = ["constraints"]
 origin = "original"
 min_python = "3.12"
-spec = ["https://typing.python.org/en/latest/spec/generics.html#type-variables-with-constraints"]
+spec = ["https://typing.python.org/en/latest/spec/generics.html"]
 
 [[case]]
 id = "generic_list_invariance"
@@ -303,7 +303,7 @@ area = "TypedDict"
 tags = ["typeddict", "readonly"]
 origin = "original"
 min_python = "3.13"
-spec = ["https://typing.python.org/en/latest/spec/typeddict.html#read-only-items"]
+spec = ["https://typing.python.org/en/latest/spec/typeddict.html#readonly"]
 expect = "complete"
 
 [[case]]
@@ -324,7 +324,7 @@ area = "TypedDict"
 tags = ["typeddict", "subtyping"]
 origin = "original"
 min_python = "3.12"
-spec = ["https://typing.python.org/en/latest/spec/typeddict.html#assignability"]
+spec = ["https://typing.python.org/en/latest/spec/typeddict.html#subtyping-and-assignability"]
 
 [[case]]
 id = "decorator_untyped"
@@ -355,7 +355,7 @@ area = "Decorators and ParamSpec"
 tags = ["paramspec", "concatenate"]
 origin = "original"
 min_python = "3.12"
-spec = ["https://typing.python.org/en/latest/spec/generics.html#concatenate"]
+spec = ["https://typing.python.org/en/latest/spec/generics.html#paramspec"]
 
 [[case]]
 id = "typevartuple_basic"
@@ -375,7 +375,7 @@ area = "Aliases and newer syntax"
 tags = ["alias", "recursive"]
 origin = "original"
 min_python = "3.12"
-spec = ["https://typing.python.org/en/latest/spec/aliases.html#recursive-type-aliases"]
+spec = ["https://typing.python.org/en/latest/spec/aliases.html#type-statement"]
 expect = "complete"
 
 [[case]]

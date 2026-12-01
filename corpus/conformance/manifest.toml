@@ -990,7 +990,7 @@ origin = "conformance"
 profile = "conformance"
 min_python = "3.9"
 expect = "complete"
-spec = ["https://typing.readthedocs.io/en/latest/spec/generics.html#defaults-for-type-parameters."]
+spec = ["https://typing.readthedocs.io/en/latest/spec/generics.html#defaults-for-type-parameters"]
 notes = "python/typing@07c1001873e9 conformance/tests/generics_defaults.py"
 
 [[case]]
@@ -1006,7 +1006,7 @@ origin = "conformance"
 profile = "conformance"
 min_python = "3.9"
 expect = "complete"
-spec = ["https://typing.readthedocs.io/en/latest/spec/generics.html#defaults-for-type-parameters."]
+spec = ["https://typing.readthedocs.io/en/latest/spec/generics.html#defaults-for-type-parameters"]
 notes = "python/typing@07c1001873e9 conformance/tests/generics_defaults_referential.py"
 
 [[case]]
@@ -1182,7 +1182,7 @@ origin = "conformance"
 profile = "conformance"
 min_python = "3.9"
 expect = "complete"
-spec = ["https://typing.readthedocs.io/en/latest/spec/generics.html#self."]
+spec = ["https://typing.readthedocs.io/en/latest/spec/generics.html#self"]
 notes = "python/typing@07c1001873e9 conformance/tests/generics_self_basic.py"
 
 [[case]]

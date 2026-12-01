@@ -102,7 +102,7 @@ def import_tests(checkout: Path, corpus_root: Path) -> int:
             shutil.copyfile(tests / h, dest / h)
         group = f.stem.split("_", 1)[0]
         ginfo = groups.get(group, {"name": group, "href": ""})
-        specs = list(dict.fromkeys(_UPSTREAM_SPEC.findall(text))) or ([ginfo["href"]] if ginfo.get("href") else [])
+        specs = list(dict.fromkeys(u.rstrip(".,;:") for u in _UPSTREAM_SPEC.findall(text))) or ([ginfo["href"]] if ginfo.get("href") else [])
         doc = re.match(r'\s*"""(.*?)"""', text, re.S)
         desc = " ".join(doc.group(1).split()) if doc else f"Official conformance test {f.name}."
         entries.append(
