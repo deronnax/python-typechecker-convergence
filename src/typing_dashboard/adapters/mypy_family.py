@@ -25,6 +25,7 @@ class Mypy(Adapter):
     name = "mypy"
     display_name = "Mypy"
     homepage = "https://github.com/python/mypy"
+    repo = "python/mypy"
     executable = "mypy"
     profile = "default mode (no --strict); untyped function bodies are not checked"
 
@@ -93,6 +94,7 @@ class Zuban(Adapter):
     name = "zuban"
     display_name = "Zuban"
     homepage = "https://github.com/zubanls/zuban"
+    repo = "zubanls/zuban"
     executable = "zuban"
     profile = "mypy-compatible mode (default 'zuban check'); untyped function bodies are not checked"
     ok_exit_codes = frozenset({0, 1})

@@ -36,11 +36,13 @@ note = "Same rendering difference as inference:11."
 [[triage]]
 case = "protocols_class_objects"
 observation = "diagnostic:94"
-classification = "unreviewed"
-note = """Investigated, not yet classified. basedpyright 1.40.2 (built on pyright 1.1.414, standard mode) reports reportRedeclaration on a declaration that is repeated with the *same* type; pyright reports nothing. Minimal reproducer (verified by the harness reducer, reductions/protocols_class_objects__diagnostic94): `class C:` with `attr1: int` and `self.attr1: int = 1` in __init__. Even simpler: `x: int = 1` followed by `x: int = 2` is flagged by basedpyright only. Setting reportRedeclaration = "error" in pyright does not change its result, so this is not a severity setting. The documented description of the rule is identical in both tools. Whether it is intentional is not established: check basedpyright's docs/issues before calling it a policy or a bug. Not a typing-specification matter that this harness can decide; the conformance suite marks the line as not an error."""
+classification = "policy"
+issues = ["https://github.com/DetachHead/basedpyright/issues/70", "https://github.com/microsoft/pyright/issues/7192"]
+note = """basedpyright reports reportRedeclaration when a declaration is repeated with the *same* type; pyright does not. Minimal reproducer (verified by the harness reducer, reductions/protocols_class_objects__diagnostic94): `class C:` with `attr1: int` and `self.attr1: int = 1` in __init__; even `x: int = 1` then `x: int = 2` shows it. This is a deliberate difference: pyright's maintainer closed microsoft/pyright#7192 with 'working as intended ... if you declare the type the same in multiple locations, there's no conflict', and basedpyright's maintainer opened basedpyright#70 (closed) asking for the opposite. Setting reportRedeclaration = "error" in pyright does not change its result, so it is not a severity setting. The conformance suite marks the line as not an error, so basedpyright's standard mode fails these two official tests; that is a statement about this checker's choice, not about the typing specification."""
 
 [[triage]]
 case = "dataclasses_transform_meta"
 observation = "diagnostic:26"
-classification = "unreviewed"
-note = "Same behavior as protocols_class_objects diagnostic:94 (reportRedeclaration on a same-type redeclaration of an attribute in __init__); see reductions/dataclasses_transform_meta__diagnostic26."
+classification = "policy"
+issues = ["https://github.com/DetachHead/basedpyright/issues/70", "https://github.com/microsoft/pyright/issues/7192"]
+note = "Same deliberate basedpyright behavior as protocols_class_objects diagnostic:94 (same-type redeclaration of an attribute in __init__); see reductions/dataclasses_transform_meta__diagnostic26."

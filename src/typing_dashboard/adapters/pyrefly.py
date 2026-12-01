@@ -13,7 +13,8 @@ _SEVERITY = {"error": "error", "warn": "warning", "warning": "warning", "info": 
 class Pyrefly(Adapter):
     name = "pyrefly"
     display_name = "Pyrefly"
-    homepage = "https://github.com/facebook/pyrefly"
+    homepage = "https://github.com/pyrefly-org/pyrefly"
+    repo = "pyrefly-org/pyrefly"
     executable = "pyrefly"
     profile = (
         "explicit pyrefly.toml with default settings. Note: without any config file Pyrefly "

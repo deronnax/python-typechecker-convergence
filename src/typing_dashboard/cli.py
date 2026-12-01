@@ -45,6 +45,9 @@ def _parser() -> argparse.ArgumentParser:
     rd.add_argument("--checker", "-c", action="append", help="restrict to these checkers (must keep both sides)")
     rd.add_argument("--max-candidates", type=int, default=400)
     rd.add_argument("--output", "-o", type=Path, default=Path("reductions"))
+    dr = sub.add_parser("draft-report", help="write a DRAFT upstream report (never filed) from a verified reduction directory")
+    dr.add_argument("reduction_dir", type=Path)
+    dr.add_argument("--no-search", action="store_true", help="skip the read-only GitHub duplicate search")
     sub.add_parser("check-links", help="check that spec/doc links and anchors resolve (needs network)")
     t = sub.add_parser("import-conformance-tests", help="copy the official test programs into corpus/conformance")
     t.add_argument("checkout", type=Path)
@@ -76,6 +79,13 @@ def main(argv: list[str] | None = None) -> int:
             from typing_dashboard.reduction_cli import run_reduce
 
             return run_reduce(corpus, args)
+        if args.command == "draft-report":
+            from typing_dashboard.draft import gh_search, make_draft
+
+            path, text = make_draft(corpus, args.reduction_dir, None if args.no_search else gh_search)
+            path.write_text(text, encoding="utf-8")
+            print(f"wrote DRAFT {path} (nothing was filed; follow the checklist inside)")
+            return 0
         if args.command == "check-links":
             from typing_dashboard.links import check
 

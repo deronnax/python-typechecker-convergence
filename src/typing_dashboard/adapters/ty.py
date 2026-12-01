@@ -38,6 +38,7 @@ class Ty(Adapter):
     name = "ty"
     display_name = "ty"
     homepage = "https://github.com/astral-sh/ty"
+    repo = "astral-sh/ty"
     executable = "ty"
     profile = "default rule set and severities (no config beyond python-version)"
     ok_exit_codes = frozenset({0, 1})

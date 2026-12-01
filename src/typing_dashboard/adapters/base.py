@@ -35,6 +35,8 @@ class Adapter(abc.ABC):
     name: str
     display_name: str
     homepage: str
+    #: GitHub ``owner/name`` of the project's issue tracker.
+    repo: str
     #: What the baseline "default" profile means for this checker, for the dashboard.
     profile: str
     #: Exit codes that mean "the checker ran to completion" (with or without findings).

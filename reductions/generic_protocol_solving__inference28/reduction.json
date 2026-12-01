@@ -1,0 +1,294 @@
+{
+ "case": "generic_protocol_solving",
+ "origin": "original",
+ "status": "experimental",
+ "original_sha256": "78a26e8612ace9a9371b2dc4883ff87f499861df4c6d0bf4426fe370000ac65d",
+ "reduced_sha256": "6a5bf3c32870569f00ce051c4b1dc108a13471337e9209a698d070bdeb56fc9a",
+ "divergence": {
+  "kind": "inference",
+  "line_in_original": 28
+ },
+ "signature": {
+  "kind": "inference",
+  "checkers": [
+   "basedpyright",
+   "mypy",
+   "pyrefly",
+   "pyright",
+   "ty",
+   "zuban"
+  ],
+  "rejecting": [],
+  "accepting": [],
+  "allowed_codes": {
+   "basedpyright": [],
+   "mypy": [
+    "arg-type"
+   ],
+   "pyrefly": [],
+   "pyright": [],
+   "ty": [],
+   "zuban": []
+  },
+  "revealed_normalized": {
+   "basedpyright": "list[int | str]",
+   "mypy": "list[Never]",
+   "pyrefly": "list[int | str]",
+   "pyright": "list[int | str]",
+   "ty": "list[int | str]",
+   "zuban": "list[int | str]"
+  }
+ },
+ "python_target": "3.15",
+ "profile": "baseline",
+ "original_lines": 29,
+ "reduced_lines": 6,
+ "prepass_removed_original_lines": [],
+ "candidates_tried": 54,
+ "steps_accepted": 10,
+ "budget_exhausted": false,
+ "independently_verified": true,
+ "checker_versions": {
+  "mypy": "mypy 2.4.1 (compiled: yes)",
+  "pyright": "pyright 1.1.414",
+  "basedpyright": "basedpyright 1.40.2",
+  "pyrefly": "pyrefly 1.5.1",
+  "ty": "ty 0.0.115 (82a4d6828 2026-11-30)",
+  "zuban": "zuban 0.11.1"
+ },
+ "verification_runs": {
+  "mypy": {
+   "case_id": "generic_protocol_solving",
+   "checker": "mypy",
+   "status": "ok",
+   "exit_code": 1,
+   "duration_s": 0.281,
+   "command": [
+    "mypy",
+    "--config-file",
+    "mypy.ini",
+    "--output",
+    "json",
+    "--no-incremental",
+    "--cache-dir",
+    "/dev/null",
+    "--no-site-packages",
+    "--platform",
+    "linux",
+    "case.py"
+   ],
+   "stdout": "{\"file\": \"case.py\", \"line\": 6, \"column\": 12, \"end_line\": 6, \"end_column\": 30, \"message\": \"Revealed type is \\\"list[Never]\\\"\", \"hint\": null, \"code\": \"misc\", \"severity\": \"note\"}\n{\"file\": \"case.py\", \"line\": 6, \"column\": 17, \"end_line\": 6, \"end_column\": 29, \"message\": \"Argument 1 to \\\"flat\\\" has incompatible type \\\"list[object]\\\"; expected \\\"Iterable[Iterable[Never]]\\\"\", \"hint\": null, \"code\": \"arg-type\", \"severity\": \"error\"}\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 6,
+     "message": "Revealed type is \"list[Never]\"",
+     "code": "misc",
+     "column": 13,
+     "end_line": 6,
+     "end_column": null,
+     "revealed": "list[Never]"
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "message": "Argument 1 to \"flat\" has incompatible type \"list[object]\"; expected \"Iterable[Iterable[Never]]\"",
+     "code": "arg-type",
+     "column": 18,
+     "end_line": 6,
+     "end_column": null,
+     "revealed": null
+    }
+   ],
+   "detail": null,
+   "source_sha256": "6a5bf3c32870569f00ce051c4b1dc108a13471337e9209a698d070bdeb56fc9a",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "mypy.ini": "[mypy]\npython_version = 3.15\nignore_missing_imports = False\n"
+   }
+  },
+  "pyright": {
+   "case_id": "generic_protocol_solving",
+   "checker": "pyright",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.318,
+   "command": [
+    "pyright",
+    "--outputjson"
+   ],
+   "stdout": "{\n    \"version\": \"1.1.414\",\n    \"time\": \"1796142412456\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-719r0eq0/case.py\",\n            \"severity\": \"information\",\n            \"message\": \"Type of \\\"flat([[1], ['a']])\\\" is \\\"list[int | str]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 5,\n                    \"character\": 12\n                },\n                \"end\": {\n                    \"line\": 5,\n                    \"character\": 30\n                }\n            }\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 1,\n        \"timeInSec\": 0.117\n    }\n}\n\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 6,
+     "message": "Type of \"flat([[1], ['a']])\" is \"list[int | str]\"",
+     "code": null,
+     "column": 13,
+     "end_line": 6,
+     "end_column": 31,
+     "revealed": "list[int | str]"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "6a5bf3c32870569f00ce051c4b1dc108a13471337e9209a698d070bdeb56fc9a",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"pythonPlatform\": \"Linux\", \"typeCheckingMode\": \"standard\", \"include\": [\"case.py\"]}"
+   }
+  },
+  "basedpyright": {
+   "case_id": "generic_protocol_solving",
+   "checker": "basedpyright",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.365,
+   "command": [
+    "basedpyright",
+    "--outputjson"
+   ],
+   "stdout": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1796142412819\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-yffv9zz4/case.py\",\n            \"severity\": \"information\",\n            \"message\": \"Type of \\\"flat([[1], ['a']])\\\" is \\\"list[int | str]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 5,\n                    \"character\": 12\n                },\n                \"end\": {\n                    \"line\": 5,\n                    \"character\": 30\n                }\n            }\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 1,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 1,\n        \"timeInSec\": 0.142\n    }\n}\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 6,
+     "message": "Type of \"flat([[1], ['a']])\" is \"list[int | str]\"",
+     "code": null,
+     "column": 13,
+     "end_line": 6,
+     "end_column": 31,
+     "revealed": "list[int | str]"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "6a5bf3c32870569f00ce051c4b1dc108a13471337e9209a698d070bdeb56fc9a",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "pyrightconfig.json": "{\"pythonVersion\": \"3.15\", \"pythonPlatform\": \"Linux\", \"typeCheckingMode\": \"standard\", \"include\": [\"case.py\"]}"
+   }
+  },
+  "pyrefly": {
+   "case_id": "generic_protocol_solving",
+   "checker": "pyrefly",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.056,
+   "command": [
+    "pyrefly",
+    "check",
+    "--output-format",
+    "json",
+    "--config",
+    "pyrefly.toml"
+   ],
+   "stdout": "{\n  \"errors\": [\n    {\n      \"line\": 6,\n      \"column\": 12,\n      \"stop_line\": 6,\n      \"stop_column\": 32,\n      \"path\": \"case.py\",\n      \"code\": -2,\n      \"name\": \"reveal-type\",\n      \"description\": \"revealed type: list[int | str]\",\n      \"concise_description\": \"revealed type: list[int | str]\",\n      \"severity\": \"info\"\n    }\n  ]\n}",
+   "stderr": " INFO Checking project configured at `/private/var/folders/fk/7tdqnk1145583_099s3p0l8r0000gn/T/tc-4hc8bb6x/pyrefly.toml`\n INFO 0 errors\n",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 6,
+     "message": "revealed type: list[int | str]",
+     "code": "reveal-type",
+     "column": 12,
+     "end_line": 6,
+     "end_column": 32,
+     "revealed": "list[int | str]"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "6a5bf3c32870569f00ce051c4b1dc108a13471337e9209a698d070bdeb56fc9a",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "pyrefly.toml": "python-version = \"3.15\"\npython-platform = \"linux\"\nproject-includes = [\"case.py\"]\n"
+   }
+  },
+  "ty": {
+   "case_id": "generic_protocol_solving",
+   "checker": "ty",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.022,
+   "command": [
+    "ty",
+    "check",
+    "--config-file",
+    "ty.toml",
+    "--output-format",
+    "gitlab",
+    "--no-progress",
+    "--color",
+    "never",
+    "case.py"
+   ],
+   "stdout": "[\n  {\n    \"check_name\": \"revealed-type\",\n    \"description\": \"revealed-type: Revealed type: `list[int | str]`\",\n    \"severity\": \"info\",\n    \"fingerprint\": \"36432128469c3d25\",\n    \"location\": {\n      \"path\": \"case.py\",\n      \"positions\": {\n        \"begin\": {\n          \"line\": 6,\n          \"column\": 13\n        },\n        \"end\": {\n          \"line\": 6,\n          \"column\": 31\n        }\n      }\n    }\n  }\n]",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 6,
+     "message": "revealed-type: Revealed type: `list[int | str]`",
+     "code": "revealed-type",
+     "column": 13,
+     "end_line": 6,
+     "end_column": 31,
+     "revealed": "list[int | str]"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "6a5bf3c32870569f00ce051c4b1dc108a13471337e9209a698d070bdeb56fc9a",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "ty.toml": "[environment]\npython-version = \"3.15\"\npython-platform = \"linux\"\n"
+   }
+  },
+  "zuban": {
+   "case_id": "generic_protocol_solving",
+   "checker": "zuban",
+   "status": "ok",
+   "exit_code": 0,
+   "duration_s": 0.027,
+   "command": [
+    "zuban",
+    "check",
+    "--config-file",
+    "mypy.ini",
+    "--python-version",
+    "3.15",
+    "--show-column-numbers",
+    "--show-error-codes",
+    "--platform",
+    "linux",
+    "case.py"
+   ],
+   "stdout": "case.py:6:13: note: Revealed type is \"builtins.list[builtins.int | builtins.str]\"\nSuccess: no issues found in 1 source file\n",
+   "stderr": "",
+   "diagnostics": [
+    {
+     "severity": "information",
+     "line": 6,
+     "message": "Revealed type is \"builtins.list[builtins.int | builtins.str]\"",
+     "code": null,
+     "column": 13,
+     "end_line": null,
+     "end_column": null,
+     "revealed": "builtins.list[builtins.int | builtins.str]"
+    }
+   ],
+   "detail": null,
+   "source_sha256": "6a5bf3c32870569f00ce051c4b1dc108a13471337e9209a698d070bdeb56fc9a",
+   "profile": "baseline",
+   "python_target": "3.15",
+   "config_files": {
+    "mypy.ini": "[mypy]\npython_version = 3.15\nignore_missing_imports = False\n"
+   }
+  }
+ }
+}

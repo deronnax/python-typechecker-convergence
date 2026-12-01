@@ -14,7 +14,7 @@ Principles: the official python/typing conformance suite is the normative baseli
 |---|---|---|
 | [Mypy](https://github.com/python/mypy) | 2.4.1 | run |
 | [Pyright](https://github.com/microsoft/pyright) | 1.1.414 | run |
-| [Pyrefly](https://github.com/facebook/pyrefly) | 1.5.1 | run |
+| [Pyrefly](https://github.com/pyrefly-org/pyrefly) | 1.5.1 | run |
 | [ty](https://github.com/astral-sh/ty) | 0.0.115 | run |
 | [Zuban](https://github.com/zubanls/zuban) | 0.11.1 | run |
 | [basedpyright](https://github.com/DetachHead/basedpyright) | 1.40.2 | run (standard mode, see methodology) |
@@ -29,6 +29,7 @@ uv run typing-dashboard run               # all cases x all checkers -> snapshot
 uv run typing-dashboard run -c mypy -c ty --case narrow_truthiness   # subset
 uv run typing-dashboard build             # -> site/index.html (static, open directly)
 uv run typing-dashboard reduce decorator_untyped --kind inference --line 16   # minimal verified reproducer, see docs/reduction.md
+uv run typing-dashboard draft-report reductions/<dir>   # DRAFT upstream report for human review (never filed)
 uv run typing-dashboard import-conformance /path/to/python-typing-checkout        # upstream result files
 uv run typing-dashboard import-conformance-tests /path/to/python-typing-checkout  # the 146 test programs
 uv run pytest                             # unit + integration tests

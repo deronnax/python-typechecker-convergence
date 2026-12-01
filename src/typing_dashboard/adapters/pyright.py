@@ -15,6 +15,7 @@ class Pyright(Adapter):
     name = "pyright"
     display_name = "Pyright"
     homepage = "https://github.com/microsoft/pyright"
+    repo = "microsoft/pyright"
     executable = "pyright"
     conformance_error_severities = frozenset({"error", "warning"})
     profile = 'typeCheckingMode = "standard" (pyright\'s default)'
@@ -57,6 +58,7 @@ class Basedpyright(Pyright):
     name = "basedpyright"
     display_name = "basedpyright"
     homepage = "https://github.com/DetachHead/basedpyright"
+    repo = "DetachHead/basedpyright"
     executable = "basedpyright"
     profile = (
         'typeCheckingMode = "standard", like Pyright. basedpyright\'s own default is "recommended", '
