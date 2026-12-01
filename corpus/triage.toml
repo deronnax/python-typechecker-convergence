@@ -220,3 +220,15 @@ case = "typeddicts_extra_items"
 observation = "diagnostic:268"
 classification = "unsupported-feature"
 note = """Required error (`# E` at line 268 of the official test typeddicts_extra_items.py) not reported by mypy. The typing council's reviewers scored mypy as Unsupported for this test at python/typing revision 07c1001873e9 (conformance/results/<checker>/typeddicts_extra_items.toml), i.e. the feature is not implemented. Derived mechanically from that evidence; it does not say the missed error is a bug rather than a known gap."""
+
+[[triage]]
+case = "except_star_groups"
+observation = "inference:13"
+classification = "harness"
+note = """Same members in a different order inside a type argument: `ExceptionGroup[TypeError | KeyError]` versus Pyrefly's `ExceptionGroup[KeyError | TypeError]`. The normalization only reorders top-level union members (deliberately conservative), so union order inside type arguments is reported as a difference although the types are equal as sets."""
+
+[[triage]]
+case = "except_star_groups"
+observation = "inference:14"
+classification = "harness"
+note = "Same union-order-inside-a-type-argument rendering difference as inference:13."

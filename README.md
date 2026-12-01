@@ -57,7 +57,7 @@ See [docs/adding-cases.md](docs/adding-cases.md) (cases and checker adapters), [
 
 ## Limitations
 
-- Exploratory corpus is small and hand-picked (49 cases), not a statistical sample; the other 146 cases are the official suite. Expectations marked `# E` are authored by this project from the spec and are pending upstream review.
+- Exploratory corpus is small and hand-picked (64 cases, 15 of them added in a second batch targeting inference in areas the official suite does not pin down: tuples, named tuples, enums, exception groups, promotion, stdlib-dependent calls), not a statistical sample; the other 146 cases are the official suite. Expectations marked `# E` are authored by this project from the spec and are pending upstream review.
 - Divergences are compared per *statement* (decorators and one-line bodies belong to their definition), so the same error reported on different lines of one statement is not a disagreement; two different errors inside one multi-line statement are merged into one observation.
 - Revealed types are compared textually after cosmetic normalization only; equivalent but differently rendered types show as divergences until a rule exists.
 - Bundled typeshed versions differ across checkers and cannot all be aligned; they are reported, and their effect was measured for three checkers (see docs/methodology.md).

@@ -499,3 +499,153 @@ tags = ["protocol", "generics", "inference"]
 origin = "original"
 min_python = "3.12"
 spec = ["https://typing.python.org/en/latest/spec/protocol.html#generic-protocols"]
+
+[[case]]
+id = "tuple_unpack_star"
+title = "Star-unpacking a tuple"
+description = "Types of the starred target and fixed targets when unpacking heterogeneous and variadic tuples. Observational: the specification may leave the exact inferred type open."
+area = "Tuples"
+tags = ["inference", "tuple"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/tuples.html"]
+
+[[case]]
+id = "tuple_concat_and_index"
+title = "Tuple concatenation, indexing and slicing"
+description = "Result types of + on tuples, literal indices and slices. Observational: the specification may leave the exact inferred type open."
+area = "Tuples"
+tags = ["inference", "tuple"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/tuples.html"]
+
+[[case]]
+id = "namedtuple_fields"
+title = "NamedTuple attributes, indexing and helpers"
+description = "Types of fields, indexed access, unpacking, _replace and _fields. Observational: the specification may leave the exact inferred type open."
+area = "Named tuples"
+tags = ["inference", "namedtuple"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/namedtuples.html"]
+
+[[case]]
+id = "enum_member_inference"
+title = "Enum member, value and name types"
+description = "What .value and .name reveal for members and for a plain enum-typed variable. Observational: the specification may leave the exact inferred type open."
+area = "Enumerations"
+tags = ["inference", "enum"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/enums.html"]
+
+[[case]]
+id = "enum_auto_value"
+title = "auto() and IntEnum values"
+description = "Type of .value for auto() members and arithmetic on IntEnum members. Observational: the specification may leave the exact inferred type open."
+area = "Enumerations"
+tags = ["inference", "enum"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/enums.html"]
+
+[[case]]
+id = "dataclass_replace_match_args"
+title = "dataclasses.replace and generated attributes"
+description = "Types of replace(), __match_args__ and __dataclass_fields__. Observational: the specification may leave the exact inferred type open."
+area = "Dataclasses"
+tags = ["inference", "dataclass"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/dataclasses.html"]
+
+[[case]]
+id = "except_star_groups"
+title = "Exception groups with except*"
+description = "Type bound by `except* E as name` and its .exceptions. Observational: the specification may leave the exact inferred type open."
+area = "Exceptions"
+tags = ["inference", "exceptions"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/exceptions.html"]
+
+[[case]]
+id = "float_int_promotion"
+title = "float/int/complex promotion and narrowing"
+description = "Declared type float accepting int, and isinstance(x, int) narrowing on a float parameter. Observational: the specification may leave the exact inferred type open."
+area = "Special types in annotations"
+tags = ["inference", "narrowing", "promotion"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/special-types.html"]
+
+[[case]]
+id = "never_after_exhaustion"
+title = "Unreachable branch after isinstance exhaustion"
+description = "Type revealed in the else branch after all union members were handled. Observational: the specification may leave the exact inferred type open."
+area = "Type narrowing"
+tags = ["narrowing", "never"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/narrowing.html"]
+
+[[case]]
+id = "type_of_class_call"
+title = "Calling a type[...] value"
+description = "Types of type[int], type[int | str] and of calling them. Observational: the specification may leave the exact inferred type open."
+area = "Special types in annotations"
+tags = ["inference", "type"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/special-types.html"]
+
+[[case]]
+id = "callable_union_call"
+title = "Calling a union of callables"
+description = "Return type when the callee is a union of Callable types. Observational: the specification may leave the exact inferred type open."
+area = "Callables"
+tags = ["inference", "callable", "union"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/callables.html"]
+
+[[case]]
+id = "dict_get_default_inference"
+title = "dict.get with and without default"
+description = "Stdlib-stub dependent: return types of dict.get overloads. Observational: the specification may leave the exact inferred type open."
+area = "Generics"
+tags = ["inference", "stdlib", "overload"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/generics.html"]
+
+[[case]]
+id = "lambda_parameter_inference"
+title = "Lambda parameter inference"
+description = "Parameter type inferred from the expected Callable type, and the type of an unannotated lambda. Observational: the specification may leave the exact inferred type open."
+area = "Callables"
+tags = ["inference", "lambda"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/callables.html"]
+
+[[case]]
+id = "async_call_and_await"
+title = "Coroutine call, await and gather"
+description = "Types of a coroutine object, of its awaited result, and of asyncio.gather. Observational: the specification may leave the exact inferred type open."
+area = "Special types in annotations"
+tags = ["inference", "async", "stdlib"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/annotations.html"]
+
+[[case]]
+id = "context_manager_target"
+title = "With-statement target types"
+description = "Types bound by `with ... as` for a contextmanager generator and for open() in text and binary mode. Observational: the specification may leave the exact inferred type open."
+area = "Special types in annotations"
+tags = ["inference", "stdlib", "contextmanager"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/annotations.html"]
