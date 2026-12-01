@@ -2,16 +2,16 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from typing_dashboard.compare import compare_case
-from typing_dashboard.corpus import Case
+from typing_dashboard.compare import compare_case, evaluate_expected
+from typing_dashboard.corpus import Case, Expected, parse_expectations
 from typing_dashboard.models import Diagnostic, RunResult, Status
 
 
-def case(expect: str = "none", required: frozenset[int] = frozenset()) -> Case:
+def case(expect: str = "none", source: str = "") -> Case:
     return Case(
         id="c", path=Path("c.py"), title="t", description="d", area="a", tags=(), origin="original",
-        min_python="3.12", spec=("https://example.invalid",), expect=expect, source="", sha256="0",
-        expected_error_lines=required,
+        min_python="3.12", spec=("https://example.invalid",), expect=expect, source=source, sha256="0",
+        expected=parse_expectations(source),
     )
 
 
@@ -67,12 +67,39 @@ def test_majority_is_not_an_oracle_groups_are_reported_symmetrically() -> None:
 
 
 def test_authored_expectation_missing_and_extra() -> None:
-    c = case("complete", frozenset({2}))
+    c = case("complete", "a = 1\nb: int = ''  # E\n")
     cmp = compare_case(c, {"a": run("a", err(2)), "b": run("b"), "c": run("c", err(2), err(5))})
     assert cmp.expectations["a"].met
-    assert cmp.expectations["b"].missing == [2]
-    assert cmp.expectations["c"].extra == [5]
+    assert cmp.expectations["b"].problems == ["Line 2: Expected 1 errors"]
+    assert cmp.expectations["c"].problems == ["Line 5: Unexpected errors"]
 
 
 def test_no_expectation_means_none_evaluated() -> None:
     assert compare_case(case(), {"a": run("a"), "b": run("b")}).expectations == {}
+
+
+def test_optional_line_may_have_or_lack_an_error() -> None:
+    exp = parse_expectations("x = 1  # E?\ny = 2  # E\n")
+    assert evaluate_expected(exp, {2}) == []
+    assert evaluate_expected(exp, {1, 2}) == []
+    assert evaluate_expected(exp, {1}) == ["Line 2: Expected 1 errors"]
+
+
+def test_tagged_groups_follow_official_multiplicity() -> None:
+    single = parse_expectations("@final  # E[f]\ndef f(): pass  # E[f]\n")
+    assert evaluate_expected(single, {1}) == []
+    assert evaluate_expected(single, {2}) == []
+    assert evaluate_expected(single, set()) == ["Lines 1, 2: Expected error (tag 'f')"]
+    assert evaluate_expected(single, {1, 2}) == ["Lines 1, 2: Expected exactly one error (tag 'f')"]
+    multi = parse_expectations("a  # E[g+]\nb  # E[g+]\n")
+    assert evaluate_expected(multi, {1, 2}) == []
+    success = parse_expectations("a  # E[h!]\nb  # E[h!]\n")
+    assert evaluate_expected(success, {1}) == [] and evaluate_expected(success, {1, 2})
+
+
+def test_conformance_profile_counts_pyright_warnings_as_errors() -> None:
+    c = case("complete", "x = 1  # E\n")
+    c = Case(**{**c.__dict__, "profile": "conformance"})
+    warn = Diagnostic("warning", 1, "w")
+    cmp = compare_case(c, {"pyright": run("pyright", warn), "mypy": run("mypy", warn)})
+    assert cmp.expectations["pyright"].met and not cmp.expectations["mypy"].met

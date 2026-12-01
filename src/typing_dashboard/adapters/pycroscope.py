@@ -16,7 +16,7 @@ class Pycroscope(Adapter):
     executable = "pycroscope"
     profile = "not run: imports the analyzed code, which violates the no-execution rule"
 
-    def invocation(self, exe: str, python_version: str) -> Invocation:
+    def invocation(self, exe: str, python_version: str, filename: str, profile: str) -> Invocation:
         raise NotImplementedError
 
     def parse(self, stdout: str, stderr: str, exit_code: int):  # type: ignore[no-untyped-def]

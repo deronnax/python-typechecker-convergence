@@ -37,6 +37,8 @@ def _parser() -> argparse.ArgumentParser:
     c = sub.add_parser("import-conformance", help="import upstream conformance results (pinned checkout)")
     c.add_argument("checkout", type=Path, help="path to a checkout of github.com/python/typing")
     c.add_argument("--output", "-o", type=Path, default=Path("data/conformance-upstream.json"))
+    t = sub.add_parser("import-conformance-tests", help="copy the official test programs into corpus/conformance")
+    t.add_argument("checkout", type=Path)
     return p
 
 
@@ -50,6 +52,12 @@ def main(argv: list[str] | None = None) -> int:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
             print(f"wrote {args.output} (upstream revision {data['upstream_revision'][:12]})")
+            return 0
+        if args.command == "import-conformance-tests":
+            from typing_dashboard.conformance import import_tests
+
+            n = import_tests(args.checkout, args.corpus)
+            print(f"imported {n} official test programs into {args.corpus}/conformance")
             return 0
         corpus = load_corpus(args.corpus)
         if args.command == "validate":

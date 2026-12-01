@@ -52,6 +52,9 @@ class RunResult:
     #: Human-readable reason when status is not OK.
     detail: str | None = None
     source_sha256: str = ""
+    #: "baseline" (default modes) or "conformance" (options of the official suite's runner)
+    profile: str = "baseline"
+    python_target: str = ""
     config_files: dict[str, str] = field(default_factory=dict)
 
     @classmethod

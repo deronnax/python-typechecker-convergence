@@ -1,4 +1,14 @@
-"""Corpus loading and validation: one ``.py`` per case, metadata in ``manifest.toml``."""
+"""Corpus loading and validation: one source file per case, metadata in ``manifest.toml``.
+
+Expectation markers follow the official typing conformance suite's semantics so that
+imported tests keep their original meaning:
+
+* ``# E``      an error is required on this line
+* ``# E?``     an error is permitted on this line
+* ``# E[tag]`` lines sharing a tag form a group: exactly one of them must have an error;
+  ``# E[tag+]``: at least one; ``# E[tag!]``: at least one must have *no* error.
+* Any error on a line without a marker (and outside a group) is unexpected.
+"""
 
 from __future__ import annotations
 
@@ -9,6 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ORIGINS = {"original", "conformance", "upstream-regression", "real-world", "generated"}
+PROFILES = {"baseline", "conformance"}
 CLASSIFICATIONS = {
     "unreviewed": "Unreviewed divergence",
     "spec-violation": "Confirmed specification violation",
@@ -20,11 +31,57 @@ CLASSIFICATIONS = {
     "crash": "Checker crash or timeout",
     "resolved": "Resolved or no longer reproducible",
 }
-_MARKER = re.compile(r"#\s*E\b(\?)?")
 
 
 class CorpusError(ValueError):
     pass
+
+
+@dataclass(frozen=True)
+class Expected:
+    #: line -> (required errors, optional errors)
+    lines: dict[int, tuple[int, int]] = field(default_factory=dict)
+    #: tag -> (lines, multiplicity) with multiplicity in {"single", "multi", "require_success"}
+    groups: dict[str, tuple[tuple[int, ...], str]] = field(default_factory=dict)
+
+    @property
+    def required_lines(self) -> list[int]:
+        return sorted(n for n, (req, _) in self.lines.items() if req)
+
+    def __bool__(self) -> bool:
+        return bool(self.lines or self.groups)
+
+
+def parse_expectations(source: str) -> Expected:
+    lines: dict[int, tuple[int, int]] = {}
+    groups: dict[str, tuple[list[int], str]] = {}
+    for i, line in enumerate(source.splitlines(), start=1):
+        if not line.split("#")[0].strip():
+            continue  # comment-only lines are ignored, as upstream does
+        req = opt = 0
+        for m in re.finditer(r"# E\??(?=:|$| )", line):
+            if m.group() == "# E":
+                req += 1
+            else:
+                opt += 1
+        if req or opt:
+            lines[i] = (req, opt)
+        for m in re.finditer(r"# E\[([^\]]+)\]", line):
+            tag, mult = m.group(1), "single"
+            if tag.endswith("+"):
+                tag, mult = tag[:-1], "multi"
+            elif tag.endswith("!"):
+                tag, mult = tag[:-1], "require_success"
+            if tag not in groups:
+                groups[tag] = ([i], mult)
+            elif groups[tag][1] != mult:
+                raise ValueError(f"error group {tag!r} has inconsistent multiplicity")
+            else:
+                groups[tag][0].append(i)
+    for tag, (linenos, _) in groups.items():
+        if len(linenos) == 1:
+            raise ValueError(f"error group {tag!r} appears on a single line")
+    return Expected(lines, {t: (tuple(ls), m) for t, (ls, m) in groups.items()})
 
 
 @dataclass(frozen=True)
@@ -38,14 +95,20 @@ class Case:
     origin: str
     min_python: str
     spec: tuple[str, ...]
-    #: "none": no expectation. "complete": the ``# E`` markers are exactly the set of
-    #: lines that must be rejected, every other line must be accepted.
+    #: "none": no expectation. "complete": ``expected`` describes exactly which lines
+    #: must / may be rejected; every other line must be accepted.
     expect: str
     source: str
     sha256: str
     notes: str = ""
-    expected_error_lines: frozenset[int] = frozenset()
-    optional_error_lines: frozenset[int] = frozenset()
+    expected: Expected = field(default_factory=Expected)
+    #: Name under which the source is written in the checker's working directory.
+    filename: str = "case.py"
+    #: Helper modules copied next to the source (file names, resolved against ``path.parent``).
+    support: tuple[str, ...] = ()
+    profile: str = "baseline"
+    #: Python version to target for this case; None means the run's default target.
+    target: str | None = None
 
 
 @dataclass(frozen=True)
@@ -71,35 +134,25 @@ class Corpus:
 
     @property
     def revision(self) -> str:
-        """Content hash of every case source and the manifest: stable across checkouts."""
+        """Content hash of every case source: stable across checkouts."""
         h = hashlib.sha256()
         for c in sorted(self.cases, key=lambda c: c.id):
             h.update(c.id.encode() + b"\0" + c.sha256.encode() + b"\0")
+            for name in c.support:
+                h.update((c.path.parent / name).read_bytes())
         return "sha256:" + h.hexdigest()[:16]
-
-
-def parse_markers(source: str) -> tuple[frozenset[int], frozenset[int]]:
-    required: set[int] = set()
-    optional: set[int] = set()
-    for n, line in enumerate(source.splitlines(), start=1):
-        m = _MARKER.search(line)
-        if m:
-            (optional if m.group(1) else required).add(n)
-    return frozenset(required), frozenset(optional)
 
 
 def _version_tuple(v: str) -> tuple[int, ...]:
     return tuple(int(p) for p in v.split("."))
 
 
-def load_corpus(root: Path) -> Corpus:
-    manifest = root / "manifest.toml"
+def _load_manifest(root: Path, manifest: Path, seen: set[str]) -> list[Case]:
     try:
         data = tomllib.loads(manifest.read_text(encoding="utf-8"))
     except FileNotFoundError as exc:
         raise CorpusError(f"missing manifest: {manifest}") from exc
     cases: list[Case] = []
-    seen: set[str] = set()
     for entry in data.get("case", []):
         cid = entry.get("id")
         if not isinstance(cid, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", cid):
@@ -112,38 +165,49 @@ def load_corpus(root: Path) -> Corpus:
                 raise CorpusError(f"{cid}: missing required field {key!r}")
         if entry["origin"] not in ORIGINS:
             raise CorpusError(f"{cid}: unknown origin {entry['origin']!r}")
-        path = root / "cases" / f"{cid}.py"
+        profile = entry.get("profile", "baseline")
+        if profile not in PROFILES:
+            raise CorpusError(f"{cid}: unknown profile {profile!r}")
+        path = root / entry.get("path", f"cases/{cid}.py")
         if not path.is_file():
             raise CorpusError(f"{cid}: source file not found: {path}")
+        support = tuple(entry.get("support", ()))
+        for name in support:
+            if not (path.parent / name).is_file():
+                raise CorpusError(f"{cid}: support file not found: {path.parent / name}")
         source = path.read_text(encoding="utf-8")
-        required, optional = parse_markers(source)
+        try:
+            expected = parse_expectations(source)
+        except ValueError as exc:
+            raise CorpusError(f"{cid}: {exc}") from exc
         expect = entry.get("expect", "none")
         if expect not in {"none", "complete"}:
             raise CorpusError(f"{cid}: expect must be 'none' or 'complete'")
-        if expect == "none" and (required or optional):
+        if expect == "none" and expected:
             raise CorpusError(f"{cid}: '# E' markers present but expect = 'none'")
         if expect == "complete" and not entry.get("spec"):
             raise CorpusError(f"{cid}: an expectation requires at least one spec reference")
         _version_tuple(entry["min_python"])
         cases.append(
             Case(
-                id=cid,
-                path=path,
-                title=entry["title"],
-                description=entry["description"],
-                area=entry["area"],
-                tags=tuple(entry.get("tags", ())),
-                origin=entry["origin"],
-                min_python=entry["min_python"],
-                spec=tuple(entry.get("spec", ())),
-                expect=expect,
-                source=source,
-                sha256=hashlib.sha256(source.encode()).hexdigest(),
-                notes=entry.get("notes", ""),
-                expected_error_lines=required,
-                optional_error_lines=optional,
+                id=cid, path=path, title=entry["title"], description=entry["description"],
+                area=entry["area"], tags=tuple(entry.get("tags", ())), origin=entry["origin"],
+                min_python=entry["min_python"], spec=tuple(entry.get("spec", ())), expect=expect,
+                source=source, sha256=hashlib.sha256(source.encode()).hexdigest(),
+                notes=entry.get("notes", ""), expected=expected,
+                filename=entry.get("filename", "case.py"), support=support, profile=profile,
+                target=entry.get("target"),
             )
         )
+    return cases
+
+
+def load_corpus(root: Path) -> Corpus:
+    seen: set[str] = set()
+    cases = _load_manifest(root, root / "manifest.toml", seen)
+    imported = root / "conformance" / "manifest.toml"
+    if imported.is_file():
+        cases += _load_manifest(root, imported, seen)
     on_disk = {p.stem for p in (root / "cases").glob("*.py")}
     orphans = on_disk - seen
     if orphans:
@@ -161,11 +225,8 @@ def load_corpus(root: Path) -> Corpus:
                     f"triage {t['case']}: 'spec-violation' requires evidence (issues or evidence text)"
                 )
             triage[(t["case"], t["observation"])] = Triage(
-                case=t["case"],
-                observation=t["observation"],
-                classification=t["classification"],
-                note=t.get("note", t.get("evidence", "")),
-                issues=tuple(t.get("issues", ())),
+                case=t["case"], observation=t["observation"], classification=t["classification"],
+                note=t.get("note", t.get("evidence", "")), issues=tuple(t.get("issues", ())),
             )
     return Corpus(root=root, cases=sorted(cases, key=lambda c: c.id), triage=triage)
 

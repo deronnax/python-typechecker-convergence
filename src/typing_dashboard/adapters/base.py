@@ -13,7 +13,7 @@ from pathlib import Path
 
 from typing_dashboard.models import Diagnostic
 
-SOURCE_NAME = "case.py"
+PROFILES = ("baseline", "conformance")
 
 
 class ParseError(Exception):
@@ -45,8 +45,16 @@ class Adapter(abc.ABC):
         return shutil.which(self.executable)
 
     @abc.abstractmethod
-    def invocation(self, exe: str, python_version: str) -> Invocation:
-        """Command line and config files for checking ``case.py`` in the working directory."""
+    def invocation(self, exe: str, python_version: str, filename: str, profile: str) -> Invocation:
+        """Command line and config files for checking ``filename`` in the working directory.
+
+        ``profile`` is "baseline" (checker defaults) or "conformance" (the options the
+        official typing conformance runner passes, see docs/methodology.md).
+        """
+
+    #: Severities that count as "an error" for expectation purposes in the conformance
+    #: profile; mirrors what the official runner's parser counts for this checker.
+    conformance_error_severities: frozenset[str] = frozenset({"error"})
 
     @abc.abstractmethod
     def parse(self, stdout: str, stderr: str, exit_code: int) -> list[Diagnostic]:

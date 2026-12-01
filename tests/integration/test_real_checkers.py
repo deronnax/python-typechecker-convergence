@@ -22,7 +22,7 @@ def test_bound_violation_is_rejected_on_line_6(checker: str) -> None:
     exe = adapter.resolve_executable()
     if exe is None:
         pytest.skip(f"{checker} not installed")
-    r = run_case(CORPUS.get("generic_bound_violation"), adapter, exe, "3.13")
+    r = run_case(CORPUS.get("generic_bound_violation"), adapter, exe, "3.15")
     assert r.status is Status.OK, r.detail
     assert [d.line for d in r.diagnostics if d.severity == "error"] == [6]
 
@@ -33,11 +33,22 @@ def test_reveal_type_is_captured(checker: str) -> None:
     exe = adapter.resolve_executable()
     if exe is None:
         pytest.skip(f"{checker} not installed")
-    r = run_case(CORPUS.get("generic_infer_literal"), adapter, exe, "3.13")
+    r = run_case(CORPUS.get("generic_infer_literal"), adapter, exe, "3.15")
     assert r.status is Status.OK, r.detail
     assert [d.line for d in r.diagnostics if d.revealed is not None] == [8, 9, 10]
 
 
 def test_pycroscope_reports_unsupported_without_running() -> None:
-    r = run_case(CORPUS.get("generic_infer_literal"), ALL_ADAPTERS["pycroscope"], None, "3.13")
+    r = run_case(CORPUS.get("generic_infer_literal"), ALL_ADAPTERS["pycroscope"], None, "3.15")
     assert r.status is Status.UNSUPPORTED and r.command == []
+
+
+@pytest.mark.parametrize("checker", REAL)
+def test_official_test_with_helper_modules_runs_cleanly(checker: str) -> None:
+    adapter = ALL_ADAPTERS[checker]
+    exe = adapter.resolve_executable()
+    if exe is None:
+        pytest.skip(f"{checker} not installed")
+    r = run_case(CORPUS.get("enums_members"), adapter, exe, "3.15")
+    assert r.status is Status.OK, r.detail
+    assert r.profile == "conformance" and r.python_target == "3.15"

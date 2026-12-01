@@ -1,10 +1,11 @@
 # Methodology
 
 ## Baseline profile
-- Target Python 3.13, passed with each checker's own option and config file.
+- Target Python 3.15 (default), passed with each checker's own option and config file.
 - Every run happens in a fresh temporary directory containing only `case.py` and a minimal explicit config; `XDG_CONFIG_HOME` is redirected and the environment is scrubbed of credentials. Checkers are invoked from the project venv by absolute path.
 - Default mode of each checker (mypy: no `--strict`; pyright: `standard`; others: defaults). Strict modes differ in meaning across tools and are out of the baseline. No per-checker tuning to create agreement.
 - Pyrefly gets an explicit `pyrefly.toml`: without any config it silently uses a laxer `basic` preset (observed: `x: int = "s"` is not reported).
+- Official conformance tests use the *conformance profile*: the options the official runner passes (mypy/zuban `--enable-error-code deprecated`; ty rules from `tests/ty.toml`; pyright and pyrefly warnings count as errors), the official `# E` / `# E?` / `# E[tag]` semantics, one test per directory with its helper modules. Differences from upstream: target 3.15 (upstream 3.12), newer checker versions, mypy's TypeForm flag omitted (on by default in 2.4), no per-test ignore lists. Only the automated check is reproduced, never the manual scoring.
 - Pycroscope is not run (it imports analyzed code).
 
 ## Observations

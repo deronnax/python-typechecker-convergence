@@ -18,7 +18,7 @@ from pathlib import Path
 
 from typing_dashboard import __version__
 from typing_dashboard.adapters import ALL_ADAPTERS, Adapter
-from typing_dashboard.adapters.base import SOURCE_NAME, ParseError, strip_ansi
+from typing_dashboard.adapters.base import ParseError, strip_ansi
 from typing_dashboard.corpus import Case, Corpus, supports
 from typing_dashboard.models import (
     NORMALIZATION_VERSION,
@@ -29,7 +29,7 @@ from typing_dashboard.models import (
     Status,
 )
 
-DEFAULT_TARGET = "3.13"
+DEFAULT_TARGET = "3.15"
 DEFAULT_TIMEOUT_S = 60.0
 _OUTPUT_LIMIT = 200_000
 _CRASH_MARKERS = ("panicked at", "Traceback (most recent call last)", "INTERNAL ERROR", "internal error")
@@ -82,9 +82,11 @@ def checker_version(adapter: Adapter, exe: str) -> str:
 def run_case(
     case: Case, adapter: Adapter, exe: str | None, target: str, timeout: float = DEFAULT_TIMEOUT_S
 ) -> RunResult:
+    target = case.target or target
     base = RunResult(
         case_id=case.id, checker=adapter.name, status=Status.OK, exit_code=None, duration_s=0.0,
-        command=[], stdout="", stderr="", source_sha256=case.sha256,
+        command=[], stdout="", stderr="", source_sha256=case.sha256, profile=case.profile,
+        python_target=target,
     )
     if not adapter.supports_python(target) or not supports(case, target):
         base.status = Status.UNSUPPORTED
@@ -96,13 +98,15 @@ def run_case(
         base.status = Status.NOT_INSTALLED
         base.detail = f"executable {adapter.executable!r} not found"
         return base
-    inv = adapter.invocation(exe, target)
+    inv = adapter.invocation(exe, target, case.filename, case.profile)
     base.command = [Path(inv.args[0]).name, *inv.args[1:]]
     base.config_files = dict(inv.files)
     with tempfile.TemporaryDirectory(prefix="tc-") as tmp:
         work = Path(tmp)
         (work / "xdg-config").mkdir()
-        (work / SOURCE_NAME).write_text(case.source, encoding="utf-8")
+        (work / case.filename).write_text(case.source, encoding="utf-8")
+        for name in case.support:
+            (work / name).write_bytes((case.path.parent / name).read_bytes())
         for name, content in inv.files.items():
             (work / name).write_text(content, encoding="utf-8")
         started = time.monotonic()

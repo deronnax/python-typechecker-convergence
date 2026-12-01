@@ -12,4 +12,4 @@
 - Upstream results record `conformance_automated` for all tests but the manual `conformant` verdict only for some; the dashboard shows both separately.
 - An authored "extra keyword for Unpack[TypedDict]" case turned out to be spec-optional (`E?` in upstream callables_kwargs.py), a good demonstration of why divergence is not a verdict.
 
-**MVP**: 49 original cases, 5 checkers, static site, no backend. **Next**: import the official test files as `origin = "conformance"` cases with their markers; delta-debugging reducer; semantic grouping of diagnostics (same error on different lines); typeshed alignment; Hypothesis/LLM generation; Basedpyright.
+**MVP**: 49 original cases, 5 checkers, static site, no backend. **Done since**: the 146 official test programs imported as `origin = "conformance"` cases (verbatim, official marker semantics, reproduced automated verdicts within 0-3 tests of upstream per checker). **Next**: delta-debugging reducer; semantic grouping of diagnostics (same error on different lines); typeshed alignment; Hypothesis/LLM generation; Basedpyright.

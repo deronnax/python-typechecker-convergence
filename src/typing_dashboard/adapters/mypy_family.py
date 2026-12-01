@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 
-from typing_dashboard.adapters.base import SOURCE_NAME, Adapter, Invocation, ParseError
+from typing_dashboard.adapters.base import Adapter, Invocation, ParseError
 from typing_dashboard.models import Diagnostic
 
 _REVEAL = re.compile(r'^Revealed type is "(.*)"$', re.DOTALL)
@@ -28,10 +28,13 @@ class Mypy(Adapter):
     executable = "mypy"
     profile = "default mode (no --strict); untyped function bodies are not checked"
 
-    def invocation(self, exe: str, python_version: str) -> Invocation:
+    def invocation(self, exe: str, python_version: str, filename: str, profile: str) -> Invocation:
+        # The official runner also passes --enable-incomplete-feature=TypeForm; mypy 2.4 enables
+        # TypeForm by default and warns when asked, so the flag is omitted.
+        extra = ["--enable-error-code", "deprecated"] if profile == "conformance" else []
         return Invocation(
             [exe, "--config-file", "mypy.ini", "--output", "json", "--no-incremental",
-             "--cache-dir", "/dev/null", "--no-site-packages", SOURCE_NAME],
+             "--cache-dir", "/dev/null", "--no-site-packages", *extra, filename],
             {"mypy.ini": _INI.format(py=python_version)},
         )
 
@@ -94,10 +97,11 @@ class Zuban(Adapter):
     profile = "mypy-compatible mode (default 'zuban check'); untyped function bodies are not checked"
     ok_exit_codes = frozenset({0, 1})
 
-    def invocation(self, exe: str, python_version: str) -> Invocation:
+    def invocation(self, exe: str, python_version: str, filename: str, profile: str) -> Invocation:
+        extra = ["--enable-error-code", "deprecated"] if profile == "conformance" else []
         return Invocation(
             [exe, "check", "--config-file", "mypy.ini", "--python-version", python_version,
-             "--show-column-numbers", "--show-error-codes", SOURCE_NAME],
+             "--show-column-numbers", "--show-error-codes", *extra, filename],
             {"mypy.ini": _INI.format(py=python_version)},
         )
 

@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from typing_dashboard.compare import CaseComparison, Divergence, compare_snapshot
-from typing_dashboard.corpus import CLASSIFICATIONS, Corpus
+from typing_dashboard.corpus import CLASSIFICATIONS, Case, Corpus
 from typing_dashboard.models import RunResult, Snapshot, Status
 
 STATUS_LABEL = {
@@ -36,7 +36,7 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid va
 .accepted{border-color:var(--ok)}.rejected{border-style:dashed}.na{color:var(--muted);font-style:italic}
 .st-divergent{border-left:4px solid var(--warn)}.st-agree{border-left:4px solid var(--ok)}.st-not-comparable{border-left:4px solid var(--line)}
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}input,select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg)}
-.src{display:grid;grid-template-columns:auto 1fr}.src .n{color:var(--muted);text-align:right;padding-right:10px;user-select:none}.src .hl{background:rgba(154,103,0,.18)}
+.src{display:grid;grid-template-columns:auto 1fr}.src .n{color:var(--muted);text-align:right;padding-right:10px;user-select:none}.src span{white-space:pre}.src .hl{background:rgba(154,103,0,.18)}
 .note{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--card);padding:8px 12px;border-radius:4px;margin:10px 0}
 details{margin:6px 0}summary{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 """
@@ -84,8 +84,10 @@ def _case_status_label(cmp: CaseComparison) -> str:
     return STATUS_LABEL[cmp.status] + extra
 
 
-def _repro(run: RunResult, source: str) -> str:
-    lines = ["mkdir -p /tmp/repro && cd /tmp/repro", f"cat > case.py <<'PY'\n{source.rstrip()}\nPY"]
+def _repro(run: RunResult, case: Case) -> str:
+    lines = ["mkdir -p /tmp/repro && cd /tmp/repro", f"cat > {case.filename} <<'PY'\n{case.source.rstrip()}\nPY"]
+    for name in case.support:
+        lines.append(f"cat > {name} <<'PY'\n{(case.path.parent / name).read_text(encoding='utf-8').rstrip()}\nPY")
     for name, content in run.config_files.items():
         lines.append(f"cat > {name} <<'CFG'\n{content.rstrip()}\nCFG")
     lines.append(" ".join(shlex.quote(a) for a in run.command))
@@ -94,7 +96,7 @@ def _repro(run: RunResult, source: str) -> str:
 
 def _expectation_summary(comparisons: list[CaseComparison], checkers: list[str]) -> str:
     rows = []
-    complete = [c for c in comparisons if c.case.expect == "complete"]
+    complete = [c for c in comparisons if c.case.expect == "complete" and c.case.origin != "conformance"]
     for ck in checkers:
         evaluated = [c for c in complete if ck in c.expectations]
         met = sum(1 for c in evaluated if c.expectations[ck].met)
@@ -132,17 +134,20 @@ def build_site(corpus: Corpus, snap: Snapshot, conformance: dict[str, Any] | Non
         (out / "cases" / f"{cmp.case.id}.html").write_text(_case_page(corpus, snap, cmp, repo_url), encoding="utf-8")
         pages += 1
     (out / "index.html").write_text(_index(corpus, snap, comparisons, checkers), encoding="utf-8")
-    (out / "conformance.html").write_text(_conformance_page(conformance), encoding="utf-8")
+    (out / "conformance.html").write_text(_conformance_page(conformance, comparisons, checkers), encoding="utf-8")
     (out / "about.html").write_text(_about(snap, repo_url), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     return pages + 3
 
 
-def _index(corpus: Corpus, snap: Snapshot, comparisons: list[CaseComparison], checkers: list[str]) -> str:
+def _index(corpus: Corpus, snap: Snapshot, all_comparisons: list[CaseComparison], checkers: list[str]) -> str:
+    comparisons = [c for c in all_comparisons if c.case.origin != "conformance"]
+    n_official = len(all_comparisons) - len(comparisons)
     n_cmp = [c for c in comparisons if c.status != "not-comparable"]
     n_div = [c for c in comparisons if c.status == "divergent"]
-    infra = [r for r in snap.runs if r.status not in (Status.OK, Status.UNSUPPORTED)]
-    unavailable = [r for r in snap.runs if r.status is Status.UNSUPPORTED]
+    exploratory_ids = {c.case.id for c in comparisons}
+    infra = [r for r in snap.runs if r.case_id in exploratory_ids and r.status not in (Status.OK, Status.UNSUPPORTED)]
+    unavailable = [r for r in snap.runs if r.case_id in exploratory_ids and r.status is Status.UNSUPPORTED]
     tiles = [
         (len(comparisons), "cases executed"),
         (len(n_cmp), "comparable cases (≥2 checkers ok)"),
@@ -156,8 +161,9 @@ def _index(corpus: Corpus, snap: Snapshot, comparisons: list[CaseComparison], ch
         "<h1>Differential testing of Python type checkers</h1>",
         '<p class="muted">The same small programs are given to several type checkers under a documented baseline. '
         "A divergence is an <b>observation</b>, not a verdict: the typing specification is the authority, and no checker (nor the majority) is treated as the reference. "
-        'See <a href="about.html">method &amp; limits</a>.</p>',
-        f'<p class="muted">Snapshot {escape(snap.created_at)} · target Python {escape(snap.python_target)} · {escape(snap.platform)} · '
+        'See <a href="about.html">method &amp; limits</a>. This page covers the exploratory corpus; the '
+        f'{n_official} official conformance tests have their own <a href="conformance.html">page</a>.</p>',
+        f'<p class="muted">Snapshot {escape(snap.created_at)} · target Python {escape(snap.python_target)} (default) · {escape(snap.platform)} · '
         f"corpus <code>{escape(snap.corpus_revision)}</code> · harness {escape(snap.harness_version)} · normalization v{snap.normalization_version}</p>",
         '<div class="tiles">' + "".join(f'<div class="tile"><b>{n}</b><span>{escape(label)}</span></div>' for n, label in tiles) + "</div>",
         "<h2>Checkers</h2><table><thead><tr><th>Checker</th><th>Version</th><th>Baseline profile</th><th>Runs</th></tr></thead><tbody>",
@@ -230,7 +236,7 @@ def _case_page(corpus: Corpus, snap: Snapshot, cmp: CaseComparison, repo_url: st
     nums = "".join(f'<span class="n">{i}</span><span class="{"hl" if i in div_lines else ""}">{escape(t) or " "}</span>' for i, t in enumerate(src_lines, 1))
     b = [
         f'<p><a href="../index.html">← all cases</a></p><h1>{escape(c.title)}</h1>',
-        f'<p class="muted"><code>{c.id}</code> · {escape(c.area)} · origin: {escape(c.origin)} · needs Python ≥ {c.min_python} · '
+        f'<p class="muted"><code>{c.id}</code> · {escape(c.area)} · origin: {escape(c.origin)} · profile: {escape(c.profile)} · needs Python ≥ {c.min_python} · '
         f'{" ".join(f"<span class=tag>{escape(t)}</span>" for t in c.tags)}</p>',
         f"<p>{escape(c.description)}</p>",
         f'<p><b>Result:</b> {escape(_case_status_label(cmp))}'
@@ -244,13 +250,19 @@ def _case_page(corpus: Corpus, snap: Snapshot, cmp: CaseComparison, repo_url: st
     if c.spec:
         b.append("<h2>Specification</h2><ul>" + "".join(f'<li><a href="{escape(s)}">{escape(s)}</a></li>' for s in c.spec) + "</ul>")
     if c.expect == "complete":
-        marks = sorted(c.expected_error_lines)
+        marks = c.expected.required_lines
+        source_note = (
+            "Imported with the official suite's <code># E</code> markers and evaluated with its rules (required, optional <code># E?</code> and tagged groups)."
+            if c.origin == "conformance"
+            else "Written by this project from the specification, pending upstream review."
+        )
         b.append(
-            f"<h2>Authored expectation</h2><p>Lines that must be rejected (marked <code># E</code>): {', '.join(map(str, marks)) or 'none'}; every other line must be accepted. "
-            "<span class=muted>Written by this project from the specification, pending upstream review.</span></p><table><thead><tr><th>Checker</th><th>Expectation</th></tr></thead><tbody>"
+            f"<h2>Expectation</h2><p>Lines that must be rejected: {', '.join(map(str, marks)) or 'none'}"
+            f"{'; plus optional lines and tagged groups, see the source markers' if c.expected.groups or any(o for _, o in c.expected.lines.values()) else ''}. "
+            f"Every other line must be accepted. <span class=muted>{source_note}</span></p><table><thead><tr><th>Checker</th><th>Expectation</th></tr></thead><tbody>"
         )
         for ck, e in cmp.expectations.items():
-            msg = "met" if e.met else "not met" + (f"; missing errors on lines {e.missing}" if e.missing else "") + (f"; unexpected errors on lines {e.extra}" if e.extra else "")
+            msg = "met" if e.met else "not met: " + "; ".join(escape(x) for x in e.problems)
             b.append(f"<tr><td>{escape(ck)}</td><td>{msg}</td></tr>")
         b.append("</tbody></table>")
     if cmp.divergences:
@@ -284,37 +296,72 @@ def _case_page(corpus: Corpus, snap: Snapshot, cmp: CaseComparison, repo_url: st
     for ck, r in cmp.runs.items():
         if r.status is Status.UNSUPPORTED:
             continue
-        b.append(f"<details><summary>{escape(ck)}</summary><p>Command: <code>{escape(' '.join(r.command))}</code> (target Python {escape(snap.python_target)})</p>")
-        b.append(f"<p>Copyable reproduction:</p><pre>{escape(_repro(r, c.source))}</pre>")
+        b.append(f"<details><summary>{escape(ck)}</summary><p>Command: <code>{escape(' '.join(r.command))}</code> (target Python {escape(r.python_target or snap.python_target)}, profile {escape(r.profile)})</p>")
+        b.append(f"<p>Copyable reproduction:</p><pre>{escape(_repro(r, c))}</pre>")
         b.append(f"<p>stdout</p><pre>{escape(r.stdout) or '(empty)'}</pre><p>stderr</p><pre>{escape(r.stderr) or '(empty)'}</pre></details>")
     return _page(f"{c.title} — type checker convergence", "".join(b), 1, "diff")
 
 
-def _conformance_page(conf: dict[str, Any] | None) -> str:
+def _conformance_page(conf: dict[str, Any] | None, comparisons: list[CaseComparison], checkers: list[str]) -> str:
+    official = [c for c in comparisons if c.case.origin == "conformance"]
+    body = ["<h1>Official conformance suite</h1>"]
     if conf is None:
-        return _page("Official conformance", "<h1>Official conformance</h1><p>No upstream import found. Run <code>typing-dashboard import-conformance</code>.</p>", 0, "conf")
-    rows = []
-    for name, d in conf["checkers"].items():
-        c, a = d["counts"], d["automated"]
-        total = sum(a.values())
-        rows.append(
-            f"<tr><td>{escape(name)}</td><td><code>{escape(d['version'])}</code></td>"
-            f"<td>{a.get('Pass', 0)} of {total}</td><td>{c.get('Pass', 0)}</td><td>{c.get('Partial', 0)}</td><td>{c.get('Unsupported', 0)}</td><td>{c.get('Not scored', 0)}</td></tr>"
+        body.append("<p>No upstream import found. Run <code>typing-dashboard import-conformance</code>.</p>")
+    else:
+        body.append(
+            '<h2>1. Upstream results (imported, not reproduced)</h2><div class="note"><b>Imported, not reproduced.</b> Copied verbatim from the typing council\'s result files '
+            f'(<a href="{escape(conf["source"])}">python/typing conformance/results</a>), pinned to revision <code>{escape(conf["upstream_revision"][:12])}</code> '
+            f"({escape(conf['upstream_date'])}). Versions are those upstream used, which may differ from this snapshot's.</div>"
+            "<table><thead><tr><th>Checker</th><th>Version (upstream run)</th><th>Automated check passes</th>"
+            "<th>Manually scored: Pass</th><th>Partial</th><th>Unsupported</th><th>Not scored</th></tr></thead><tbody>"
         )
-    body = (
-        "<h1>Official conformance results (imported)</h1>"
-        '<div class="note"><b>Imported, not reproduced.</b> These numbers are copied verbatim from the typing council\'s own result files '
-        f'(<a href="{escape(conf["source"])}">python/typing conformance/results</a>), pinned to revision <code>{escape(conf["upstream_revision"][:12])}</code> '
-        f"({escape(conf['upstream_date'])}). This project does not re-run the official suite yet, and does not reinterpret its expectations "
-        "(required, optional and tolerated diagnostics are the suite's own). Versions shown are those the upstream results were generated with, "
-        "which may differ from the versions in the differential snapshot.</div>"
-        "<table><thead><tr><th>Checker</th><th>Version (upstream run)</th><th>Automated check passes</th>"
-        "<th>Manually scored: Pass</th><th>Partial</th><th>Unsupported</th><th>Not scored</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>"
-        "<p class=muted>“Automated check passes” compares the checker's output with the <code># E</code> markers of each test file; it can fail on legitimate alternatives. "
-        "“Manually scored” is a human review verdict recorded upstream; it is absent (“Not scored”) when nobody has reviewed that test. "
-        "The two columns are different measurements and are deliberately not merged into one score.</p>"
+        for name, d in conf["checkers"].items():
+            c, a = d["counts"], d["automated"]
+            body.append(
+                f"<tr><td>{escape(name)}</td><td><code>{escape(d['version'])}</code></td><td>{a.get('Pass', 0)} of {sum(a.values())}</td>"
+                f"<td>{c.get('Pass', 0)}</td><td>{c.get('Partial', 0)}</td><td>{c.get('Unsupported', 0)}</td><td>{c.get('Not scored', 0)}</td></tr>"
+            )
+        body.append(
+            "</tbody></table><p class=muted>“Automated check” compares output with the <code># E</code> markers and can fail on legitimate alternatives. "
+            "“Manually scored” is a human verdict, absent when nobody reviewed that test. They are different measurements and are not merged.</p>"
+        )
+    body.append(
+        "<h2>2. Independent reproduction by this harness</h2>"
+        '<div class="note">Each official test program is run <b>unmodified</b> with the official <code># E</code> semantics, one file per directory (with its helper modules), '
+        "under the <i>conformance profile</i>: the options of the official runner (mypy/zuban <code>--enable-error-code deprecated</code>, the ty rule set of <code>tests/ty.toml</code>, "
+        "pyright and pyrefly warnings counted as errors). <b>Differences from upstream conditions:</b> target Python 3.15 instead of 3.12, checker versions below instead of the upstream ones, "
+        "mypy's <code>TypeForm</code> flag omitted (enabled by default in 2.4), upstream per-test ignore lists not applied. Only the automated check is reproduced, not the manual scoring.</div>"
     )
-    return _page("Official conformance", body, 0, "conf")
+    if official:
+        up = (conf or {}).get("checkers", {})
+        body.append("<table><thead><tr><th>Checker</th><th>Reproduced: automated check passes</th><th>Same verdict as upstream's automated check</th></tr></thead><tbody>")
+        for ck in checkers:
+            mine = {c.case.id: c.expectations[ck].met for c in official if ck in c.expectations}
+            theirs = {k: v["automated"] == "Pass" for k, v in up.get(ck, {}).get("tests", {}).items()}
+            common = [k for k in mine if k in theirs]
+            same = sum(mine[k] == theirs[k] for k in common)
+            cmp_txt = f"{same} of {len(common)}" if common else "no upstream data"
+            body.append(f"<tr><td>{escape(ck)}</td><td>{sum(mine.values())} of {len(mine)}</td><td>{cmp_txt}</td></tr>")
+        body.append("</tbody></table>")
+        body.append("<h2>3. Per-test results</h2><p class=muted>“pass”/“fail”: this harness's automated check; “≠ upstream” marks a verdict that differs from upstream's automated check at the pinned revision.</p>")
+        body.append('<div class="scroll"><table><thead><tr><th>Test</th>' + "".join(f"<th>{escape(ck)}</th>" for ck in checkers) + "<th>Checkers disagree on</th></tr></thead><tbody>")
+        for c in official:
+            cells = []
+            for ck in checkers:
+                e = c.expectations.get(ck)
+                if e is None:
+                    cells.append('<td class="na">unavailable</td>')
+                    continue
+                u = up.get(ck, {}).get("tests", {}).get(c.case.id)
+                diff = " <b>≠ upstream</b>" if u and (u["automated"] == "Pass") != e.met else ""
+                cells.append(f'<td class="c">{"✓ pass" if e.met else "✗ fail"}{diff}</td>')
+            n_div = len(c.divergences)
+            body.append(
+                f'<tr><td><a href="cases/{c.case.id}.html">{escape(c.case.id)}</a></td>{"".join(cells)}'
+                f"<td>{n_div} observation{'s' if n_div != 1 else ''}</td></tr>"
+            )
+        body.append("</tbody></table></div>")
+    return _page("Official conformance", "".join(body), 0, "conf")
 
 
 def _about(snap: Snapshot, repo_url: str) -> str:

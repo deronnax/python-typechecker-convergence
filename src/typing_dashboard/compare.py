@@ -5,7 +5,8 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from typing_dashboard.corpus import Case, Corpus, Triage
+from typing_dashboard.adapters import ALL_ADAPTERS
+from typing_dashboard.corpus import Case, Corpus, Expected, Triage
 from typing_dashboard.models import Diagnostic, RunResult, Snapshot, Status
 from typing_dashboard.normalize import involves_gradual_type, normalize_revealed
 
@@ -28,15 +29,44 @@ class Divergence:
 
 @dataclass
 class Expectation:
-    """Outcome against *project-authored* expectations (not upstream-official)."""
+    """Outcome against the ``# E`` markers of a case (project-authored or imported)."""
 
     checker: str
-    missing: list[int]  # required error lines with no error
-    extra: list[int]  # error lines not expected (only for expect = "complete")
+    #: Human-readable differences, in the wording of the official runner; empty = met.
+    problems: list[str]
 
     @property
     def met(self) -> bool:
-        return not self.missing and not self.extra
+        return not self.problems
+
+
+def evaluate_expected(expected: Expected, error_linenos: set[int]) -> list[str]:
+    """Differences between observed error lines and markers, with the official suite's rules.
+
+    A required line without error is a problem (counts above one are not checked, since
+    checkers may emit several messages per line); an error on an unmarked line outside any
+    group is a problem; groups follow their multiplicity.
+    """
+    out: list[str] = []
+    for line, (required, _optional) in sorted(expected.lines.items()):
+        if required and line not in error_linenos:
+            out.append(f"Line {line}: Expected {required} errors")
+    for tag, (lines, mult) in expected.groups.items():
+        n = sum(1 for ln in lines if ln in error_linenos)
+        where = ", ".join(map(str, lines))
+        if mult == "single" and n == 0:
+            out.append(f"Lines {where}: Expected error (tag {tag!r})")
+        elif mult == "single" and n > 1:
+            out.append(f"Lines {where}: Expected exactly one error (tag {tag!r})")
+        elif mult == "multi" and n == 0:
+            out.append(f"Lines {where}: Expected error (tag {tag!r})")
+        elif mult == "require_success" and n == len(lines):
+            out.append(f"Lines {where}: Expected at least one success (tag {tag!r})")
+    grouped = {ln for lines, _ in expected.groups.values() for ln in lines}
+    for line in sorted(error_linenos):
+        if line not in expected.lines and line not in grouped:
+            out.append(f"Line {line}: Unexpected errors")
+    return out
 
 
 @dataclass
@@ -59,10 +89,10 @@ class CaseComparison:
         return "divergent" if self.divergences else "agree"
 
 
-def error_lines(diags: list[Diagnostic]) -> dict[int, list[Diagnostic]]:
+def error_lines(diags: list[Diagnostic], severities: frozenset[str] = frozenset({"error"})) -> dict[int, list[Diagnostic]]:
     by_line: dict[int, list[Diagnostic]] = defaultdict(list)
     for d in diags:
-        if d.severity == "error" and d.revealed is None:
+        if d.severity in severities and d.revealed is None:
             by_line[d.line].append(d)
     return by_line
 
@@ -85,7 +115,13 @@ def _group(values: dict[str, str]) -> tuple[tuple[str, ...], ...]:
 def compare_case(case: Case, runs: dict[str, RunResult]) -> CaseComparison:
     comparable = sorted(n for n, r in runs.items() if r.status is Status.OK)
     excluded = {n: r.status.value for n, r in runs.items() if r.status is not Status.OK}
-    errs = {n: error_lines(runs[n].diagnostics) for n in comparable}
+    def severities(n: str) -> frozenset[str]:
+        # Conformance-profile cases count what the official runner counts for that checker.
+        if case.profile == "conformance" and n in ALL_ADAPTERS:
+            return ALL_ADAPTERS[n].conformance_error_severities
+        return frozenset({"error"})
+
+    errs = {n: error_lines(runs[n].diagnostics, severities(n)) for n in comparable}
     revs = {n: reveals(runs[n].diagnostics) for n in comparable}
     verdicts = {n: "rejected" if errs[n] else "accepted" for n in comparable}
     cmp = CaseComparison(case, runs, comparable, excluded, verdicts)
@@ -115,9 +151,7 @@ def compare_case(case: Case, runs: dict[str, RunResult]) -> CaseComparison:
     if case.expect == "complete":
         for n in comparable:
             got = set(errs[n])
-            missing = sorted(case.expected_error_lines - got)
-            extra = sorted(got - case.expected_error_lines - case.optional_error_lines)
-            cmp.expectations[n] = Expectation(n, missing, extra)
+            cmp.expectations[n] = Expectation(n, evaluate_expected(case.expected, got))
     return cmp
 
 

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from typing_dashboard.corpus import CorpusError, load_corpus, parse_markers, supports
+from typing_dashboard.corpus import CorpusError, load_corpus, parse_expectations, supports
 
 ROOT = Path(__file__).parent.parent / "corpus"
 
@@ -22,14 +22,27 @@ BASE = 'title="t"\ndescription="d"\narea="a"\norigin="original"\nmin_python="3.1
 
 def test_real_corpus_is_valid() -> None:
     corpus = load_corpus(ROOT)
-    assert len(corpus.cases) >= 40
+    assert len([c for c in corpus.cases if c.origin == "original"]) >= 40
+    official = [c for c in corpus.cases if c.origin == "conformance"]
+    assert len(official) == 146 and all(c.profile == "conformance" and c.expect == "complete" for c in official)
     assert corpus.revision.startswith("sha256:")
-    assert {c.origin for c in corpus.cases} <= {"original"}
+
+
+def test_official_tests_are_verbatim_and_keep_helpers() -> None:
+    corpus = load_corpus(ROOT)
+    case = corpus.get("protocols_modules")
+    assert case.filename == "protocols_modules.py" and "_protocols_modules1.py" in case.support
+    assert corpus.get("overloads_definitions_stub").filename.endswith(".pyi")
 
 
 def test_markers() -> None:
-    required, optional = parse_markers("a\nx = 1  # E\ny = 2  # E?\nz = 3  # E: because\n# not an error marker: Elsewhere\n")
-    assert required == {2, 4} and optional == {3}
+    exp = parse_expectations("a\nx = 1  # E\ny = 2  # E?\nz = 3  # E: because\n# E comment-only lines are ignored\n")
+    assert exp.lines == {2: (1, 0), 3: (0, 1), 4: (1, 0)}
+
+
+def test_group_on_one_line_is_rejected() -> None:
+    with pytest.raises(ValueError, match="single line"):
+        parse_expectations("x = 1  # E[only]\n")
 
 
 def test_markers_require_expect_declaration(tmp_path: Path) -> None:

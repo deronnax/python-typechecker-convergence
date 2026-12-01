@@ -12,6 +12,28 @@ _REVEAL = re.compile(r"^revealed-type: Revealed type: `(.*)`$", re.DOTALL)
 _SEVERITY = {"info": "information", "minor": "warning", "major": "error", "critical": "error", "blocker": "error"}
 
 
+# Rule severities the official conformance runner uses for ty (conformance/tests/ty.toml,
+# python/typing@07c1001).
+_CONFORMANCE_RULES = """
+[rules]
+deprecated = "error"
+invalid-legacy-positional-parameter = "error"
+redundant-final-classvar = "error"
+assert-type-unspellable-subtype = "ignore"
+invalid-enum-member-annotation = "error"
+mismatched-newtype-name = "error"
+mismatched-typevar-name = "error"
+mismatched-typevartuple-name = "error"
+mismatched-type-alias-name = "error"
+mismatched-paramspec-name = "error"
+mismatched-typeddict-name = "error"
+single-overload = "error"
+suspicious-type-is-narrowing = "error"
+invalid-named-tuple-override = "error"
+ambiguous-protocol-member = "error"
+"""
+
+
 class Ty(Adapter):
     name = "ty"
     display_name = "ty"
@@ -20,11 +42,13 @@ class Ty(Adapter):
     profile = "default rule set and severities (no config beyond python-version)"
     ok_exit_codes = frozenset({0, 1})
 
-    def invocation(self, exe: str, python_version: str) -> Invocation:
+    def invocation(self, exe: str, python_version: str, filename: str, profile: str) -> Invocation:
         cfg = f'[environment]\npython-version = "{python_version}"\n'
+        if profile == "conformance":
+            cfg += _CONFORMANCE_RULES
         return Invocation(
             [exe, "check", "--config-file", "ty.toml", "--output-format", "gitlab",
-             "--no-progress", "--color", "never", "case.py"],
+             "--no-progress", "--color", "never", filename],
             {"ty.toml": cfg},
         )
 

@@ -20,7 +20,7 @@ class FakeAdapter(Adapter):
     profile = "fake"
     executable = "fake"
 
-    def invocation(self, exe: str, python_version: str) -> Invocation:
+    def invocation(self, exe: str, python_version: str, filename: str, profile: str) -> Invocation:
         return Invocation([exe], {"fake.cfg": "x = 1\n"})
 
     def parse(self, stdout: str, stderr: str, exit_code: int) -> list[Diagnostic]:
@@ -84,3 +84,28 @@ def test_environment_has_no_credentials(tmp_path: Path, case: Case, monkeypatch:
     monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "secret")
     r = run_case(case, FakeAdapter(), script(tmp_path, "env | grep -E 'TOKEN|SECRET' || true"), "3.13")
     assert r.diagnostics == [] and "secret" not in r.stdout
+
+
+def test_support_files_and_filename_are_materialized(tmp_path: Path, case: Case) -> None:
+    helper = tmp_path / "_helper.py"
+    helper.write_text("VALUE = 1\n")
+    c = Case(**{**case.__dict__, "path": tmp_path / "t.py", "filename": "t.py", "support": ("_helper.py",)})
+    r = run_case(c, FakeAdapter(), script(tmp_path, "test -f t.py && test -f _helper.py && echo present"), "3.13")
+    assert r.status is Status.OK and len(r.diagnostics) == 1  # stdout was non-empty
+
+
+def test_case_target_and_profile_are_recorded(tmp_path: Path, case: Case) -> None:
+    c = Case(**{**case.__dict__, "profile": "conformance", "target": "3.12", "min_python": "3.9"})
+    r = run_case(c, FakeAdapter(), script(tmp_path, "exit 0"), "3.15")
+    assert (r.profile, r.python_target) == ("conformance", "3.12")
+
+
+def test_conformance_profile_changes_invocation_only_for_that_profile() -> None:
+    from typing_dashboard.adapters import ALL_ADAPTERS
+
+    mypy = ALL_ADAPTERS["mypy"]
+    assert "deprecated" not in mypy.invocation("mypy", "3.15", "case.py", "baseline").args
+    assert "deprecated" in mypy.invocation("mypy", "3.15", "t.py", "conformance").args
+    ty = ALL_ADAPTERS["ty"]
+    assert "[rules]" not in ty.invocation("ty", "3.15", "case.py", "baseline").files["ty.toml"]
+    assert "single-overload" in ty.invocation("ty", "3.15", "t.py", "conformance").files["ty.toml"]

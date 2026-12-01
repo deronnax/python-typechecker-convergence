@@ -20,8 +20,10 @@ class Pyrefly(Adapter):
         "silently applies a laxer 'basic' preset that omits e.g. bad-assignment"
     )
 
-    def invocation(self, exe: str, python_version: str) -> Invocation:
-        cfg = f'python-version = "{python_version}"\nproject-includes = ["case.py"]\n'
+    conformance_error_severities = frozenset({"error", "warning"})
+
+    def invocation(self, exe: str, python_version: str, filename: str, profile: str) -> Invocation:
+        cfg = f'python-version = "{python_version}"\nproject-includes = ["{filename}"]\n'
         return Invocation([exe, "check", "--output-format", "json", "--config", "pyrefly.toml"], {"pyrefly.toml": cfg})
 
     def parse(self, stdout: str, stderr: str, exit_code: int) -> list[Diagnostic]:

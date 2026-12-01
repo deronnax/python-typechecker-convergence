@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import re
 
-from typing_dashboard.adapters.base import SOURCE_NAME, Adapter, Invocation, ParseError
+from typing_dashboard.adapters.base import Adapter, Invocation, ParseError
 from typing_dashboard.models import Diagnostic
 
 # Pyright reports `Type of "<expression>" is "<type>"`; the expression text may be arbitrary.
@@ -16,10 +16,11 @@ class Pyright(Adapter):
     display_name = "Pyright"
     homepage = "https://github.com/microsoft/pyright"
     executable = "pyright"
+    conformance_error_severities = frozenset({"error", "warning"})
     profile = 'typeCheckingMode = "standard" (pyright\'s default)'
 
-    def invocation(self, exe: str, python_version: str) -> Invocation:
-        cfg = {"pythonVersion": python_version, "typeCheckingMode": "standard", "include": [SOURCE_NAME]}
+    def invocation(self, exe: str, python_version: str, filename: str, profile: str) -> Invocation:
+        cfg = {"pythonVersion": python_version, "typeCheckingMode": "standard", "include": [filename]}
         return Invocation([exe, "--outputjson"], {"pyrightconfig.json": json.dumps(cfg)})
 
     def parse(self, stdout: str, stderr: str, exit_code: int) -> list[Diagnostic]:
