@@ -86,3 +86,43 @@ def test_history_page_renders_and_escapes(tmp_path: Path) -> None:
     assert "What changed between measurements" in page and "unexplained" in page
     assert "&lt;b&gt;x&lt;/b&gt;" in page and "<b>x</b>" not in page
     assert "not recorded yet" in page
+
+
+def test_version_banner_differences_are_not_upgrades() -> None:
+    a = _entry()
+    b = copy.deepcopy(a)
+    a["checkers"]["ty"] = "ty 0.0.115"
+    b["checkers"]["ty"] = "ty 0.0.115 (82a4d6828 2026-11-30)"  # same release, macOS banner
+    assert history.fingerprint(a) == history.fingerprint(b)
+    assert not history.diff(a, b).environment
+
+
+def test_helper_modules_are_part_of_the_case_inputs(tmp_path: Path) -> None:
+    import dataclasses
+    import shutil
+
+    corpus = load_corpus(ROOT / "corpus")
+    snap = Snapshot.from_dict(json.loads((ROOT / "snapshots/latest/results.json").read_text()))
+    case = next(c for c in corpus.cases if c.support)
+    run = next(r for r in snap.runs if r.case_id == case.id)
+    for name in case.support:
+        shutil.copy(case.path.parent / name, tmp_path / name)
+    moved = dataclasses.replace(case, path=tmp_path / case.path.name)
+    same = history._inputs_hash(run, moved)
+    assert same == history._inputs_hash(run, case)
+    helper = tmp_path / sorted(case.support)[0]
+    helper.write_bytes(helper.read_bytes() + b"\n# changed\n")
+    assert history._inputs_hash(run, moved) != same
+
+
+def test_entry_format_change_is_explained_not_blamed_on_cases() -> None:
+    a = _entry()
+    key = _first_run(a)
+    old = copy.deepcopy(a)
+    del old["format"]
+    old["runs"][key][2] = "formatone"
+    old["runs"][key][0] = "other"
+    t = history.diff(old, a)
+    assert any("entry format 1 → 2" in e for e in t.environment)
+    assert t.changes[0].cause != "case source changed"
+    assert history.fingerprint(old) != history.fingerprint(a)

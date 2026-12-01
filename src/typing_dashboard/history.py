@@ -25,11 +25,13 @@ from pathlib import Path
 from typing import Any
 
 from typing_dashboard.compare import compare_snapshot
-from typing_dashboard.corpus import Corpus
-from typing_dashboard.models import RunResult, Snapshot
+from typing_dashboard.corpus import Case, Corpus
+from typing_dashboard.models import RunResult, Snapshot, version_number
 from typing_dashboard.normalize import normalize_revealed
 
 HISTORY_SCHEMA = 1
+#: Format of an entry (missing = 1). 2: per-case input hashes include the case's helper modules.
+ENTRY_FORMAT = 2
 
 # Environment keys whose change makes *every* outcome incomparable (the measurement changed).
 _MEASUREMENT_KEYS = ("normalization_version", "python_target", "python_platform")
@@ -47,19 +49,30 @@ def _outcome_digest(run: RunResult) -> str:
     return _digest([run.status.value, diags])
 
 
+def _inputs_hash(run: RunResult, case: Case | None) -> str:
+    """The case program plus its helper modules: a change to either is a change of input."""
+    if case is None or not case.support:
+        return run.source_sha256[:10]
+    parts = [run.source_sha256] + [
+        hashlib.sha256((case.path.parent / name).read_bytes()).hexdigest() for name in sorted(case.support)
+    ]
+    return _digest(parts)[:10]
+
+
 def run_key(case_id: str, checker: str, profile: str) -> str:
     return f"{case_id}|{checker}|{profile}"
 
 
 def entry_from_snapshot(corpus: Corpus, snap: Snapshot) -> dict[str, Any]:
     comparisons = {c.case.id: c for c in compare_snapshot(corpus, snap)}
+    cases = {c.id: c for c in corpus.cases}
     runs: dict[str, list[str]] = {}
     for r in snap.runs:
         cmp = comparisons.get(r.case_id)
         exp = cmp.expectations.get(r.checker) if cmp else None
         verdict = "-" if exp is None else ("pass" if exp.met else "fail")
         runs[run_key(r.case_id, r.checker, r.profile)] = [
-            _outcome_digest(r), verdict, r.source_sha256[:10], _digest(r.config_files),
+            _outcome_digest(r), verdict, _inputs_hash(r, cases.get(r.case_id)), _digest(r.config_files),
         ]
     official_total: Counter[str] = Counter()
     official_pass: Counter[str] = Counter()
@@ -71,6 +84,7 @@ def entry_from_snapshot(corpus: Corpus, snap: Snapshot) -> dict[str, Any]:
             official_pass[ck] += e.met
     exploratory = [c for c in comparisons.values() if c.case.origin != "conformance" and c.status != "not-comparable"]
     return {
+        "format": ENTRY_FORMAT,
         "recorded_at": snap.created_at,
         "harness_version": snap.harness_version,
         "normalization_version": snap.normalization_version,
@@ -93,6 +107,8 @@ def entry_from_snapshot(corpus: Corpus, snap: Snapshot) -> dict[str, Any]:
 def fingerprint(entry: dict[str, Any]) -> str:
     """Identity of what was measured; excludes the timestamp and the host description."""
     keep = {k: v for k, v in entry.items() if k not in ("recorded_at", "host", "harness_version")}
+    keep["format"] = entry.get("format", 1)
+    keep["checkers"] = {n: version_number(v) for n, v in entry["checkers"].items()}
     return _digest(keep)
 
 
@@ -153,10 +169,13 @@ def diff(older: dict[str, Any], newer: dict[str, Any]) -> Transition:
             t.environment.append(f"{key}: {older.get(key)!r} → {newer.get(key)!r}")
     if older["corpus_revision"] != newer["corpus_revision"]:
         t.environment.append(f"corpus revision: {older['corpus_revision']} → {newer['corpus_revision']}")
+    f0, f1 = older.get("format", 1), newer.get("format", 1)
+    if f0 != f1:
+        t.environment.append(f"history entry format {f0} → {f1} (per-case input hashes now include helper modules; not a change of the cases)")
     upgraded: dict[str, str] = {}
     for name in sorted(set(older["checkers"]) | set(newer["checkers"])):
         a, b = older["checkers"].get(name), newer["checkers"].get(name)
-        if a != b:
+        if (a and version_number(a)) != (b and version_number(b)):
             t.environment.append(f"{name}: {a or 'absent'} → {b or 'absent'}")
             upgraded[name] = f"{name} {a or 'absent'} → {b or 'absent'}"
     for name in sorted(set(older.get("typeshed", {})) | set(newer.get("typeshed", {}))):
@@ -178,7 +197,7 @@ def diff(older: dict[str, Any], newer: dict[str, Any]) -> Transition:
         verdict = f"{v0}→{v1}" if v0 != v1 and "-" not in (v0, v1) else ""
         if measurement_changed:
             cause = "measurement settings changed (see environment)"
-        elif s0 != s1:
+        elif s0 != s1 and f0 == f1:
             cause = "case source changed"
         elif c0 != c1:
             cause = "checker configuration changed"

@@ -2,12 +2,23 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import asdict, dataclass, field
 from enum import StrEnum
 from typing import Any
 
 SCHEMA_VERSION = 1
 NORMALIZATION_VERSION = 1
+
+
+def version_number(text: str) -> str:
+    """``mypy 2.4.1 (compiled: yes)`` -> ``2.4.1``.
+
+    Version banners differ by tool and even by platform for the same release (ty prints its build
+    commit on macOS, not on Linux), so versions are compared by this number only.
+    """
+    m = re.search(r"\d+(?:\.\d+)+", text)
+    return m.group(0) if m else text
 
 
 class Status(StrEnum):

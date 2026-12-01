@@ -19,7 +19,6 @@ checker. Disagreements are categorised mechanically only when that can be verifi
 from __future__ import annotations
 
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -31,7 +30,7 @@ from typing import Any
 from typing_dashboard.adapters import ALL_ADAPTERS
 from typing_dashboard.compare import evaluate_expected, error_lines
 from typing_dashboard.corpus import Corpus
-from typing_dashboard.models import Diagnostic, Snapshot
+from typing_dashboard.models import Diagnostic, Snapshot, version_number
 from typing_dashboard.runner import run_all
 
 #: Checkers the official runner supports and that are also under test here.
@@ -123,8 +122,3 @@ def crosscheck(corpus: Corpus, checkout: Path, revision: str, checkers: list[str
             )
     return compare(corpus, snap, official, revision)
 
-
-def version_number(text: str) -> str:
-    """``mypy 2.4.1 (compiled: yes)`` -> ``2.4.1``; the formats of the two tools differ only around it."""
-    m = re.search(r"\d+(?:\.\d+)+", text)
-    return m.group(0) if m else text

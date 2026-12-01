@@ -31,7 +31,9 @@ Every CI run on `main` (push or weekly cron) records a compact fingerprint of it
 `history` branch, **only if something measured differs from the previous entry** (checker version, corpus revision,
 normalization version, target version/platform, or any run outcome). Per run, the entry stores a digest of the
 outcome (status, error/reveal lines and codes, normalized revealed types), the official-test automated verdict, and
-hashes of the case source and the checker configuration.
+hashes of the case's inputs (program and helper modules) and of the checker configuration. Checker versions
+are compared by version number only, because banners differ by platform for the same release (ty prints its build
+commit on macOS, not on Linux). Entries carry a `format`; a format change is shown as such and never blamed on the cases.
 
 Each transition is attributed to the *inputs that changed*, in a fixed order: changed measurement settings, then
 changed case source, then changed checker configuration, then an upgraded checker. An outcome that changed while
