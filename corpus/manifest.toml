@@ -1,0 +1,501 @@
+# Corpus manifest. One [[case]] per file in cases/<id>.py. See docs/adding-cases.md.
+
+[[case]]
+id = "generic_infer_literal"
+title = "Inferred return type of an identity function applied to a literal"
+description = "Does solving T from an int literal give int or Literal[42]? The spec does not say."
+area = "Generics"
+tags = ["inference", "literal"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/generics.html"]
+
+[[case]]
+id = "generic_bound_violation"
+title = "Argument violating a TypeVar upper bound"
+description = "Passing str where T is bounded by int must be rejected."
+area = "Generics"
+tags = ["bound"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/generics.html#type-variables-with-an-upper-bound"]
+expect = "complete"
+
+[[case]]
+id = "generic_constrained"
+title = "Constrained TypeVar solving"
+description = "A constrained TypeVar solves to exactly one of its constraints; a bool argument and a float argument are the interesting inputs."
+area = "Generics"
+tags = ["constraints"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/generics.html#type-variables-with-constraints"]
+
+[[case]]
+id = "generic_list_invariance"
+title = "list is invariant"
+description = "Assigning list[int] to list[float] must be rejected; Sequence[int] to Sequence[float] must be accepted."
+area = "Generics"
+tags = ["variance"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/generics.html#variance"]
+expect = "complete"
+
+[[case]]
+id = "generic_inferred_variance"
+title = "PEP 695 automatic variance inference"
+description = "Variance of class-scoped type parameters is inferred; a read-only box is covariant, a box with a mutable attribute is invariant."
+area = "Generics"
+tags = ["variance", "pep695"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/generics.html#variance-inference"]
+expect = "complete"
+
+[[case]]
+id = "generic_default_typevar"
+title = "TypeVar defaults (PEP 696)"
+description = "Omitted type arguments take the declared default; reveal what each checker reports."
+area = "Generics"
+tags = ["defaults", "pep696"]
+origin = "original"
+min_python = "3.13"
+spec = ["https://typing.python.org/en/latest/spec/generics.html#type-parameter-defaults"]
+
+[[case]]
+id = "overload_basic"
+title = "Basic overload resolution"
+description = "Each overload selects a distinct return type; a float argument matches none."
+area = "Overloads"
+tags = ["overload"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/overload.html"]
+
+[[case]]
+id = "overload_union_expansion"
+title = "Union argument expansion"
+description = "Calling overloads with int | str must expand the union and combine the results (the spec describes argument type expansion)."
+area = "Overloads"
+tags = ["overload", "union"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/overload.html#overload-call-evaluation"]
+
+[[case]]
+id = "overload_overlapping"
+title = "Overlapping overloads with incompatible returns"
+description = "int is a subtype of object but the returns differ; checkers disagree on whether the *definition* is an error."
+area = "Overloads"
+tags = ["overload", "consistency"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/overload.html#invalid-overload-definitions"]
+
+[[case]]
+id = "overload_missing_impl"
+title = "Overloads without implementation in a regular module"
+description = "A non-stub, non-protocol, non-abstract overload set without implementation."
+area = "Overloads"
+tags = ["overload"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/overload.html#overload-definitions"]
+
+[[case]]
+id = "narrow_isinstance_union"
+title = "isinstance narrowing of a union, both branches"
+description = "Basic narrowing; also narrowing a bool against int."
+area = "Narrowing"
+tags = ["isinstance"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/narrowing.html"]
+
+[[case]]
+id = "narrow_literal_equality"
+title = "Narrowing a Literal union with =="
+description = "Equality narrowing of Literal types is not required by the narrowing spec section; behavior differs by design."
+area = "Narrowing"
+tags = ["literal", "equality"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/narrowing.html"]
+
+[[case]]
+id = "narrow_truthiness"
+title = "Truthiness narrowing"
+description = "Narrowing Optional and str|None by truthiness."
+area = "Narrowing"
+tags = ["truthiness"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/narrowing.html"]
+
+[[case]]
+id = "narrow_tuple_length"
+title = "Narrowing tuple unions by len()"
+description = "Tuples of different fixed length distinguished by len(t) == n."
+area = "Narrowing"
+tags = ["tuple", "len"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/narrowing.html"]
+
+[[case]]
+id = "narrow_callable"
+title = "callable() narrowing"
+description = "callable(x) on a union of a function type and a non-callable."
+area = "Narrowing"
+tags = ["callable"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/narrowing.html"]
+
+[[case]]
+id = "narrow_match_exhaustive"
+title = "match statement exhaustiveness with assert_never"
+description = "Exhaustive match over a union followed by assert_never; plus a non-exhaustive match which must be rejected by the assert_never call."
+area = "Narrowing"
+tags = ["match", "assert_never"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/narrowing.html"]
+
+[[case]]
+id = "narrow_enum_exhaustive"
+title = "Enum member narrowing"
+description = "Narrowing an enum by identity checks, ending with assert_never."
+area = "Narrowing"
+tags = ["enum", "assert_never"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/enums.html"]
+
+[[case]]
+id = "narrow_walrus_and_in"
+title = "Narrowing via walrus and `in` containment"
+description = "Optional narrowing through an assignment expression and through `in` against a list of known types."
+area = "Narrowing"
+tags = ["walrus", "in"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/narrowing.html"]
+
+[[case]]
+id = "literal_container_inference"
+title = "Inferred types of container and tuple displays"
+description = "Inference of list, dict, set and tuple displays holding literals. Entirely implementation-defined."
+area = "Literals and unions"
+tags = ["inference", "literal"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/literal.html"]
+
+[[case]]
+id = "literal_final_variable"
+title = "Final variables initialized with literals"
+description = "Reveal type of Final names and of module-level constants."
+area = "Literals and unions"
+tags = ["final", "literal"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/qualifiers.html#final"]
+
+[[case]]
+id = "literal_arithmetic"
+title = "Operations on literal operands"
+description = "Whether `Literal[1] + Literal[2]` is folded is unspecified."
+area = "Literals and unions"
+tags = ["literal", "operators"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/literal.html"]
+
+[[case]]
+id = "infer_empty_collection"
+title = "Empty collection without annotation"
+description = "`x = []` with no later usage; mypy requires an annotation, others infer list[Unknown]-like types."
+area = "Literals and unions"
+tags = ["inference", "partial-types"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/generics.html"]
+
+[[case]]
+id = "protocol_missing_member"
+title = "Class lacking a protocol member"
+description = "A class missing a required protocol method is not compatible."
+area = "Protocols"
+tags = ["protocol"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/protocol.html"]
+expect = "complete"
+
+[[case]]
+id = "protocol_attribute_vs_property"
+title = "Mutable protocol attribute satisfied by a read-only property"
+description = "A protocol attribute `x: int` is mutable; a property without setter does not satisfy it, but a frozen dataclass / property for a read-only protocol property does."
+area = "Protocols"
+tags = ["protocol", "property"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/protocol.html#protocol-members"]
+
+[[case]]
+id = "protocol_callback_names"
+title = "Callback protocol and parameter names"
+description = "A callback protocol `__call__(self, x: int)` against functions whose parameter is named differently or is positional-only."
+area = "Protocols"
+tags = ["protocol", "callable"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/callables.html#callback-protocols"]
+
+[[case]]
+id = "protocol_runtime_isinstance"
+title = "isinstance with a non-runtime-checkable protocol"
+description = "The spec says isinstance requires @runtime_checkable; checkers differ in whether they report it and how they narrow."
+area = "Protocols"
+tags = ["protocol", "isinstance"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/protocol.html#runtime-checkable-decorator-and-narrowing-types-by-isinstance"]
+
+[[case]]
+id = "callable_default_and_kwargs"
+title = "Callable compatibility with extra defaulted and variadic parameters"
+description = "Callable[[int], int] receiving functions with extra optional parameters, *args, and a missing parameter."
+area = "Protocols"
+tags = ["callable"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/callables.html"]
+
+[[case]]
+id = "typeddict_totality"
+title = "Missing and unknown keys in a TypedDict display"
+description = "Missing a required key and adding an undeclared key must be rejected."
+area = "TypedDict"
+tags = ["typeddict"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/typeddict.html"]
+expect = "complete"
+
+[[case]]
+id = "typeddict_in_narrowing"
+title = "`in` narrowing of a NotRequired key"
+description = "Accessing a NotRequired key before and after an `in` check."
+area = "TypedDict"
+tags = ["typeddict", "narrowing"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/typeddict.html"]
+
+[[case]]
+id = "typeddict_readonly"
+title = "ReadOnly items (PEP 705)"
+description = "Assigning to a ReadOnly item must be rejected."
+area = "TypedDict"
+tags = ["typeddict", "readonly"]
+origin = "original"
+min_python = "3.13"
+spec = ["https://typing.python.org/en/latest/spec/typeddict.html#read-only-items"]
+expect = "complete"
+
+[[case]]
+id = "typeddict_unpack_kwargs"
+title = "Unpack[TypedDict] for **kwargs"
+description = "Calls to a function whose **kwargs is typed via Unpack[TypedDict], with missing, extra and ill-typed keywords."
+area = "TypedDict"
+tags = ["typeddict", "kwargs"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/callables.html#unpack-for-keyword-arguments"]
+
+[[case]]
+id = "typeddict_structural_assign"
+title = "Structural compatibility between TypedDicts"
+description = "A TypedDict with extra keys is a subtype of one with fewer; mutability and NotRequired interplay is asymmetric."
+area = "TypedDict"
+tags = ["typeddict", "subtyping"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/typeddict.html#assignability"]
+
+[[case]]
+id = "decorator_untyped"
+title = "Decorator without annotations"
+description = "The type of a function wrapped by an unannotated decorator. Checkers treat unannotated decorators very differently."
+area = "Decorators and ParamSpec"
+tags = ["decorator", "inference"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/callables.html"]
+
+[[case]]
+id = "paramspec_decorator"
+title = "ParamSpec-preserving decorator"
+description = "A decorator preserving the wrapped signature; calling with bad arguments must be rejected."
+area = "Decorators and ParamSpec"
+tags = ["paramspec", "decorator"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/generics.html#paramspec"]
+expect = "complete"
+
+[[case]]
+id = "paramspec_concatenate"
+title = "Concatenate injecting a first argument"
+description = "A decorator that supplies the first argument and removes it from the signature."
+area = "Decorators and ParamSpec"
+tags = ["paramspec", "concatenate"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/generics.html#concatenate"]
+
+[[case]]
+id = "typevartuple_basic"
+title = "TypeVarTuple capture and unpacking"
+description = "Capturing a heterogeneous argument list and returning it as a tuple."
+area = "Decorators and ParamSpec"
+tags = ["typevartuple"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/generics.html#typevartuple"]
+
+[[case]]
+id = "alias_recursive_json"
+title = "Recursive type alias (JSON)"
+description = "A recursive `type` alias used with a valid and an invalid value."
+area = "Aliases and newer syntax"
+tags = ["alias", "recursive"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/aliases.html#recursive-type-aliases"]
+expect = "complete"
+
+[[case]]
+id = "alias_implicit_value"
+title = "Value-level type of implicit and explicit aliases"
+description = "What expression type do aliases have when used as values? Implementation-defined."
+area = "Aliases and newer syntax"
+tags = ["alias", "inference"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/aliases.html"]
+
+[[case]]
+id = "alias_type_statement_generic"
+title = "Generic `type` statement alias specialization"
+description = "Specializing a generic alias with too many / too few arguments."
+area = "Aliases and newer syntax"
+tags = ["alias", "generic"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/aliases.html"]
+
+[[case]]
+id = "newtype_misuse"
+title = "NewType over a union and subclass behavior"
+description = "NewType of a non-class type and use as a base; mixing NewType with its base."
+area = "Aliases and newer syntax"
+tags = ["newtype"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/aliases.html#newtype"]
+
+[[case]]
+id = "typeguard_basic"
+title = "TypeGuard (non-strict) narrowing"
+description = "TypeGuard narrows only in the positive branch."
+area = "Special forms"
+tags = ["typeguard"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/narrowing.html#typeguard"]
+
+[[case]]
+id = "typeis_narrowing"
+title = "TypeIs narrowing in both branches"
+description = "TypeIs narrows both positive and negative branches; the return type must be consistent with the narrowed type."
+area = "Special forms"
+tags = ["typeis"]
+origin = "original"
+min_python = "3.13"
+spec = ["https://typing.python.org/en/latest/spec/narrowing.html#typeis"]
+
+[[case]]
+id = "self_type_subclass"
+title = "Self return type through inheritance"
+description = "A method returning Self yields the subclass type when called on a subclass."
+area = "Special forms"
+tags = ["self"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/generics.html#self"]
+expect = "complete"
+
+[[case]]
+id = "final_reassign"
+title = "Reassigning a Final name and overriding a final method"
+description = "Reassigning Final and overriding a @final method must both be rejected."
+area = "Special forms"
+tags = ["final"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/qualifiers.html#final"]
+expect = "complete"
+
+[[case]]
+id = "override_incompatible"
+title = "Incompatible method override (Liskov)"
+description = "Narrowing a parameter type or widening nothing in an override. Checks are optional in the spec; checker policy differs."
+area = "Special forms"
+tags = ["override", "lsp"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/class-compat.html"]
+
+[[case]]
+id = "dataclass_field_order"
+title = "Dataclass field ordering and frozen assignment"
+description = "A non-default field after a default field, and assignment to a frozen dataclass attribute."
+area = "Special forms"
+tags = ["dataclass"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/dataclasses.html"]
+
+[[case]]
+id = "abstract_instantiation"
+title = "Instantiating an abstract class"
+description = "Instantiation of an ABC with unimplemented abstract methods, and of a Protocol class directly."
+area = "Special forms"
+tags = ["abc", "protocol"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/protocol.html"]
+
+[[case]]
+id = "optional_member_access"
+title = "Attribute access on Optional, plus unannotated function bodies"
+description = "Optional member access inside an annotated function, and inside an unannotated function (which mypy skips by default)."
+area = "Narrowing"
+tags = ["optional", "untyped-defs"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/narrowing.html"]
+
+[[case]]
+id = "generic_protocol_solving"
+title = "Solving a TypeVar through a protocol"
+description = "A function taking a generic protocol is called with a class implementing it, with and without ambiguity."
+area = "Generics"
+tags = ["protocol", "generics", "inference"]
+origin = "original"
+min_python = "3.12"
+spec = ["https://typing.python.org/en/latest/spec/protocol.html#generic-protocols"]

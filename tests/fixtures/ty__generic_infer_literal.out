@@ -1,0 +1,59 @@
+[
+  {
+    "check_name": "revealed-type",
+    "description": "revealed-type: Revealed type: `Literal[42]`",
+    "severity": "info",
+    "fingerprint": "36432128469c3d25",
+    "location": {
+      "path": "case.py",
+      "positions": {
+        "begin": {
+          "line": 8,
+          "column": 13
+        },
+        "end": {
+          "line": 8,
+          "column": 25
+        }
+      }
+    }
+  },
+  {
+    "check_name": "revealed-type",
+    "description": "revealed-type: Revealed type: `Literal[\"a\"]`",
+    "severity": "info",
+    "fingerprint": "65cfeb4456257801",
+    "location": {
+      "path": "case.py",
+      "positions": {
+        "begin": {
+          "line": 9,
+          "column": 13
+        },
+        "end": {
+          "line": 9,
+          "column": 26
+        }
+      }
+    }
+  },
+  {
+    "check_name": "revealed-type",
+    "description": "revealed-type: Revealed type: `list[int]`",
+    "severity": "info",
+    "fingerprint": "58682a65cdcb0a80",
+    "location": {
+      "path": "case.py",
+      "positions": {
+        "begin": {
+          "line": 10,
+          "column": 13
+        },
+        "end": {
+          "line": 10,
+          "column": 29
+        }
+      }
+    }
+  }
+]

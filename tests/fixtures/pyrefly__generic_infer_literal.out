@@ -1,0 +1,40 @@
+{
+  "errors": [
+    {
+      "line": 8,
+      "column": 12,
+      "stop_line": 8,
+      "stop_column": 26,
+      "path": "case.py",
+      "code": -2,
+      "name": "reveal-type",
+      "description": "revealed type: int",
+      "concise_description": "revealed type: int",
+      "severity": "info"
+    },
+    {
+      "line": 9,
+      "column": 12,
+      "stop_line": 9,
+      "stop_column": 27,
+      "path": "case.py",
+      "code": -2,
+      "name": "reveal-type",
+      "description": "revealed type: str",
+      "concise_description": "revealed type: str",
+      "severity": "info"
+    },
+    {
+      "line": 10,
+      "column": 12,
+      "stop_line": 10,
+      "stop_column": 30,
+      "path": "case.py",
+      "code": -2,
+      "name": "reveal-type",
+      "description": "revealed type: list[int]",
+      "concise_description": "revealed type: list[int]",
+      "severity": "info"
+    }
+  ]
+}

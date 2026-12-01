@@ -1,0 +1,21 @@
+[
+  {
+    "check_name": "invalid-argument-type",
+    "description": "invalid-argument-type: Argument to function `double` is incorrect: Argument type `Literal[\"s\"]` does not satisfy upper bound `int` of type variable `T`",
+    "severity": "major",
+    "fingerprint": "5d0a3fa435f71b6a",
+    "location": {
+      "path": "case.py",
+      "positions": {
+        "begin": {
+          "line": 6,
+          "column": 8
+        },
+        "end": {
+          "line": 6,
+          "column": 11
+        }
+      }
+    }
+  }
+]

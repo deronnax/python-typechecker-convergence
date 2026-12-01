@@ -1,0 +1,3593 @@
+{
+ "source": "https://github.com/python/typing/tree/main/conformance/results",
+ "upstream_revision": "07c1001873e9a105a47a23cf6f0d0db1c7b42252",
+ "upstream_date": "2026-11-23T08:11:45Z",
+ "checkers": {
+  "mypy": {
+   "version": "mypy 2.4.0",
+   "counts": {
+    "Partial": 55,
+    "Pass": 79,
+    "Unsupported": 8,
+    "Not scored": 4
+   },
+   "automated": {
+    "Fail": 63,
+    "Pass": 83
+   },
+   "tests": {
+    "aliases_explicit": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "aliases_implicit": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "aliases_newtype": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "aliases_recursive": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "aliases_type_statement": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "aliases_typealiastype": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "aliases_variance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "annotations_coroutines": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "annotations_forward_refs": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "annotations_future_import": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "annotations_generators": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "annotations_methods": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "annotations_typeexpr": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "callables_annotation": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "callables_kwargs": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "callables_protocol": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "callables_subtyping": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "classes_classvar": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "classes_override": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "constructors_call_init": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "constructors_call_metaclass": {
+     "conformant": "Unsupported",
+     "automated": "Fail"
+    },
+    "constructors_call_new": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "constructors_call_type": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "constructors_callable": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "constructors_consistency": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_descriptors": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_final": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "dataclasses_frozen": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_hash": {
+     "conformant": "Unsupported",
+     "automated": "Fail"
+    },
+    "dataclasses_inheritance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_kwonly": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_match_args": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_order": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_postinit": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_slots": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "dataclasses_transform_class": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_converter": {
+     "conformant": "Unsupported",
+     "automated": "Fail"
+    },
+    "dataclasses_transform_field": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "dataclasses_transform_func": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "dataclasses_transform_meta": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_usage": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_assert_type": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_cast": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_deprecated": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_disjoint_base": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_no_type_check": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "directives_reveal_type": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_type_checking": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_type_ignore": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "directives_type_ignore_file1": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_type_ignore_file2": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_version_platform": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "enums_behaviors": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "enums_definition": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "enums_expansion": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "enums_member_names": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "enums_member_values": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "enums_members": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "exceptions_context_managers": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_base_class": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "generics_basic": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_defaults": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "generics_defaults_referential": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "generics_defaults_specialization": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_mixed_variance_inference": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_paramspec_basic": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_paramspec_components": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_paramspec_semantics": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_paramspec_specialization": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_paramspec_variance": {
+     "conformant": "Unsupported",
+     "automated": "Fail"
+    },
+    "generics_scoping": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_advanced": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "generics_self_attributes": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_self_basic": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_self_protocols": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_self_usage": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_syntax_compatibility": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_syntax_declarations": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "generics_syntax_infer_variance": {
+     "conformant": "Unsupported",
+     "automated": "Fail"
+    },
+    "generics_syntax_scoping": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "generics_type_erasure": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "generics_typevartuple_args": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "generics_typevartuple_basic": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "generics_typevartuple_callable": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_concat": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_overloads": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_specialization": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "generics_typevartuple_unpack": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_variance": {
+     "conformant": "Unsupported",
+     "automated": "Fail"
+    },
+    "generics_upper_bound": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "generics_variance": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "generics_variance_inference": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "historical_positional": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "literals_interactions": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "literals_literalstring": {
+     "conformant": "Unsupported",
+     "automated": "Fail"
+    },
+    "literals_parameterizations": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "literals_semantics": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "namedtuples_define_class": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "namedtuples_define_functional": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "namedtuples_type_compat": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "namedtuples_usage": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "narrowing_typeguard": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "narrowing_typeis": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "overloads_basic": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "overloads_consistency": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "overloads_definitions": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "overloads_definitions_stub": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "overloads_evaluation": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "protocols_class_objects": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_definition": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "protocols_explicit": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_generic": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_merging": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_modules": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_recursive": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_runtime_checkable": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "protocols_self": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_subtyping": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_variance": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "qualifiers_annotated": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "qualifiers_final_annotation": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "qualifiers_final_decorator": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_any": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_never": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_none": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_promotions": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_sentinels": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "specialtypes_type": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "tuples_type_compat": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "tuples_type_form": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "tuples_unpacked": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "typeddicts_alt_syntax": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_class_syntax": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "typeddicts_extra_items": {
+     "conformant": "Unsupported",
+     "automated": "Fail"
+    },
+    "typeddicts_final": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_inheritance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_operations": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_consistency": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_inheritance": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "typeddicts_readonly_kwargs": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_update": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "typeddicts_required": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_type_consistency": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_usage": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeforms_typeform": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    }
+   }
+  },
+  "pycroscope": {
+   "version": "pycroscope 0.5.0",
+   "counts": {
+    "Not scored": 133,
+    "Partial": 12,
+    "Unsupported": 1
+   },
+   "automated": {
+    "Pass": 133,
+    "Fail": 13
+   },
+   "tests": {
+    "aliases_explicit": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_implicit": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "aliases_newtype": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_recursive": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_type_statement": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "aliases_typealiastype": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "annotations_coroutines": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "annotations_forward_refs": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "annotations_future_import": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "annotations_generators": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "annotations_methods": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "annotations_typeexpr": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "callables_annotation": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "callables_kwargs": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "callables_protocol": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "callables_subtyping": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "classes_classvar": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "classes_override": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "constructors_call_init": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "constructors_call_metaclass": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "constructors_call_new": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "constructors_call_type": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "constructors_callable": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "constructors_consistency": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_descriptors": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_final": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_frozen": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_hash": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_inheritance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_kwonly": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_match_args": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_order": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_postinit": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_slots": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_class": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_converter": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_field": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_func": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_meta": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_usage": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_assert_type": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_cast": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_deprecated": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_disjoint_base": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_no_type_check": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_reveal_type": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_type_checking": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_type_ignore": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_type_ignore_file1": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_type_ignore_file2": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_version_platform": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_behaviors": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_definition": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_expansion": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_member_names": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_member_values": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_members": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "exceptions_context_managers": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_base_class": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_basic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_defaults": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_defaults_referential": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_defaults_specialization": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_mixed_variance_inference": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_paramspec_basic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_paramspec_components": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_paramspec_semantics": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_paramspec_specialization": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_paramspec_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_scoping": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_advanced": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_attributes": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_basic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_protocols": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_usage": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_syntax_compatibility": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_syntax_declarations": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_syntax_infer_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_syntax_scoping": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_type_erasure": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_args": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_basic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_callable": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_concat": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_overloads": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_specialization": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_unpack": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_upper_bound": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_variance_inference": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "historical_positional": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "literals_interactions": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "literals_literalstring": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "literals_parameterizations": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "literals_semantics": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "namedtuples_define_class": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "namedtuples_define_functional": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "namedtuples_type_compat": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "namedtuples_usage": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "narrowing_typeguard": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "narrowing_typeis": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "overloads_basic": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "overloads_consistency": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "overloads_definitions": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "overloads_definitions_stub": {
+     "conformant": "Unsupported",
+     "automated": "Fail"
+    },
+    "overloads_evaluation": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_class_objects": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "protocols_definition": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_explicit": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_generic": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "protocols_merging": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_modules": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_recursive": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_runtime_checkable": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_self": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_subtyping": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "qualifiers_annotated": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "qualifiers_final_annotation": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "qualifiers_final_decorator": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "specialtypes_any": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "specialtypes_never": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "specialtypes_none": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "specialtypes_promotions": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "specialtypes_sentinels": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "specialtypes_type": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "tuples_type_compat": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "tuples_type_form": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "tuples_unpacked": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_alt_syntax": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_class_syntax": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_extra_items": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_final": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_inheritance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_operations": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_consistency": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_inheritance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_kwargs": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_update": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_required": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_type_consistency": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_usage": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeforms_typeform": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    }
+   }
+  },
+  "pyrefly": {
+   "version": "pyrefly 1.5.0",
+   "counts": {
+    "Pass": 135,
+    "Not scored": 11
+   },
+   "automated": {
+    "Pass": 146
+   },
+   "tests": {
+    "aliases_explicit": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "aliases_implicit": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_newtype": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "aliases_recursive": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "aliases_type_statement": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "aliases_typealiastype": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "aliases_variance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "annotations_coroutines": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "annotations_forward_refs": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "annotations_future_import": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "annotations_generators": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "annotations_methods": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "annotations_typeexpr": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "callables_annotation": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "callables_kwargs": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "callables_protocol": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "callables_subtyping": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "classes_classvar": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "classes_override": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "constructors_call_init": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "constructors_call_metaclass": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "constructors_call_new": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "constructors_call_type": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "constructors_callable": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "constructors_consistency": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_descriptors": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_final": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_frozen": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_hash": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_inheritance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_kwonly": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_match_args": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_order": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_postinit": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_slots": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_class": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_converter": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_field": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_func": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_meta": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_usage": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_assert_type": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_cast": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_deprecated": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_disjoint_base": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_no_type_check": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_reveal_type": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_type_checking": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_type_ignore": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_type_ignore_file1": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_type_ignore_file2": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_version_platform": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "enums_behaviors": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "enums_definition": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "enums_expansion": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "enums_member_names": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "enums_member_values": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "enums_members": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "exceptions_context_managers": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_base_class": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_basic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_defaults": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_defaults_referential": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_defaults_specialization": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_mixed_variance_inference": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_paramspec_basic": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_paramspec_components": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_paramspec_semantics": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_paramspec_specialization": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_paramspec_variance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_scoping": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_self_advanced": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_self_attributes": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_self_basic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_protocols": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_self_usage": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_syntax_compatibility": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_syntax_declarations": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_syntax_infer_variance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_syntax_scoping": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_type_erasure": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_args": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_basic": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_callable": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_concat": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_overloads": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_specialization": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_unpack": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_variance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_upper_bound": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_variance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_variance_inference": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "historical_positional": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "literals_interactions": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "literals_literalstring": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "literals_parameterizations": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "literals_semantics": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "namedtuples_define_class": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "namedtuples_define_functional": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "namedtuples_type_compat": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "namedtuples_usage": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "narrowing_typeguard": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "narrowing_typeis": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "overloads_basic": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "overloads_consistency": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "overloads_definitions": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "overloads_definitions_stub": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "overloads_evaluation": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_class_objects": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_definition": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_explicit": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_generic": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_merging": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_modules": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_recursive": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_runtime_checkable": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_self": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_subtyping": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_variance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "qualifiers_annotated": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "qualifiers_final_annotation": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "qualifiers_final_decorator": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_any": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_never": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_none": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_promotions": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_sentinels": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_type": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "tuples_type_compat": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "tuples_type_form": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "tuples_unpacked": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_alt_syntax": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_class_syntax": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_extra_items": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_final": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_inheritance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_operations": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_consistency": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_inheritance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_kwargs": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_update": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_required": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_type_consistency": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_usage": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeforms_typeform": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    }
+   }
+  },
+  "pyright": {
+   "version": "pyright 1.1.414",
+   "counts": {
+    "Pass": 127,
+    "Partial": 5,
+    "Not scored": 11,
+    "Unsupported": 3
+   },
+   "automated": {
+    "Pass": 138,
+    "Fail": 8
+   },
+   "tests": {
+    "aliases_explicit": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "aliases_implicit": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "aliases_newtype": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "aliases_recursive": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "aliases_type_statement": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "aliases_typealiastype": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "aliases_variance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "annotations_coroutines": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "annotations_forward_refs": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "annotations_future_import": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "annotations_generators": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "annotations_methods": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "annotations_typeexpr": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "callables_annotation": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "callables_kwargs": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "callables_protocol": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "callables_subtyping": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "classes_classvar": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "classes_override": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "constructors_call_init": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "constructors_call_metaclass": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "constructors_call_new": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "constructors_call_type": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "constructors_callable": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "constructors_consistency": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_descriptors": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_final": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_frozen": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_hash": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_inheritance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_kwonly": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_match_args": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_order": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_postinit": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_slots": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_class": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_converter": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_field": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_func": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_meta": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_usage": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_assert_type": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_cast": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_deprecated": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_disjoint_base": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_no_type_check": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_reveal_type": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_type_checking": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_type_ignore": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_type_ignore_file1": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_type_ignore_file2": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_version_platform": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "enums_behaviors": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "enums_definition": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "enums_expansion": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_member_names": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "enums_member_values": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "enums_members": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "exceptions_context_managers": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_base_class": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_basic": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_defaults": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_defaults_referential": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_defaults_specialization": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_mixed_variance_inference": {
+     "conformant": "Unsupported",
+     "automated": "Fail"
+    },
+    "generics_paramspec_basic": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_paramspec_components": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_paramspec_semantics": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_paramspec_specialization": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_paramspec_variance": {
+     "conformant": "Unsupported",
+     "automated": "Fail"
+    },
+    "generics_scoping": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_self_advanced": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_self_attributes": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_self_basic": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_self_protocols": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_self_usage": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_syntax_compatibility": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_syntax_declarations": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_syntax_infer_variance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_syntax_scoping": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_type_erasure": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_args": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_basic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_callable": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_concat": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_overloads": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_specialization": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_unpack": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_variance": {
+     "conformant": "Unsupported",
+     "automated": "Fail"
+    },
+    "generics_upper_bound": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_variance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_variance_inference": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "historical_positional": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "literals_interactions": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "literals_literalstring": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "literals_parameterizations": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "literals_semantics": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "namedtuples_define_class": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "namedtuples_define_functional": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "namedtuples_type_compat": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "namedtuples_usage": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "narrowing_typeguard": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "narrowing_typeis": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "overloads_basic": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "overloads_consistency": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "overloads_definitions": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "overloads_definitions_stub": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "overloads_evaluation": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_class_objects": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_definition": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_explicit": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_generic": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_merging": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_modules": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_recursive": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_runtime_checkable": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_self": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_subtyping": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "protocols_variance": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "qualifiers_annotated": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "qualifiers_final_annotation": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "qualifiers_final_decorator": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_any": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_never": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_none": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_promotions": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_sentinels": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "specialtypes_type": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "tuples_type_compat": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "tuples_type_form": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "tuples_unpacked": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_alt_syntax": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_class_syntax": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_extra_items": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_final": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_inheritance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_operations": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_consistency": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_inheritance": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_kwargs": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_update": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_required": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_type_consistency": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_usage": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeforms_typeform": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    }
+   }
+  },
+  "ty": {
+   "version": "ty 0.0.108",
+   "counts": {
+    "Not scored": 132,
+    "Partial": 8,
+    "Pass": 6
+   },
+   "automated": {
+    "Pass": 138,
+    "Fail": 8
+   },
+   "tests": {
+    "aliases_explicit": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_implicit": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_newtype": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_recursive": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_type_statement": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_typealiastype": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "annotations_coroutines": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "annotations_forward_refs": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "annotations_future_import": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "annotations_generators": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "annotations_methods": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "annotations_typeexpr": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "callables_annotation": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "callables_kwargs": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "callables_protocol": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "callables_subtyping": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "classes_classvar": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "classes_override": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "constructors_call_init": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "constructors_call_metaclass": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "constructors_call_new": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "constructors_call_type": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "constructors_callable": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "constructors_consistency": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_descriptors": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_final": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_frozen": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_hash": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_inheritance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_kwonly": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_match_args": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_order": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_postinit": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_slots": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_class": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_converter": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_field": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_func": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_meta": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_usage": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_assert_type": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_cast": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_deprecated": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_disjoint_base": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "directives_no_type_check": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_reveal_type": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_type_checking": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_type_ignore": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_type_ignore_file1": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_type_ignore_file2": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_version_platform": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_behaviors": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_definition": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_expansion": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_member_names": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_member_values": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_members": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "exceptions_context_managers": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_base_class": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_basic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_defaults": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_defaults_referential": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_defaults_specialization": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_mixed_variance_inference": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_paramspec_basic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_paramspec_components": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_paramspec_semantics": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_paramspec_specialization": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_paramspec_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_scoping": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_advanced": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_attributes": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_basic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_protocols": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_usage": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_syntax_compatibility": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_syntax_declarations": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_syntax_infer_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_syntax_scoping": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_type_erasure": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_args": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_basic": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_callable": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_concat": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_overloads": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_specialization": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_unpack": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_upper_bound": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_variance_inference": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "historical_positional": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "literals_interactions": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "literals_literalstring": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "literals_parameterizations": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "literals_semantics": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "namedtuples_define_class": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "namedtuples_define_functional": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "namedtuples_type_compat": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "namedtuples_usage": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "narrowing_typeguard": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "narrowing_typeis": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "overloads_basic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "overloads_consistency": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "overloads_definitions": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "overloads_definitions_stub": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "overloads_evaluation": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_class_objects": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "protocols_definition": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_explicit": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "protocols_generic": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "protocols_merging": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_modules": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_recursive": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "protocols_runtime_checkable": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "protocols_self": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_subtyping": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "qualifiers_annotated": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "qualifiers_final_annotation": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "qualifiers_final_decorator": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "specialtypes_any": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "specialtypes_never": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "specialtypes_none": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "specialtypes_promotions": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "specialtypes_sentinels": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_type": {
+     "conformant": "Partial",
+     "automated": "Fail"
+    },
+    "tuples_type_compat": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "tuples_type_form": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "tuples_unpacked": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_alt_syntax": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_class_syntax": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "typeddicts_extra_items": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_final": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_inheritance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_operations": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_consistency": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_inheritance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_kwargs": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_update": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_required": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_type_consistency": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_usage": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeforms_typeform": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    }
+   }
+  },
+  "zuban": {
+   "version": "zuban 0.10.2",
+   "counts": {
+    "Not scored": 142,
+    "Pass": 4
+   },
+   "automated": {
+    "Pass": 146
+   },
+   "tests": {
+    "aliases_explicit": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_implicit": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_newtype": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_recursive": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_type_statement": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_typealiastype": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "aliases_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "annotations_coroutines": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "annotations_forward_refs": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "annotations_future_import": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "annotations_generators": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "annotations_methods": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "annotations_typeexpr": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "callables_annotation": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "callables_kwargs": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "callables_protocol": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "callables_subtyping": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "classes_classvar": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "classes_override": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "constructors_call_init": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "constructors_call_metaclass": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "constructors_call_new": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "constructors_call_type": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "constructors_callable": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "constructors_consistency": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_descriptors": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_final": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_frozen": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_hash": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "dataclasses_inheritance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_kwonly": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_match_args": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_order": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_postinit": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_slots": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_class": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_converter": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_field": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_func": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_transform_meta": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "dataclasses_usage": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_assert_type": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_cast": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_deprecated": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_disjoint_base": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_no_type_check": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_reveal_type": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_type_checking": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_type_ignore": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_type_ignore_file1": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_type_ignore_file2": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "directives_version_platform": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_behaviors": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_definition": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_expansion": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_member_names": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_member_values": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "enums_members": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "exceptions_context_managers": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_base_class": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_basic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_defaults": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_defaults_referential": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_defaults_specialization": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_mixed_variance_inference": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_paramspec_basic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_paramspec_components": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_paramspec_semantics": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_paramspec_specialization": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_paramspec_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_scoping": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_advanced": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_attributes": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_basic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_protocols": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_self_usage": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_syntax_compatibility": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_syntax_declarations": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_syntax_infer_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_syntax_scoping": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_type_erasure": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_args": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_basic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_callable": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_concat": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_overloads": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_specialization": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_unpack": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_typevartuple_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_upper_bound": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "generics_variance_inference": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "historical_positional": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "literals_interactions": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "literals_literalstring": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "literals_parameterizations": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "literals_semantics": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "namedtuples_define_class": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "namedtuples_define_functional": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "namedtuples_type_compat": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "namedtuples_usage": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "narrowing_typeguard": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "narrowing_typeis": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "overloads_basic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "overloads_consistency": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "overloads_definitions": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "overloads_definitions_stub": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "overloads_evaluation": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_class_objects": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_definition": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_explicit": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_generic": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_merging": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_modules": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_recursive": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_runtime_checkable": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_self": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_subtyping": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "protocols_variance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "qualifiers_annotated": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "qualifiers_final_annotation": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "qualifiers_final_decorator": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "specialtypes_any": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "specialtypes_never": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "specialtypes_none": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "specialtypes_promotions": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "specialtypes_sentinels": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    },
+    "specialtypes_type": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "tuples_type_compat": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "tuples_type_form": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "tuples_unpacked": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_alt_syntax": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_class_syntax": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_extra_items": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_final": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_inheritance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_operations": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_consistency": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_inheritance": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_kwargs": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_readonly_update": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_required": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_type_consistency": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeddicts_usage": {
+     "conformant": "Not scored",
+     "automated": "Pass"
+    },
+    "typeforms_typeform": {
+     "conformant": "Pass",
+     "automated": "Pass"
+    }
+   }
+  }
+ }
+}

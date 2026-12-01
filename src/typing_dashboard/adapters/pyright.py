@@ -1,0 +1,47 @@
+from __future__ import annotations
+
+import json
+import re
+
+from typing_dashboard.adapters.base import SOURCE_NAME, Adapter, Invocation, ParseError
+from typing_dashboard.models import Diagnostic
+
+# Pyright reports `Type of "<expression>" is "<type>"`; the expression text may be arbitrary.
+_REVEAL = re.compile(r'^Type of "(?:.|\n)*?" is "((?:.|\n)*)"$')
+_SEVERITY = {"error": "error", "warning": "warning", "information": "information"}
+
+
+class Pyright(Adapter):
+    name = "pyright"
+    display_name = "Pyright"
+    homepage = "https://github.com/microsoft/pyright"
+    executable = "pyright"
+    profile = 'typeCheckingMode = "standard" (pyright\'s default)'
+
+    def invocation(self, exe: str, python_version: str) -> Invocation:
+        cfg = {"pythonVersion": python_version, "typeCheckingMode": "standard", "include": [SOURCE_NAME]}
+        return Invocation([exe, "--outputjson"], {"pyrightconfig.json": json.dumps(cfg)})
+
+    def parse(self, stdout: str, stderr: str, exit_code: int) -> list[Diagnostic]:
+        try:
+            data = json.loads(stdout)
+            out = []
+            for d in data["generalDiagnostics"]:
+                rng = d["range"]
+                msg = d["message"]
+                m = _REVEAL.match(msg) if d["severity"] == "information" else None
+                out.append(
+                    Diagnostic(
+                        severity=_SEVERITY[d["severity"]],
+                        line=rng["start"]["line"] + 1,
+                        column=rng["start"]["character"] + 1,
+                        end_line=rng["end"]["line"] + 1,
+                        end_column=rng["end"]["character"] + 1,
+                        message=msg,
+                        code=d.get("rule"),
+                        revealed=m.group(1) if m else None,
+                    )
+                )
+            return out
+        except (ValueError, KeyError, TypeError) as exc:
+            raise ParseError(f"unrecognized pyright JSON: {exc}") from exc

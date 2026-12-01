@@ -1,0 +1,4 @@
+case.py:8:13: note: Revealed type is "Literal[42]?"
+case.py:9:13: note: Revealed type is "Literal['a']?"
+case.py:10:13: note: Revealed type is "builtins.list[builtins.int]"
+Success: no issues found in 1 source file

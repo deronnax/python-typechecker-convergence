@@ -1,0 +1,1 @@
+{"file": "case.py", "line": 6, "column": 0, "end_line": 6, "end_column": 11, "message": "Value of type variable \"T\" of \"double\" cannot be \"str\"", "hint": null, "code": "type-var", "severity": "error"}

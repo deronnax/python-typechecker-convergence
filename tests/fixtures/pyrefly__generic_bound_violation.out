@@ -1,0 +1,16 @@
+{
+  "errors": [
+    {
+      "line": 6,
+      "column": 7,
+      "stop_line": 6,
+      "stop_column": 12,
+      "path": "case.py",
+      "code": -2,
+      "name": "bad-specialization",
+      "description": "`str` is not assignable to upper bound `int` of type variable `T`",
+      "concise_description": "`str` is not assignable to upper bound `int` of type variable `T`",
+      "severity": "error"
+    }
+  ]
+}

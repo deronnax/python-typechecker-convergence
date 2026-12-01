@@ -1,0 +1,42 @@
+[project]
+name = "python-typechecker-convergence"
+version = "0.1.0"
+description = "Differential testing and compatibility dashboard for Python type checkers."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+typing-dashboard = "typing_dashboard.cli:main"
+
+[dependency-groups]
+# Exact versions of the checkers under test. Bump them deliberately: a new snapshot
+# with new versions is a new measurement, not a regression of the old one.
+checkers = [
+    "mypy==2.4.1",
+    "pyright==1.1.414",
+    "pyrefly==1.5.1",
+    "ty==0.0.115",
+    "zuban==0.11.1",
+]
+dev = ["pytest>=8", "mypy==2.4.1"]
+
+[tool.uv]
+default-groups = ["checkers", "dev"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/typing_dashboard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: runs the real checkers (slow)"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+python_version = "3.12"

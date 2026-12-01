@@ -1,0 +1,2 @@
+case.py:6:8: error: Value of type variable "T" of "double" cannot be "str"  [type-var]
+Found 1 error in 1 file (checked 1 source file)
