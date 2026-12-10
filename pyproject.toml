@@ -16,9 +16,9 @@ typing-dashboard = "typing_dashboard.cli:main"
 checkers = [
     "mypy==2.4.1",
     "pyright==1.1.414",
-    "pyrefly==1.5.1",
+    "pyrefly==1.5.2",
     "ty==0.0.115",
-    "zuban==0.11.1",
+    "zuban==0.11.2",
     "basedpyright==1.40.2",
 ]
 dev = ["pytest>=8", "mypy==2.4.1"]
