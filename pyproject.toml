@@ -14,14 +14,14 @@ typing-dashboard = "typing_dashboard.cli:main"
 # Exact versions of the checkers under test. Bump them deliberately: a new snapshot
 # with new versions is a new measurement, not a regression of the old one.
 checkers = [
-    "mypy==2.4.1",
+    "mypy==2.5.0",
     "pyright==1.1.414",
-    "pyrefly==1.5.1",
+    "pyrefly==1.5.3",
     "ty==0.0.115",
-    "zuban==0.11.1",
+    "zuban==0.11.2",
     "basedpyright==1.40.2",
 ]
-dev = ["pytest>=8", "mypy==2.4.1"]
+dev = ["pytest>=8", "mypy==2.5.0"]
 # Needed only to execute the unmodified official runner (crosscheck command).
 upstream-runner = ["jinja2", "markdown", "tomlkit"]
 
